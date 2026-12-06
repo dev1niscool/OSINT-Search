@@ -1,0 +1,29 @@
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build standalone x64 executable
+        run: dotnet publish windows/SourceTrace.csproj -c Release -o dist
+      - name: Load the packaged interface in WebView2
+        shell: pwsh
+        run: |
+          $process = Start-Process -PassThru -FilePath (Resolve-Path 'dist/SourceTrace.exe') -ArgumentList '--smoke-test'
+          if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'GUI launch timed out' }
+          if ($process.ExitCode -ne 0) { throw 'GUI launch failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: dist/SourceTrace.exe
+          if-no-files-found: error
