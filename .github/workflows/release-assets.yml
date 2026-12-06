@@ -1,0 +1,62 @@
+name: Attach verified release assets
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag with a draft release
+        required: true
+      windows_run:
+        description: Successful Windows build run ID for the tag
+        required: true
+      ios_run:
+        description: Successful iOS build run ID for the tag
+        required: true
+      apk_blob:
+        description: Git blob ID for the signed release APK
+        required: true
+      apk_sha256:
+        description: SHA-256 verified by the Android signer
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      WINDOWS_RUN: ${{ inputs.windows_run }}
+      IOS_RUN: ${{ inputs.ios_run }}
+      APK_BLOB: ${{ inputs.apk_blob }}
+      APK_SHA256: ${{ inputs.apk_sha256 }}
+    steps:
+      - name: Verify tag, draft release and successful platform builds
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$APK_BLOB" =~ ^[a-f0-9]{40}$ && "$APK_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          [[ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" == true ]]
+          commit=$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)
+          verify_run() {
+            [[ "$1" =~ ^[0-9]+$ ]]
+            gh api "repos/$GH_REPO/actions/runs/$1" | jq -e \
+              --arg sha "$commit" --arg path ".github/workflows/$2.yml" \
+              '.head_sha == $sha and .path == $path and .conclusion == "success"' >/dev/null
+          }
+          verify_run "$WINDOWS_RUN" windows
+          verify_run "$IOS_RUN" ios
+      - name: Collect signed APK, device IPA and tested Windows executable
+        run: |
+          set -euo pipefail
+          mkdir assets
+          gh api "repos/$GH_REPO/git/blobs/$APK_BLOB" --jq .content | base64 --decode > assets/Source-Trace-Android.apk
+          echo "$APK_SHA256  assets/Source-Trace-Android.apk" | sha256sum -c -
+          gh run download "$WINDOWS_RUN" -n windows-build -D assets
+          gh run download "$IOS_RUN" -n ios-build -D assets
+          cd assets
+          unzip -tq SourceTrace-iOS.ipa
+          sha256sum Source-Trace-Android.apk SourceTrace-iOS.ipa SourceTrace.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" Source-Trace-Android.apk SourceTrace-iOS.ipa SourceTrace.exe SHA256SUMS.txt --clobber
