@@ -4,6 +4,8 @@
   const pending = new Map();
   let sequence = 0;
   const routes = new Map([
+    ["photon.komoot.io", "/api/"],
+    ["services2.arcgis.com", "/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/1/query"],
     ["www.wikidata.org", "/w/api.php"],
     ["api.crossref.org", "/works"],
     ["www.ebi.ac.uk", "/europepmc/webservices/rest/search"],

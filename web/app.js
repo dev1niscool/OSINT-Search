@@ -1,9 +1,16 @@
 "use strict";
 (() => {
+  if (!Element.prototype.replaceChildren) {
+    Object.defineProperty(Element.prototype, "replaceChildren", {
+      configurable: true, writable: true,
+      value(...nodes) {this.textContent = ""; this.append(...nodes);}
+    });
+  }
   const $ = (id) => document.getElementById(id);
   const engine = window.SourceTrace;
   const drawings = {
     search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/>',
+    bank: '<path d="m3 8 9-5 9 5Zm0 12h18M5 18V9m5 9V9m4 9V9m5 9V9"/>',
     layers: '<path d="m12 3 9 5-9 5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
     folder: '<path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
     lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
@@ -46,11 +53,13 @@
     address: ["Address", "Enter a street address", "text"],
     plate: ["Plate", "Enter a license plate", "text"]
   };
-  const pages = {search: "Search", snapshots: "Snapshots", library: "Source library"};
+  const pages = {search: "Search", property: "Property & tax", snapshots: "Snapshots", library: "Source library"};
   const storageKey = "sourceTrace.snapshots.v1";
   let kind = "name", page = "search", rows = null, fileName = "", report = null, currentId = null;
   let serial = 0, importSerial = 0, pending = false, confirmDelete = null;
   let snapshots = [], selectedSnapshots = new Set(), selectedSources = new Set(), useFile = false;
+  const addressCache = new Map(), addressCalls = [];
+  let hintVersion = 0, hintTimer = null, activeHint = -1, hints = [], onlineInFlight = null;
   const sourceLabel = id => engine?.sources[id]?.label || (id === "local" ? "Local CSV" : id);
   function notice(text) {
     $("notice").textContent = text;
@@ -94,6 +103,7 @@
     $("nav-count").hidden = !snapshots.length;
   }
   function go(next) {
+    stopSuggestions();
     page = next;
     for (const [id, label] of Object.entries(pages)) {
       $("view-" + id).hidden = id !== page;
@@ -146,12 +156,13 @@
   }
   function setKind(id) {
     kind = id; selectedSources.clear();
+    stopSuggestions();
+    $("online-suggestions").checked = false;
     $("query").value = "";
     $("jurisdiction").value = "";
     updateInput();
     renderSources();
     resetResults();
-    $("query").focus();
   }
   function updateInput() {
     const [label, placeholder, mode] = kinds[kind];
@@ -165,7 +176,14 @@
     $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24}[kind];
     $("query").setAttribute("autocapitalize", kind === "name" || kind === "address" ? "words" : "none");
     $("jurisdiction-wrap").hidden = kind !== "plate";
-    $("jurisdiction").required = kind === "plate";
+    $("autocomplete-wrap").hidden = kind !== "address";
+    const q = $("query");
+    if (kind === "address") {
+      q.setAttribute("role", "combobox"); q.setAttribute("aria-autocomplete", "list");
+      q.setAttribute("aria-controls", "address-suggestions"); q.setAttribute("aria-expanded", "false");
+    } else {
+      for (const attr of ["role", "aria-autocomplete", "aria-controls", "aria-expanded", "aria-activedescendant"]) q.removeAttribute(attr);
+    }
   }
   function sourceOption(id, title, description, active, glyph, change) {
     const label = element("label", "source-opt"), checkbox = element("input"), desc = element("span");
@@ -185,21 +203,137 @@
     box.append(icon(action ? "folder" : "phone"), desc);
     return box;
   }
+  function hideHints() {
+    hints = []; activeHint = -1;
+    const q = $("query");
+    if (kind === "address") q.setAttribute("aria-expanded", "false");
+    q.removeAttribute("aria-activedescendant");
+    $("address-suggestions").hidden = true;
+    $("address-suggestions").replaceChildren();
+  }
+  function stopSuggestions() {
+    hintVersion++; clearTimeout(hintTimer); hideHints();
+    $("suggest-status").hidden = true;
+  }
+  function suggestionStatus(text) {
+    $("suggest-status").textContent = text;
+    $("suggest-status").hidden = !text;
+  }
+  function chooseHint(i) {
+    const suggestion = hints[i];
+    if (!suggestion) return;
+    $("query").value = suggestion.label;
+    stopSuggestions(); resetResults(); $("query").focus();
+  }
+  function showHints(items) {
+    hideHints();
+    hints = items.slice(0, 5);
+    if (!hints.length) return;
+    const list = $("address-suggestions");
+    list.hidden = false; $("query").setAttribute("aria-expanded", "true");
+    hints.forEach(({label, source}, i) => {
+      const option = element("li");
+      option.id = "hint-" + i; option.setAttribute("role", "option"); option.setAttribute("aria-selected", "false");
+      option.append(element("span", "", label), element("small", "", source === "local" ? "Local CSV" : "Photon"));
+      option.addEventListener("pointerdown", e => e.preventDefault());
+      option.addEventListener("click", () => chooseHint(i));
+      list.append(option);
+    });
+  }
+  function setActiveHint(i) {
+    activeHint = i;
+    [...$("address-suggestions").children].forEach((el, index) => {
+      el.setAttribute("aria-selected", String(index === i));
+      if (index === i) {
+        $("query").setAttribute("aria-activedescendant", el.id);
+        el.scrollIntoView({block:"nearest"});
+      }
+    });
+  }
+  async function scheduleSuggestions() {
+    stopSuggestions();
+    const term = $("query").value.trim(), version = hintVersion, local = useFile ? rows : null;
+    if (page !== "search" || kind !== "address" || term.length < 2) return;
+    const current = () => version === hintVersion && kind === "address" && page === "search";
+    try {
+      const result = await engine.suggestAddress(term, local, window.sourceTraceFetch, false);
+      if (!current()) return;
+      showHints(result.suggestions);
+    } catch { if (current()) suggestionStatus("Local suggestions could not be loaded."); }
+    if (!current() || !$("online-suggestions").checked || term.length < 4) return;
+    const key = term.toLowerCase();
+    if (addressCache.has(key)) {showHints(addressCache.get(key)); return;}
+    hintTimer = setTimeout(async () => {
+      if (onlineInFlight) await onlineInFlight;
+      if (!current()) return;
+      const now = Date.now();
+      while (addressCalls.length && now - addressCalls[0] >= 60_000) addressCalls.shift();
+      if (addressCalls.length >= 15) {
+        suggestionStatus("Online suggestions are paused briefly. You can still enter an address or use a local suggestion.");
+        return;
+      }
+      addressCalls.push(now);
+      const request = (async () => {
+        try {
+          const result = await engine.suggestAddress(term, local, window.sourceTraceFetch, true);
+          if (!current()) return;
+          showHints(result.suggestions);
+          if (result.error) suggestionStatus("Online suggestions are unavailable. You can enter the address yourself.");
+          else {
+            addressCache.set(key, result.suggestions);
+            if (addressCache.size > 40) addressCache.delete(addressCache.keys().next().value);
+          }
+        } catch {
+          if (current()) suggestionStatus("Online suggestions are unavailable. You can enter the address yourself.");
+        }
+      })();
+      onlineInFlight = request;
+      await request;
+      if (onlineInFlight === request) onlineInFlight = null;
+    }, 650);
+  }
+  $("online-suggestions").setAttribute("aria-describedby", "suggest-disclosure");
+  $("online-suggestions").addEventListener("change", () => {
+    $("query").focus();
+    scheduleSuggestions();
+  });
+  $("query").addEventListener("keydown", e => {
+    if (kind !== "address" || e.isComposing) return;
+    if (e.key === "Escape") {e.preventDefault(); stopSuggestions(); return;}
+    if (!hints.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const next = e.key === "ArrowDown" ? (activeHint + 1) % hints.length :
+        (activeHint <= 0 ? hints.length - 1 : activeHint - 1);
+      setActiveHint(next);
+    } else if (e.key === "Enter" && activeHint >= 0) {
+      e.preventDefault(); chooseHint(activeHint);
+    } else if (e.key === "Tab") stopSuggestions();
+  });
+  $("query").addEventListener("blur", stopSuggestions);
   function renderSources() {
     const box = $("source-options");
     box.replaceChildren();
-    const services = Object.entries(engine?.sources || {}).filter(([, src]) => src.kinds.includes(kind));
+    const services = Object.entries(engine?.sources || {}).filter(([, src]) =>
+      src.kinds.includes(kind) && (!src.state || src.state === $("record-state").value) &&
+      (!src.county || src.county === $("record-county").value));
     $("source-help").textContent = services.length ? "Selected services receive your query when you search." : "These searches run on this device.";
     for (const [id, src] of services) {
-      box.append(sourceOption(id, src.label, src.host, selectedSources.has(id), "globe", on => {
+      const opt = sourceOption(id, src.label, src.host, selectedSources.has(id), "globe", on => {
         if (on) selectedSources.add(id); else selectedSources.delete(id);
-      }));
+      });
+      if (id === "stl_parcel") {
+        const tip = kind === "name" ? "Use the exact assessor-listed owner or organization name." :
+          "Use a street line, e.g. 41 S Central Ave. Add city and state after a comma.";
+        opt.querySelector("span").append(element("small", "", tip));
+      }
+      box.append(opt);
     }
     if (rows !== null) {
-      box.append(sourceOption("local", "Local collection", fileName, useFile, "file", on => {useFile = on;}));
+      box.append(sourceOption("local", "Local collection", fileName, useFile, "file", on => {useFile = on; addressCache.clear(); stopSuggestions();}));
     }
     if (kind === "phone") box.append(context("Number format", "Offline calling-code context", false));
-    if (kind === "plate" && rows === null) box.append(context("Local collection required", "Search plate records by issuing jurisdiction.", true));
+    if (kind === "plate" && rows === null) box.append(context("Local collection required", "Import public plate records to search this device.", true));
   }
   function selectFile() {
     $("csv-input").value = "";
@@ -214,6 +348,7 @@
       if (file.size > 4 * 1024 * 1024) throw new Error("The CSV exceeds 4 MiB.");
       const parsed = engine.parseCSV(await file.text());
       if (token !== importSerial) return;
+      stopSuggestions(); addressCache.clear();
       rows = parsed; fileName = file.name; useFile = true;
       renderLibrary(); renderSources(); resetResults();
       notice("Imported " + fileName + " · " + parsed.length + (parsed.length === 1 ? " record" : " records") + " available for this session.");
@@ -225,21 +360,23 @@
       rows.length + " records loaded for this session. Closing or reloading the app clears the collection.";
     $("forget-file").hidden = rows === null;
     $("library-import").replaceChildren(icon("import"), document.createTextNode(rows === null ? "Import CSV" : "Replace CSV"));
-    $("csv-info").textContent = "Include title and url plus at least one lookup column: name, email, phone, address, or plate. Include jurisdiction for plate records. Use HTTPS citation URLs. The limit is 4 MiB and 10,000 rows.";
+    $("csv-info").textContent = "Include title and url plus at least one lookup column: name, email, phone, address, or plate. Add jurisdiction to identify the plate issuer when known. Use HTTPS citation URLs. The limit is 4 MiB and 10,000 rows.";
   }
   $("forget-file").addEventListener("click", () => {
+    stopSuggestions(); addressCache.clear();
     importSerial++; rows = null; useFile = false; fileName = "";
     renderLibrary(); renderSources(); resetResults(); notice("The collection was removed from this session.");
   });
-  $("query").addEventListener("input", resetResults);
+  $("query").addEventListener("input", () => {resetResults(); scheduleSuggestions();});
   $("jurisdiction").addEventListener("input", resetResults);
   $("search-form").addEventListener("submit", async event => {
     event.preventDefault();
+    stopSuggestions();
     if (pending) return;
     notice(""); fieldError("");
     const query = $("query").value.trim(), jurisdiction = $("jurisdiction").value.trim();
-    if (!query || (kind === "plate" && !jurisdiction)) {
-      fieldError(kind === "plate" ? "Enter a plate and its issuing jurisdiction." : "Enter a search term.");
+    if (!query) {
+      fieldError("Enter a search term.");
       return;
     }
     if (kind !== "phone" && !selectedSources.size && !(useFile && rows !== null)) {
@@ -252,6 +389,7 @@
     $("live").textContent = "Searching selected sources.";
     try {
       const result = await engine.search({kind, query, jurisdiction: kind === "plate" ? jurisdiction : "",
+        state: $("record-state").value, county: $("record-county").value,
         sources: [...selectedSources], rows: useFile ? rows : undefined, fetch: window.sourceTraceFetch});
       if (serial !== token) return;
       report = result; currentId = null;
@@ -270,6 +408,100 @@
       if (value.protocol === "https:" && !value.username && !value.password) return value;
     } catch {}
     return null;
+  }
+  function portalCard(portal) {
+    const card = element("article", "portal"), url = safeLink(portal.url);
+    card.append(element("h3", "", portal.label || portal.name));
+    if (portal.note) card.append(element("p", "portal-note", portal.note));
+    if (url) {
+      const link = element("a", "citation", url.hostname);
+      link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer";
+      link.setAttribute("aria-label", "Open " + (portal.label || portal.name) + " at " + url.hostname);
+      link.append(icon("link")); card.append(link);
+    }
+    return card;
+  }
+  function compactPortals(portals) {
+    const links = element("div", "region-list");
+    for (const portal of portals) {
+      const url = safeLink(portal.url);
+      if (!url) continue;
+      const link = element("a", "citation", portal.label || portal.name);
+      link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer";
+      link.append(icon("link")); links.append(link);
+    }
+    return links;
+  }
+  const counties = () => window.TaxDirectory?.countiesMO || [];
+  const findCounty = code => counties().find(c => String(c.code) === code);
+  function regionLabel(state, county) {
+    const match = findCounty(county);
+    return match && state === "MO" ? match.name + ", " + state : state;
+  }
+  function regionPortals(state, county) {
+    if (state === "MO" && county === "29189") return window.TaxDirectory?.featured || [];
+    const match = state === "MO" && findCounty(county);
+    if (match) return [{label: match.name + " public offices", url: match.url, note: match.note}];
+    const region = window.TaxDirectory?.states.find(s => s.code === state);
+    return region ? [region] : [];
+  }
+  function updateRegion() {
+    const state = $("record-state").value, county = $("record-county");
+    $("record-county-wrap").hidden = state !== "MO";
+    if (state !== "MO") county.value = "";
+    for (const id of selectedSources) {
+      const src = engine.sources[id];
+      if ((src.state && src.state !== state) || (src.county && src.county !== county.value)) selectedSources.delete(id);
+    }
+    const box = $("regional-links"); box.replaceChildren();
+    if (state) {
+      const links = regionPortals(state, county.value);
+      if (links.length) {
+        box.append(element("h3", "", "Official portals · " + regionLabel(state, county.value)), compactPortals(links));
+      }
+    }
+  }
+  function renderTaxRegion() {
+    const state = $("tax-state").value, county = $("tax-county");
+    $("tax-county-wrap").hidden = state !== "MO";
+    if (state !== "MO") county.value = "";
+    const where = $("tax-state-result"); where.replaceChildren();
+    const region = window.TaxDirectory?.states.find(s => s.code === state);
+    if (region) where.append(portalCard(region));
+    if (state === "MO" && county.value) {
+      for (const item of regionPortals(state, county.value)) where.append(portalCard(item));
+    }
+    $("use-tax-region").hidden = !state;
+  }
+  function initializeDirectory() {
+    const data = window.TaxDirectory;
+    const states = data?.states || [], list = $("jurisdictions"), select = $("tax-state");
+    function option(label, value) {
+      const opt = element("option", "", label); opt.value = value; return opt;
+    }
+    select.append(option("Choose a state or district", ""));
+    $("record-state").append(option("Any state", ""));
+    for (const state of states) {
+      select.append(option(state.name, state.code));
+      $("record-state").append(option(state.name, state.code));
+      const suggestion = element("option"); suggestion.value = state.name; suggestion.label = state.code;
+      list.append(suggestion);
+    }
+    for (const id of ["tax-county", "record-county"]) {
+      $(id).append(option("Any Missouri county", ""));
+      for (const county of counties()) $(id).append(option(county.name, String(county.code)));
+    }
+    for (const id of ["record-state", "record-county"]) {
+      $(id).addEventListener("change", () => {updateRegion(); renderSources(); resetResults();});
+    }
+    select.addEventListener("change", renderTaxRegion);
+    $("tax-county").addEventListener("change", renderTaxRegion);
+    $("use-tax-region").addEventListener("click", () => {
+      $("record-state").value = select.value;
+      $("record-county").value = $("tax-county").value;
+      updateRegion(); renderSources(); resetResults(); go("search"); $("query").focus();
+    });
+    for (const service of data?.featured || []) $("county-portals").append(portalCard(service));
   }
   function renderReport() {
     const box = $("results");
@@ -312,6 +544,23 @@
       }
       box.append(card);
     }
+    if (report.state) {
+      const links = regionPortals(report.state, report.county);
+      const region = element("aside", "result-region");
+      region.append(element("h3", "", "Location context · " + regionLabel(report.state, report.county)));
+      if (links.length) region.append(compactPortals(links));
+      box.append(region);
+    }
+    if (report.kind === "name" || report.kind === "address") {
+      const related = element("button", "soft-button", "Find official property & tax portals");
+      related.type = "button"; related.id = "tax-context"; related.prepend(icon("bank"));
+      related.addEventListener("click", () => {
+        $("tax-state").value = report.state || "";
+        $("tax-county").value = report.county || "";
+        renderTaxRegion(); go("property");
+      });
+      box.append(related);
+    }
   }
   $("save-report").addEventListener("click", () => {
     if (!report || currentId) return;
@@ -324,9 +573,12 @@
     serial++; busy(false); go("search"); fieldError("");
     kind = snapshot.report.kind;
     selectedSources = new Set(); useFile = false;
-    updateInput(); renderSources();
+    $("record-state").value = snapshot.report.state || "";
+    $("record-county").value = snapshot.report.county || "";
+    updateRegion(); updateInput(); renderSources();
     $("query").value = snapshot.report.query;
     $("jurisdiction").value = snapshot.report.jurisdiction || "";
+    $("online-suggestions").checked = false;
     report = snapshot.report; currentId = snapshot.id;
     renderReport();
     $("results-title").setAttribute("tabindex", "-1");
@@ -359,7 +611,7 @@
       selection.setAttribute("aria-label", "Select snapshot for " + item.report.query + " from " + stamp(item.report.observed_at));
       const title = element("button", "inline-btn", item.report.query);
       title.addEventListener("click", () => openSnapshot(item));
-      meta.append(title, element("p", "", kinds[item.report.kind][0] + " · " + stamp(item.report.observed_at) + " · " + item.report.results.length + " results"));
+      meta.append(title, element("p", "", kinds[item.report.kind][0] + (item.report.state ? " · " + regionLabel(item.report.state, item.report.county) : "") + " · " + stamp(item.report.observed_at) + " · " + item.report.results.length + " results"));
       row.append(selection, meta);
       if (confirmDelete === item.id) {
         const cancel = element("button", "soft-button", "Cancel"), confirm = element("button", "soft-button danger", "Delete");
@@ -396,6 +648,6 @@
     });
     actions.append(action); box.append(actions);
   }
-  loadSnapshots(); refreshCount(); renderLibrary(); renderKinds(); updateInput(); renderSources(); resetResults();
+  initializeDirectory(); loadSnapshots(); refreshCount(); renderLibrary(); renderKinds(); updateInput(); renderSources(); resetResults();
   if (!engine) notice("The search engine could not be loaded. Reopen the application.");
 })();

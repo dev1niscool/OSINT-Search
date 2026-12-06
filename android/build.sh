@@ -10,7 +10,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 : "${VERSION_NAME:=1.0.0}"
 : "${APK_OUT:=$root/android/build/Source-Trace-Android.apk}"
 export STORE_PASS
-for asset in index.html icon.png core.js app.js bridge.js style.css; do
+for asset in index.html icon.png core.js county.js tax-directory.js app.js bridge.js style.css; do
     test -s "$root/web/$asset" || { echo "Missing web/$asset" >&2; exit 1; }
 done
 build="$(mktemp -d)"
@@ -23,6 +23,15 @@ cp "$root/web/icon.png" "$build/res/drawable-nodpi/icon.png"
     --min-sdk-version 26 --target-sdk-version 35 --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" \
     -A "$root/web" -o "$build/base.apk" "$build/resources.zip"
 sources=("$root"/android/src/io/github/dev1niscool/sourcetrace/*.java)
+mkdir -p "$build/test"
+if [[ -n "${ECJ_JAR:-}" ]]; then
+    java -jar "$ECJ_JAR" -source 8 -target 8 -proc:none -d "$build/test" \
+        "$root/android/src/io/github/dev1niscool/sourcetrace/Sources.java" "$root/android/test/SourcesTest.java"
+else
+    javac -d "$build/test" "$root/android/src/io/github/dev1niscool/sourcetrace/Sources.java" \
+        "$root/android/test/SourcesTest.java"
+fi
+java -cp "$build/test" io.github.dev1niscool.sourcetrace.SourcesTest
 if [[ -n "${ECJ_JAR:-}" ]]; then
     java -jar "$ECJ_JAR" -source 8 -target 8 -proc:none -bootclasspath "$ANDROID_JAR:$BUILD_TOOLS/core-lambda-stubs.jar" \
         -d "$build/classes" "${sources[@]}"

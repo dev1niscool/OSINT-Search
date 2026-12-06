@@ -8,6 +8,7 @@
     crossref: {label: "Crossref", host: "api.crossref.org", kinds: ["name"]},
     europepmc: {label: "Europe PMC", host: "www.ebi.ac.uk", kinds: ["email"]},
     openpgp: {label: "OpenPGP key directory", host: "keys.openpgp.org", kinds: ["email"]},
+    stl_parcel: {label: "St. Louis County parcel records", host: "services2.arcgis.com", kinds: ["name", "address"], state: "MO", county: "29189"},
     census: {label: "U.S. Census Geocoder", host: "geocoding.geo.census.gov", kinds: ["address"]}
   };
   const kinds = ["name", "email", "phone", "address", "plate"];
@@ -86,7 +87,6 @@
         check(rows.length < 10000, "CSV exceeds 10,000 rows.");
         const row = Object.fromEntries(header.map((key, i) => [key, checkedText(fields[i], key)]));
         check(row.title && kinds.some(k => row[k]), "CSV row " + number + " needs a title and searchable value.");
-        check(!row.plate || row.jurisdiction, "A plate requires a jurisdiction in CSV row " + number + ".");
         try {
           row.url = citation(row.url);
           for (const k of kinds) if (row[k]) row[k] = normalized(k, row[k]);
@@ -120,17 +120,47 @@
     return rows;
   }
 
+  let indexedStates;
+  const issuerAliases = new Map();
+  function issuerKey(jurisdiction) {
+    // The bundled directory loads after this module. Keep its labels as entered in
+    // the evidence while using a single key for state names, postal and ISO codes.
+    const states = globalThis.TaxDirectory?.states;
+    if (states !== indexedStates) {
+      issuerAliases.clear();
+      for (const state of states || []) {
+        const code = fold(state.code), key = "us-" + code;
+        issuerAliases.set(fold(state.name), key);
+        issuerAliases.set(code, key);
+        issuerAliases.set(key, key);
+      }
+      indexedStates = states;
+    }
+    const label = fold(jurisdiction || "");
+    return issuerAliases.get(label) || label;
+  }
+
+  function citationKey(url, kind, jurisdiction) {
+    return kind === "plate" ? JSON.stringify([url, issuerKey(jurisdiction)]) : url;
+  }
+
   function localHits(rows, kind, query, jurisdiction) {
     const hits = [], seen = new Set();
     const key = v => kind === "name" || kind === "address" ? fold(v) : v;
-    const wanted = key(query);
+    const wanted = key(query), wantedIssuer = kind === "plate" ? issuerKey(jurisdiction) : "";
     for (const [i, row] of rows.entries()) {
       if (!row[kind] || key(row[kind]) !== wanted) continue;
-      if (kind === "plate" && fold(jurisdiction) !== fold(row.jurisdiction)) continue;
-      if (seen.has(row.url)) continue;
-      seen.add(row.url);
-      hits.push({title: row.title, url: row.url, evidence: "Imported CSV row " + (i + 2) +
-        " matches the " + kind + (kind === "plate" ? " and issuing jurisdiction." : ".")});
+      const issuer = row.jurisdiction || "";
+      if (wantedIssuer && wantedIssuer !== issuerKey(issuer)) continue;
+      const record = citationKey(row.url, kind, issuer);
+      if (seen.has(record)) continue;
+      seen.add(record);
+      const hit = {title: row.title, url: row.url, evidence: "Imported CSV row " + (i + 2) + " matches the " + kind + "."};
+      if (kind === "plate") {
+        hit.jurisdiction = issuer;
+        hit.evidence += issuer ? " Issuing jurisdiction: " + issuer + "." : " Issuing jurisdiction unrecorded.";
+      }
+      hits.push(hit);
       if (hits.length === 25) break;
     }
     return hits;
@@ -163,6 +193,48 @@
     if (accept !== "application/json") return response.text;
     try { return JSON.parse(response.text); } catch { throw new Error(schemaError); }
   }
+  function placeLabel(properties) {
+    const place = properties || {};
+    const street = display(place.street);
+    const line = street ? [display(place.housenumber), street].filter(Boolean).join(" ") : display(place.name);
+    if (!line) return "";
+    const city = display(place.city || place.town || place.village || place.locality);
+    const region = [display(place.state), display(place.postcode)].filter(Boolean).join(" ");
+    // US addresses go straight into the Census single-line address field.
+    const country = place.countrycode === "US" ? "" : display(place.country);
+    return [...new Set([line, city, region, country].filter(Boolean))].join(", ");
+  }
+
+  async function suggestAddress(query, rows, fetch, online = false) {
+    const suggestions = [], seen = new Set();
+    function add(label, source) {
+      if (!label || label.length > limits.address || suggestions.length >= 5 || seen.has(fold(label))) return;
+      seen.add(fold(label));
+      suggestions.push({label, source});
+    }
+    try {
+      const entered = checkedText(query, "address");
+      const wanted = fold(entered);
+      if (wanted.length >= 2 && Array.isArray(rows)) {
+        for (const row of rows) {
+          if (row.address && fold(row.address).includes(wanted)) add(row.address, "local");
+          if (suggestions.length === 5) break;
+        }
+      }
+      if (online === true && entered.length >= 4 && suggestions.length < 5) {
+        const url = urlFor("https://photon.komoot.io/api/", {q: entered, limit: 5});
+        const data = await request(fetch, url);
+        check(data?.type === "FeatureCollection", schemaError);
+        for (const feature of array(data.features, schemaError).slice(0, 5)) {
+          if (feature?.type === "Feature") add(placeLabel(feature.properties), "photon");
+        }
+      }
+      return {suggestions, error: ""};
+    } catch (err) {
+      return {suggestions, error: display(err.message) || "Address suggestions are unavailable."};
+    }
+  }
+
   async function wikidata(q, fetch) {
     const data = await request(fetch, urlFor("https://www.wikidata.org/w/api.php", {
       action: "wbsearchentities", format: "json", type: "item", language: "en", uselang: "en", limit: "8", search: q}));
@@ -294,37 +366,52 @@
         evidence: "U.S. Census Geocoder returned this candidate from its current address-range benchmark. " +
           "A geocoder match does not establish occupancy or mail delivery."}));
   }
-  const adapters = {wikidata, wikidata_phone: wikidataPhone, crossref, europepmc, openpgp, census};
+  function countyParcels(query, fetch, entered, kind) {
+    const lookup = kind === "name" ? globalThis.CountySearch?.searchOwner : globalThis.CountySearch?.searchParcel;
+    check(typeof lookup === "function", "County parcel search is unavailable.");
+    return lookup(query, fetch);
+  }
+  const adapters = {wikidata, wikidata_phone: wikidataPhone, crossref, europepmc, openpgp, census, stl_parcel: countyParcels};
 
-  async function search({kind, query, jurisdiction = "", sources: selected = [], rows, fetch}) {
+  async function search({kind, query, jurisdiction = "", state = "", county = "", sources: selected = [], rows, fetch}) {
     check(kinds.includes(kind), "Unknown search type.");
     const entered = query;
     query = normalized(kind, query);
     jurisdiction = kind === "plate" ? checkedText(jurisdiction, "jurisdiction") : "";
-    check(kind !== "plate" || jurisdiction, "Enter the plate’s issuing jurisdiction.");
+    check(typeof state === "string" && (state === "" || /^[A-Za-z]{2}$/.test(state)), "Select a two-letter state code.");
+    state = state.toUpperCase();
+    check(typeof county === "string" && (county === "" || (state && /^\d{5}$/.test(county))),
+      "Choose a state and a five-digit county code.");
     check(Array.isArray(selected) && selected.every(id => Object.prototype.hasOwnProperty.call(sources, id) && sources[id].kinds.includes(kind)),
       "Select sources that support this search type.");
+    check(selected.every(id => !sources[id].county || (sources[id].county === county && sources[id].state === state)),
+      "Choose the matching state and county for the regional source.");
     check(!selected.includes("wikidata_phone") || query.startsWith("+"),
       "Include + and the country code for an online phone search.");
     check(rows == null || Array.isArray(rows), "Import a CSV collection first.");
     check(selected.length || rows != null || kind === "phone", "Choose a public source or import a CSV collection.");
-    const report = {version: 1, kind, query, jurisdiction, observed_at: new Date().toISOString(), sources: {}, results: [],
+    const report = {version: 1, kind, query, jurisdiction, state, county, observed_at: new Date().toISOString(), sources: {}, results: [],
       context: kind === "phone" ? phoneContext(query) : ""};
     const ids = [...new Set(selected)];
     if (rows != null) ids.push("local");
     const groups = new Map();
     for (const id of ids) {
       try {
-        const hits = id === "local" ? localHits(rows, kind, query, jurisdiction) : await adapters[id](query, fetch, entered);
+        const hits = id === "local" ? localHits(rows, kind, query, jurisdiction) : await adapters[id](query, fetch, entered, kind);
         // Validate a whole source before merging its observations into the report.
         const unique = new Map();
         for (const hit of hits) {
           const url = citation(hit.url);
-          if (!unique.has(url)) unique.set(url, hit);
+          const key = citationKey(url, kind, hit.jurisdiction);
+          if (!unique.has(key)) unique.set(key, {...hit, url});
         }
-        for (const [url, hit] of unique) {
-          if (!groups.has(url)) groups.set(url, {title: hit.title, url, observations: []});
-          groups.get(url).observations.push({source: id, evidence: hit.evidence});
+        for (const [key, hit] of unique) {
+          if (!groups.has(key)) {
+            const record = {title: hit.title, url: hit.url, observations: []};
+            if (kind === "plate") record.jurisdiction = hit.jurisdiction || "";
+            groups.set(key, record);
+          }
+          groups.get(key).observations.push({source: id, evidence: hit.evidence});
         }
         report.sources[id] = {status: "ok", matches: unique.size};
       } catch (err) {
@@ -339,9 +426,10 @@
     const ids = r => Object.keys(r.sources).sort();
     const same = before && after && before.version === 1 && after.version === 1 &&
       before.kind === after.kind && before.query === after.query &&
-      fold(before.jurisdiction || "") === fold(after.jurisdiction || "") &&
+      (before.state || "") === (after.state || "") && (before.county || "") === (after.county || "") &&
+      issuerKey(before.jurisdiction) === issuerKey(after.jurisdiction) &&
       JSON.stringify(ids(before)) === JSON.stringify(ids(after));
-    check(same, "Choose two snapshots of the same query, jurisdiction and sources.");
+    check(same, "Choose two snapshots of the same query, location context, jurisdiction and sources.");
     const sections = [];
     for (const id of ids(before)) {
       const label = sources[id]?.label || "Local collection";
@@ -349,17 +437,22 @@
         sections.push(label + " · skipped because the source failed in at least one search."); continue;
       }
       const records = r => new Map(r.results.filter(item => item.observations.some(o => o.source === id))
-        .map(item => [item.url, item.title]));
+        .map(item => {
+          // Earlier saved plate reports always used a scoped jurisdiction.
+          const issuer = item.jurisdiction ?? r.jurisdiction;
+          const title = r.kind === "plate" ? item.title + " · " + (issuer || "Jurisdiction unrecorded") : item.title;
+          return [citationKey(item.url, r.kind, issuer), title + "\n" + item.url];
+        }));
       const old = records(before), current = records(after);
       const lines = [label];
-      for (const [url, title] of current) if (!old.has(url)) lines.push("Newly returned · " + title + "\n" + url);
-      for (const [url, title] of old) if (!current.has(url)) lines.push("No longer returned · " + title + "\n" + url);
+      for (const [key, text] of current) if (!old.has(key)) lines.push("Newly returned · " + text);
+      for (const [key, text] of old) if (!current.has(key)) lines.push("No longer returned · " + text);
       if (lines.length === 1) lines.push("Same citations in both searches.");
       sections.push(lines.join("\n"));
     }
     return sections.join("\n\n") || "These snapshots contain numbering context only.";
   }
-  const api = {sources, parseCSV, search, compare};
+  const api = {sources, parseCSV, search, compare, suggestAddress};
   globalThis.SourceTrace = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();

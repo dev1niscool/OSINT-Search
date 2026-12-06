@@ -6,6 +6,8 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
     static let endpoints = [
         "www.wikidata.org": "/w/api.php",
         "api.crossref.org": "/works",
+        "photon.komoot.io": "/api/",
+        "services2.arcgis.com": "/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/1/query",
         "www.ebi.ac.uk": "/europepmc/webservices/rest/search",
         "geocoding.geo.census.gov": "/geocoder/locations/onelineaddress"
     ]

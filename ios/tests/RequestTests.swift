@@ -8,6 +8,11 @@ struct RequestTests {
             precondition(ProviderRequest.make(raw, accept: "application/json")?.httpMethod == "GET")
             precondition(ProviderRequest.make(raw, accept: "text/html") == nil)
         }
+        precondition(ProviderRequest.make("https://photon.komoot.io/api/?q=Example", accept: "application/json") != nil)
+        precondition(ProviderRequest.make("https://photon.komoot.io/reverse/?lat=0&lon=0", accept: "application/json") == nil)
+        let county = "https://services2.arcgis.com/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/"
+        precondition(ProviderRequest.make(county + "1/query?f=json", accept: "application/json") != nil)
+        precondition(ProviderRequest.make(county + "0/query?f=json", accept: "application/json") == nil)
         let key = "https://keys.openpgp.org/vks/v1/by-email/"
         precondition(ProviderRequest.make(key + "test%40example.org", accept: "application/pgp-keys") != nil)
         for suffix in ["x", "a%40b%2Fc", "%00a%40b", "a%40b?x", "a%40b#x"] {

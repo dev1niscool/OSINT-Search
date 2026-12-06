@@ -18,7 +18,7 @@ The iOS release contains an ARM64 device app with an ad hoc build signature. Per
 
 ## Search
 
-Choose a lookup type, enter the query, select any online sources you want to use, and press **Search**. Each selected service can receive and log the query. Tap a citation to open the underlying public record in your browser.
+Choose a lookup type, enter the query, select any online sources you want to use, and press **Search**. All built-in sources are free to query and use no API keys. Each selected service can receive and log the query. Tap a citation to open the underlying public record in your browser.
 
 | Lookup | Available evidence |
 | --- | --- |
@@ -26,15 +26,29 @@ Choose a lookup type, enter the query, select any online sources you want to use
 | Email | An exact address published in a Europe PMC author affiliation, a voluntary public key directory listing, and local records. |
 | Phone | Offline numbering-plan context, optional Wikidata lookup of published telephone statements, and matching records in an imported CSV. The Wikidata lookup checks exact formatting variants and verifies the digits against the underlying statement. Coverage depends on how the publisher formatted the number. A calling code does not establish current location or subscriber identity. |
 | Address | Optional U.S. Census Bureau address matches and geocoding, plus local address records in any country. A geocoder match describes an address. |
-| License plate | Local records matching both the plate and its issuing jurisdiction. Coverage comes from the file you import. Use the same jurisdiction text as the collection. |
+| License plate | Matching records in an imported CSV. Set the issuing state or jurisdiction when known, or leave it blank to see each recorded jurisdiction. Coverage comes from your file. |
 
-**Try all five lookups offline.** Open **Source library** and import the [fictional example CSV](examples/public-records.csv). Search for `+1 202-555-0142`, or choose **Plate**, enter `SAMPLE1`, and use `Example State` as the jurisdiction. Open the matching citation row to see its source. CSV data is available during the current session. Supply UTF-8 with a header, a title and HTTPS citation URL, and at least one searchable field per record. Plate rows also need a jurisdiction.
+**Try all five lookups offline.** Open **Source library** and import the [fictional example CSV](examples/public-records.csv). Search for `+1 202-555-0142`, or choose **Plate**, enter `SAMPLE1`, and use `Example State` as the jurisdiction. Open the matching citation row to see its source. CSV data is available during the current session. Supply UTF-8 with a header, a title and HTTPS citation URL, and at least one searchable field per record. Include the plate jurisdiction when known.
 
 Choose **Save snapshot** on a completed search to keep the query and evidence on this device. In **Snapshots**, reopen reports, compare two searches with the same query and source selection, or delete saved reports. A citation disappearing from a later result set can reflect provider ranking or coverage. Stored reports can contain personal information.
 
+## Addresses and property taxes
+
+**Address autocomplete** starts with your imported collection. Enable online suggestions to send partial addresses to Photon as you type. Photon uses OpenStreetMap data and asks clients to keep request volume reasonable. The app delays requests until you pause, limits the number of suggestions, and lets you continue entering an address if the free server is busy. [Photon usage policy](https://github.com/komoot/photon#demo-server) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+**Property & tax** covers all 50 states and Washington, DC with links to public assessment resources. Each entry explains whether it opens a records search, map, or local-office directory. Personal-property tax can cover vehicles or business equipment. Real-property assessments cover land and buildings. Available information and search options vary by taxing authority. Opening a portal leaves the app and lets you enter the search on the official site. The app does not submit payments or purchase reports.
+
+**Missouri** can be selected as the record state during a search. Its county picker covers 114 counties and the independent City of St. Louis. Other Missouri county selections link to the corresponding assessor or office listing. The state and county are search context, and do not establish anyone’s residence. [Missouri State Tax Commission directories](https://stc.mo.gov/directories/) · [Census county codes](https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt)
+
+**St. Louis County, Missouri** adds a county parcel source on name and address searches. Try **Address → Missouri → St. Louis County** with `41 S Central Ave, Clayton, MO 63105`, select **St. Louis County parcel records**, and search. An address can return several parcels. Each citation identifies a locator number and shows the tax year, recorded owner and assessed value when published. Name searches check full owner labels in a few common orders. They return up to eight published matches. Address searches use the street line and, if supplied after a comma, the ZIP. These are assessments for a particular year. Current title, tax paid, and occupancy are separate facts.
+
+![County parcel lookup showing the assessed owner and parcel locator on a public county building](docs/county-parcel.png)
+
+The county shortcuts open its personal-property tax form, real-estate search, and interactive GIS map. Click a parcel in the county map to see the county’s record. The personal-property form runs on the county site in your browser. [County parcel dataset](https://www.arcgis.com/home/item.html?id=7757a4b732ca4893963ab2bb6894af54) · [County property map](https://www.arcgis.com/home/item.html?id=11ade50ce10741f9a2ed59659109843e) · [Official directions to personal-property receipts](https://www.claytonmo.gov/government/st-louis-county)
+
 ## Network and source review
 
-Online requests go through the native host to a fixed set of public API endpoints. The app does not crawl returned websites or contact the searched person or device. CSV matching and snapshot comparison run locally. Direct identifier-to-owner searches in private subscriber records, resident lists, or motor-vehicle databases are outside the app's data sources.
+Search and autocomplete requests go through the native host to a fixed set of public API endpoints. Official portal links and citations open in your browser only when selected. The app does not crawl returned websites or contact the searched person or device. CSV matching and snapshot comparison run locally. Direct identifier-to-owner searches in private subscriber records, resident lists, or motor-vehicle databases are outside the app's data sources.
 
 The five upstream repositories were examined as design references. The source review links the selected revisions and explains why features such as direct host probes and breach-database queries were excluded. The original Python CLI remains available in this repository for name and email searches. [Upstream review](REVIEW.md) · [CLI guide](cli/README.md)
 

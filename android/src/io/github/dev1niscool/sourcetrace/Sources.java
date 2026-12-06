@@ -1,6 +1,5 @@
 package io.github.dev1niscool.sourcetrace;
 
-import android.net.Uri;
 import java.net.URI;
 
 final class Sources {
@@ -12,6 +11,10 @@ final class Sources {
                     url.getPort() != -1 || url.getRawFragment() != null) return false;
             String path = url.getRawPath();
             switch (url.getRawAuthority()) {
+                case "services2.arcgis.com":
+                    return "/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/1/query".equals(path);
+                case "photon.komoot.io":
+                    return "/api/".equals(path);
                 case "www.wikidata.org":
                     return "/w/api.php".equals(path);
                 case "api.crossref.org":
@@ -23,7 +26,7 @@ final class Sources {
                 case "keys.openpgp.org":
                     String prefix = "/vks/v1/by-email/";
                     if (!path.startsWith(prefix) || url.getRawQuery() != null) return false;
-                    String email = Uri.decode(path.substring(prefix.length()));
+                    String email = url.getPath().substring(prefix.length());
                     return email.length() <= 254 && email.matches("[^@/\\\\\\s\\p{Cntrl}]+@[^@/\\\\\\s\\p{Cntrl}]+");
                 default:
                     return false;

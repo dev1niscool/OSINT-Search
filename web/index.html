@@ -7,8 +7,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Source Trace</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="county.js"></script>
   <script defer src="core.js"></script>
   <script defer src="bridge.js"></script>
+  <script defer src="tax-directory.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -18,6 +20,7 @@
     <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Source Trace</span></div>
     <nav aria-label="Workspace">
       <button class="nav-item current" data-page="search" aria-current="page"><i data-icon="search"></i><span>Search</span></button>
+      <button class="nav-item" data-page="property"><i data-icon="bank"></i><span>Property &amp; tax</span></button>
       <button class="nav-item" data-page="snapshots"><i data-icon="layers"></i><span>Snapshots</span><span id="nav-count" class="count" hidden></span></button>
       <button class="nav-item" data-page="library"><i data-icon="folder"></i><span>Source library</span></button>
     </nav>
@@ -45,10 +48,21 @@
             </fieldset>
             <label class="sr" id="query-label" for="query">Full name</label>
             <div class="query-row">
-              <div class="input-wrap"><i data-icon="search"></i><input id="query" placeholder="Enter a full name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="254" required></div>
+              <div class="query-field"><div class="input-wrap"><i data-icon="search"></i><input id="query" placeholder="Enter a full name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="254" required></div><ul id="address-suggestions" class="suggestions" role="listbox" aria-label="Suggested addresses" hidden></ul></div>
               <button type="submit" class="primary" id="search-button">Search<i data-icon="arrow"></i></button>
             </div>
-            <div id="jurisdiction-wrap" hidden><label for="jurisdiction">Issuing jurisdiction</label><input class="text-input" id="jurisdiction" placeholder="e.g. California" maxlength="80" autocomplete="off" spellcheck="false"></div>
+            <div id="autocomplete-wrap" class="suggest-controls" hidden>
+              <label><input id="online-suggestions" type="checkbox"> Online address suggestions</label>
+              <p id="suggest-disclosure">As you type, your partial address goes to photon.komoot.io when enabled. Suggestions use <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>.</p>
+              <p id="suggest-status" role="status" hidden></p>
+            </div>
+            <div id="jurisdiction-wrap" hidden><label for="jurisdiction">Issuing jurisdiction <span class="optional">Optional</span></label><input class="text-input" id="jurisdiction" placeholder="Any state or jurisdiction" list="jurisdictions" maxlength="100" autocomplete="off" spellcheck="false" aria-describedby="jurisdiction-help"><datalist id="jurisdictions"></datalist><p class="status-copy" id="jurisdiction-help">Choose a state, enter another jurisdiction, or leave this blank to search all jurisdictions in your collection.</p></div>
+            <div class="region-fields">
+              <div><label for="record-state">Record state <span class="optional">Optional</span></label><select class="text-input" id="record-state" aria-describedby="region-help"></select></div>
+              <div id="record-county-wrap" hidden><label for="record-county">Missouri county</label><select class="text-input" id="record-county"></select></div>
+            </div>
+            <p class="status-copy" id="region-help">Choose a location for relevant public offices. National sources still search their full collections.</p>
+            <div id="regional-links" class="regional-links"></div>
           </div>
           <div class="sources-area">
             <div class="section-heading"><div><h2>Search sources</h2><p id="source-help">Selected services receive your query when you search.</p></div></div>
@@ -60,6 +74,20 @@
           <div class="results-heading"><div class="heading-with-count"><h2 id="results-title">Results</h2><span class="count" id="result-count" hidden></span></div><button type="button" class="soft-button" id="save-report" hidden><i data-icon="bookmark"></i>Save snapshot</button></div>
           <div id="results"></div>
         </section>
+      </section>
+
+      <section id="view-property" aria-labelledby="property-title" hidden>
+        <div class="page-title"><h1 id="property-title">Property &amp; tax</h1><p>Find a public assessor, collector, or property-record office by location.</p></div>
+        <div class="directory-card">
+          <label for="tax-state">U.S. state or district</label>
+          <select class="text-input" id="tax-state"></select>
+          <div id="tax-county-wrap" hidden><label for="tax-county">Missouri county</label><select class="text-input" id="tax-county"></select></div>
+          <div id="tax-state-result" aria-live="polite"></div>
+          <button type="button" class="soft-button" id="use-tax-region" hidden>Use location in record search<i data-icon="arrow"></i></button>
+        </div>
+        <div class="directory-heading"><h2>St. Louis County, Missouri</h2><p>Choose a county service for tax accounts, real estate, or parcel maps.</p></div>
+        <div id="county-portals" class="portal-grid"></div>
+        <p class="directory-footnote">Links open the official portal without sending your search term. Public lookup is free. Tax payments and certified copies may carry fees.</p>
       </section>
 
       <section id="view-snapshots" aria-labelledby="snapshots-title" hidden>

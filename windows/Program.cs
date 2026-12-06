@@ -165,6 +165,8 @@ internal sealed class MainWindow : Form
             "api.crossref.org" => uri.AbsolutePath == "/works",
             "www.ebi.ac.uk" => uri.AbsolutePath == "/europepmc/webservices/rest/search",
             "geocoding.geo.census.gov" => uri.AbsolutePath == "/geocoder/locations/onelineaddress",
+            "photon.komoot.io" => uri.AbsolutePath == "/api/",
+            "services2.arcgis.com" => uri.AbsolutePath == "/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/1/query",
             "keys.openpgp.org" => uri.Query.Length == 0 &&
                 Regex.IsMatch(Uri.UnescapeDataString(uri.AbsolutePath),
                     @"\A/vks/v1/by-email/[^/@\\\s\p{C}]+@[^/@\\\s\p{C}]+\z"),

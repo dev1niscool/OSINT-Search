@@ -23,7 +23,7 @@ test("CSV matches all five types with evidence and restricts plate jurisdiction"
     assert.equal((await core.search({kind, query, rows})).results.length, 0);
   }
   assert.equal((await core.search({kind:"plate", query:"demo", jurisdiction:"US-AZ", rows})).results.length, 0);
-  await assert.rejects(core.search({kind: "plate", query: "DEMO", rows}), /jurisdiction/i);
+  assert.equal((await core.search({kind: "plate", query: "DEMO", rows})).results.length, 2);
 });
 
 test("offline calling-code context makes no connection or subscriber claim", async () => {
@@ -40,7 +40,7 @@ test("CSV supports old headers, quoting, BOM and rejects unsafe or malformed inp
   for (const url of ["javascript:alert(1)", "https://someone:pw@foo.test/", "https://@foo.test", "https://foo.test/%0D", "https://foo.test/a\\b"]) {
     assert.throws(() => core.parseCSV(prefix + "A,,Article," + url));
   }
-  for (const bad of ['title,url,plate\nx,https://example.org,DEMO', prefix + '"A', prefix + 'wrong,field',
+  for (const bad of [prefix + '"A', prefix + 'wrong,field',
     'title,url,name,__proto__\nx,https://example.org,A,y', prefix + 'A,,x,https://example.org/\n' + 'A,,x,invalid']) {
     assert.throws(() => core.parseCSV(bad));
   }
@@ -146,4 +146,114 @@ test("online phone search validates each telephone statement and ignores humans/
   assert.deepEqual(seen,["query","wbgetentities"]);
   await assert.rejects(core.search({kind:"phone",query:"2025550142",sources:["wikidata_phone"]}), /country code/);
   assert.equal((await online("phone","+12025550142","wikidata_phone",{query:{search:[]}})).sources.wikidata_phone.matches,0);
+});
+
+test("unscoped plates retain issuer evidence even for identical citation URLs", async () => {
+  const csv = "plate,jurisdiction,url,title\nDEMO,NY,https://example.org/plates,Ledger\n" +
+    "DEMO,CA,https://example.org/plates,Ledger\nDEMO,,https://example.org/plates,Ledger";
+  const rows = core.parseCSV(csv);
+  const options = {kind:"plate",query:"DEMO"};
+  const full = await core.search({...options,rows});
+  assert.deepEqual(full.results.map(r=>r.jurisdiction), ["NY","CA",""]);
+  assert.match(full.results[2].observations[0].evidence,/jurisdiction unrecorded/i);
+  assert.match(full.results[0].observations[0].evidence,/NY/);
+  const scoped = await core.search({...options,jurisdiction:"ny",rows});
+  assert.equal(scoped.results.length,1);
+  const next = await core.search({...options,rows:rows.slice(1)});
+  assert.match(core.compare(full,next), /No longer returned · Ledger · NY/);
+  assert.throws(()=>core.compare(full,scoped),/same query/);
+});
+
+test("address completion uses local rows first and requires explicit remote opt-in", async () => {
+  const fake = () => assert.fail("unexpected autocomplete network request");
+  const records = [{address:"123 Main St"},{address:"123 Main Ave"}];
+  const expected = [{label:"123 Main St",source:"local"},{label:"123 Main Ave",source:"local"}];
+  assert.deepEqual((await core.suggestAddress("123",records,fake,true)).suggestions,expected);
+  assert.deepEqual((await core.suggestAddress("123 Ma",records,fake)).suggestions,expected);
+  const result = await core.suggestAddress("123 Ma",records,async(url,accept)=>{
+    const u = new URL(url);
+    assert.equal(u.origin + u.pathname,"https://photon.komoot.io/api/");
+    assert.equal(u.searchParams.get("q"),"123 Ma");
+    assert.equal(u.searchParams.get("limit"),"5");
+    assert.equal(accept,"application/json");
+    const features = [{street:"Main St",housenumber:"123"},{street:"Maple St",housenumber:"123",city:"Example",state:"DC",postcode:"20500",countrycode:"US"},
+      {name:"Maple Park",city:"Exampleton",country:"Canada",countrycode:"CA"}]
+      .map(properties=>({type:"Feature", properties}));
+    return {status:200,text:JSON.stringify({type:"FeatureCollection",features})};
+  },true);
+  assert.deepEqual(result,{suggestions:[...expected,{label:"123 Maple St, Example, DC 20500",source:"photon"},{label:"Maple Park, Exampleton, Canada",source:"photon"}],error:""});
+});
+
+test("address completion keeps local matches on rate limiting and avoids redundant calls",async () => {
+  const rows = Array.from({length:7},(_,i)=>({address:"Oak Drive " + i}));
+  const filled = await core.suggestAddress("Oak D", rows, ()=>assert.fail("already full"),true);
+  assert.equal(filled.suggestions.length,5);
+  const limited = await core.suggestAddress("Oak D",rows.slice(0,1),async()=>({status:429,text:""}),true);
+  assert.match(limited.error,/rate limit/i);
+  assert.equal(limited.suggestions.length,1);
+  const error = await core.suggestAddress("Oak D",[],async()=>({status:200,text:"{}"}),true);
+  assert.match(error.error,/unexpected/i);
+});
+
+test("regional context is recorded separately from CSV matches and compared across snapshots", async () => {
+  const q = {kind:"address",query:"100 Test St, Unit 2",rows};
+  const plain = await core.search(q);
+  const scoped = await core.search({...q,state:"mo",county:"29189"});
+  assert.equal(scoped.state,"MO"); assert.equal(scoped.county,"29189");
+  assert.equal(scoped.results[0].title,plain.results[0].title);
+  assert.throws(()=>core.compare(plain,scoped),/location context/);
+  assert.match(core.compare(plain,{...plain,state:undefined,county:undefined}),/Same citations/);
+  await assert.rejects(core.search({...q,county:"29189"}),/state/);
+});
+
+test("county parcel reader accepts only matching region and sends the address to its adapter", async () => {
+  const prev = globalThis.CountySearch;
+  try {
+    let calls = 0;
+    globalThis.CountySearch = {searchParcel: async (q,fetch) => {
+      assert.equal(q,"1 Public Plaza"); assert.equal(fetch,suppliedFetch); calls++;
+      return [{title:"Parcel entry",url:"https://example.org/parcel",evidence:"Assessor's index matched."}];
+    }, searchOwner: async (q,fetch) => {
+      assert.equal(q,"Example County"); assert.equal(fetch,suppliedFetch); calls++;
+      return [{title:"County government building",url:"https://example.org/building",evidence:"Recorded owner field matched."}];
+    }};
+    const suppliedFetch = ()=>assert.fail();
+    const opts = {kind:"address",query:"1 Public Plaza",sources:["stl_parcel"],state:"MO",fetch:suppliedFetch};
+    await assert.rejects(core.search({...opts,county:"29510"}),/state and county/);
+    const result=await core.search({...opts,county:"29189"});
+    assert.equal(calls,1);
+    assert.equal(result.sources.stl_parcel.matches,1);
+    const nameOptions = {...opts,kind:"name",query:"Example County"};
+    await assert.rejects(core.search({...nameOptions,county:"29510"}),/state and county/);
+    const named = await core.search({...nameOptions,county:"29189"});
+    assert.equal(calls,2);
+    assert.equal(named.results[0].title,"County government building");
+  } finally {
+    if (prev === undefined) delete globalThis.CountySearch;
+    else globalThis.CountySearch = prev;
+  }
+});
+
+test("plate filtering, citation grouping and older snapshots share US issuer aliases", async () => {
+  const saved = globalThis.TaxDirectory;
+  try {
+    globalThis.TaxDirectory = {states:[{name:"Missouri",code:"MO"}, {name:"Illinois",code:"IL"}]};
+    const rows = core.parseCSV("plate,jurisdiction,title,url\n" +
+      ["MO", "Missouri", "Illinois", "US-IL", "Ontario"].map(j => "SAMPLE," + j + ",Ledger,https://example.org/ledger").join("\n"));
+    const q = {kind:"plate",query:"SAMPLE",rows};
+    const unknown = await core.search(q);
+    assert.deepEqual(unknown.results.map(r=>r.jurisdiction), ["MO","Illinois","Ontario"]);
+    const mo = await core.search({...q,jurisdiction:"Missouri"});
+    assert.deepEqual(mo.results.map(r=>r.jurisdiction), ["MO"]);
+    const il = await core.search({...q,jurisdiction:"il"});
+    assert.deepEqual(il.results.map(r=>r.jurisdiction), ["Illinois"]);
+    const old = {...mo, jurisdiction:"US-MO", results:mo.results.map(({jurisdiction, ...r}) => r)};
+    assert.match(core.compare(old,mo), /Same citations/);
+    assert.throws(() => core.compare(old,il), /same query/);
+    assert.equal((await core.search({...q,jurisdiction:"ontario"})).results.length,1);
+    assert.equal((await core.search({...q,jurisdiction:"ON"})).results.length,0);
+  } finally {
+    if (saved === undefined) delete globalThis.TaxDirectory;
+    else globalThis.TaxDirectory = saved;
+  }
 });

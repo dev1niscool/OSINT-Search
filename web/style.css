@@ -105,3 +105,31 @@ input::placeholder{color:var(--subtle);opacity:1}
 }
 @media(prefers-reduced-transparency:reduce){.sidebar,.toolbar,.empty{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(forced-colors:active){.kind.selected,.nav-item.current,.source-opt:has(input:checked){outline:2px solid Highlight}.primary{border:1px solid ButtonText}.lens-art{display:none}}
+.query-field{position:relative;flex:1;min-width:0}
+.query-field .input-wrap{width:100%}
+.suggestions{position:absolute;top:100%;left:0;z-index:4;width:100%;max-height:16rem;overflow-y:auto;overscroll-behavior:contain;margin:4px 0 0;padding:5px;list-style:none;border:1px solid var(--line);border-radius:14px;background:var(--paper);box-shadow:0 10px 28px #1a244738}
+.suggestions li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:45px;padding:8px 11px;border-radius:9px;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.suggestions li[aria-selected="true"],.suggestions li:hover{background:var(--tint)}
+.suggestions small{font-size:11px;flex:none;color:var(--muted)}
+.suggest-controls{margin-top:10px}
+.suggest-controls label{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:13px;font-weight:600;cursor:pointer}
+.suggest-controls input{accent-color:var(--accent);width:17px;height:17px;margin:0}
+.suggest-controls p,.directory-heading p,.directory-footnote,.portal-note{font-size:13px;color:var(--muted);line-height:1.5}
+.suggest-controls a{text-underline-offset:2px}.suggest-controls #suggest-status{margin-top:6px}.optional{font-weight:450;color:var(--muted);margin-left:3px}
+.directory-card,.portal{border:1px solid var(--line);background:var(--paper);border-radius:19px;box-shadow:var(--shadow);padding:20px}
+.directory-card label{display:block;font-size:14px;font-weight:650;margin-bottom:9px}
+.directory-card select{font:inherit;cursor:pointer;max-width:400px}
+.directory-heading{margin:28px 0 12px}.directory-heading p,.portal-note{margin-top:5px}
+.directory-footnote{margin-top:18px}.portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.portal{display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}.portal .citation{margin-top:auto;padding-top:8px}
+#tax-state-result .portal{border:none;box-shadow:none;border-top:1px solid var(--line);border-radius:0;margin-top:18px;padding:16px 0 0}
+#tax-context{margin-top:12px}.portal h3{font-size:16px}
+@media(max-width:760px){.suggestions{width:calc(100% + 72px)}.nav-item{font-size:10.5px;white-space:nowrap}.sidebar nav{gap:1px}}
+.region-fields{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px}
+.region-fields>div{flex:1;min-width:min(175px,100%)}
+.region-fields label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}
+select.text-input{font:inherit;font-size:15px;min-height:44px;color:var(--ink);background:var(--paper)}
+.region-list{display:flex;align-items:center;flex-wrap:wrap;gap:0 15px}
+.regional-links:not(:empty),.result-region{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.regional-links h3,.result-region h3{font-size:14px}
+#tax-county-wrap{margin-top:14px}#use-tax-region{margin-top:12px}
