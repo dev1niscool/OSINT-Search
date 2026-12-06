@@ -27,7 +27,8 @@
       const evidence = ["Exact legal name in the Global LEI Index", "LEI " + lei];
       if (registration) evidence.push("Registration " + registration);
       if (legalAddress) evidence.push("Registered address: " + legalAddress);
-      hits.push({title: name, url: "https://search.gleif.org/#/record/" + lei, evidence: evidence.join(" · ")});
+      hits.push({title: name, url: "https://search.gleif.org/#/record/" + lei,
+        facts: addressLines.some(line => display(line)) ? [{kind:"address",value:legalAddress,field:"LEI registered address"}] : [], evidence: evidence.join(" · ")});
     }
     return hits;
   }
@@ -71,6 +72,7 @@
       if (feature?.type !== "Feature" || !path || !Number.isSafeInteger(props.osm_id) || props.osm_id <= 0) continue;
       const title = placeLabel(props);
       if (title) hits.push({title, url: "https://www.openstreetmap.org/" + path + "/" + props.osm_id,
+        facts: (typeof props.street === "string" && props.street.trim()) ? [{kind:"address",value:title,field:"Mapped street address"}] : [],
         evidence: "Photon returned this mapped place as an address candidate. Map data © OpenStreetMap contributors (ODbL)."});
     }
     return hits;

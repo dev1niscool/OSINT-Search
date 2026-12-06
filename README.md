@@ -18,20 +18,41 @@ The iOS release contains an ARM64 device app with an ad hoc build signature. Per
 
 ## Search
 
-Choose a lookup type, enter the query, select any online sources you want to use, and press **Search**. All built-in sources are free to query and use no API keys. Each selected service can receive and log the query. Tap a citation to open the underlying public record in your browser.
+Choose a lookup type, enter the query, select sources, and press **Search**. No API key is needed. Source labels show the destination or identify an on-device check. Online record services can log a submitted query. Fixed-list checks download the same file regardless of the IP you entered. Tap a citation to open the underlying public record in your browser.
 
 | Lookup | Available evidence |
 | --- | --- |
-| Name | Wikidata entity candidates, Crossref authors, Stack Overflow display names, Apple publisher credits, GLEIF legal entities, GitHub organizations, and local records. Same-name results may refer to different people or things. |
+| Name | Wikidata entity candidates, Crossref authors, Stack Overflow display names, Apple publisher credits, GLEIF legal entities, GitHub organizations, the local incident index, Attorney General notices from Washington and Delaware, English Wikipedia article titles, Open Library author records, published organization contacts on Wikidata, and local records. Same-name results may refer to different people or things. |
 | Email | An exact address published in a Europe PMC author affiliation, a voluntary public key directory listing, an optional Gravatar public profile check using an identifying SHA-256 hash, and local records. |
 | Phone | Offline numbering-plan context, optional Wikidata lookup of published telephone statements, and matching records in an imported CSV. The Wikidata lookup checks exact formatting variants and verifies the digits against the underlying statement. Coverage depends on how the publisher formatted the number. A calling code does not establish current location or subscriber identity. |
 | Address | Optional U.S. Census address matches, worldwide mapped places via Photon/OpenStreetMap, and local records. A geocoder match describes an address. |
 | License plate | Matching records in an imported CSV. Set the issuing state or jurisdiction when known, or leave it blank to see each recorded jurisdiction. Coverage comes from your file. |
-| Domain | A Wayback capture of the exact domain’s homepage or public Cert Spotter issuance evidence for that domain. The app contacts the selected record service. Free anonymous Cert Spotter use is limited to personal or evaluation lookups. |
+| Domain | Published HIBP service incidents, the offline notice index, Wayback and Common Crawl homepage records, and exact-domain crt.sh and Cert Spotter certificates. Anonymous Cert Spotter use is limited to personal or evaluation searches. |
+| Public IP or ASN | Registration from the responsible regional internet registry. For an IP, six additional publishers offer local list-membership checks. |
+| LEI | Legal entity reference data from GLEIF for one checksum-valid identifier. |
+| Username | An exact Keybase profile or the public projects of a known GitLab group. |
+| SHA-256 | File metadata for one supplied digest in CIRCL’s known-file reference catalog. |
+| IBAN | On-device country format and checksum validation. The full account number is omitted from the output. |
 
 **Try the local record lookups offline.** Open **Source library** and import the [fictional example CSV](examples/public-records.csv). Search for `+1 202-555-0142`, or choose **Plate**, enter `SAMPLE1`, and use `Example State` as the jurisdiction. Open the matching citation row to see its source. CSV data is available during the current session. Supply UTF-8 with a header, a title and HTTPS citation URL, and at least one searchable field per record. Include the plate jurisdiction when known.
 
 Choose **Save snapshot** on a completed search to keep the query and evidence on this device. In **Snapshots**, reopen reports, compare two searches with the same query and source selection, or delete saved reports. A citation disappearing from a later result set can reflect provider ranking or coverage. Stored reports can contain personal information.
+
+## Connections
+
+Import the example CSV and search for **Avery Example**. Enable **Follow linked contacts one hop** and choose the local collection for follow-ups. Each of the three fields on the original record leads to another cited record. The email or phone on one of those follow-up records ends that branch. The map and accessible list show the same evidence. Selecting a node explains the connection.
+
+![Connection map showing the fictional Avery Example record, its published contacts, and their one-hop results](docs/connections.png)
+
+For online searches, select the providers allowed to receive direct phone numbers, emails, or addresses. Contacts come from typed, cited fields. Matching names or text appearing near a phone number do not create edges. The default budget is eight distinct direct contacts. Choose **All direct contacts** for a larger case. Cancellation stops remaining lookups.
+
+## Public breach notices
+
+Choose **Name** for a reporting organization or **Domain** for an affected service. The on-device index contains **2,545 public incident records** as of December 6, 2026, including **1,711 Washington Attorney General filings** and **834 verified Have I Been Pwned listings**. Try the domain `dropbox.com` offline. The result shows the incident date, when HIBP published it, the types of data reported, and the original listing. A listed service does not establish that an individual account was affected.
+
+Select the live Washington or Delaware Attorney General source to check government filings by the reporting organization's published name. Select Have I Been Pwned for current public service-level incidents by domain. No affected individuals, breached credentials or raw leaked records are stored in the index. [Incident index and reproducible refresh](docs/source-review/incident-index.md) · [What each upstream project sends, receives and logs](docs/source-review/breach-sources.md)
+
+**Checking an individual account.** Choose **Email** to open HIBP’s free account check. Sensitive incidents require mailbox verification on the provider’s site. To work inside the app, import an authorized HIBP verified-domain JSON export for one exact email. The local result cites the incidents that the export lists for that address. Account imports are session-only and cannot be saved as snapshots. HIBP charges for API-based account searches. The app uses the free browser service or a file you already have. [Access and limitations](docs/source-review/breach-sources.md#checking-one-authorized-account-in-source-trace)
 
 ## Addresses and property taxes
 
@@ -53,7 +74,7 @@ Search and autocomplete requests go through the native host to a fixed set of pu
 
 Open **Source library → Public directories** for free public browser destinations and **Source review** for the searchable inventory. The inventory accounts for 434 entries from the four OSINT projects, with pricing evidence, scope, inclusion decisions and pinned source links. REA was a separate static-analysis tool used to inspect all four. [Coverage, access conditions, and security checks](docs/source-review/README.md)
 
-The five upstream repositories were examined as design references. The source review links the selected revisions and explains why features such as direct host probes and breach-database queries were excluded. The original Python CLI remains available in this repository for name and email searches. [Upstream review](REVIEW.md) · [CLI guide](cli/README.md)
+Four upstream OSINT codebases and the separate REA analysis tool were inspected at pinned revisions. The review traces provider requests and distinguishes published incident metadata, optional browser handoffs, and functionality excluded from this app. The original Python CLI remains available in this repository for name and email searches. [Upstream review](REVIEW.md) · [CLI guide](cli/README.md)
 
 ## Build and test
 

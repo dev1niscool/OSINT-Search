@@ -2,13 +2,14 @@ package io.github.dev1niscool.sourcetrace;
 
 public final class SourcesTest {
     private static void expect(boolean allowed, String url) {
-        if (Sources.accepts(url) != allowed) throw new AssertionError(url);
+        if (Sources.accepts(url, url.startsWith("https://keys.openpgp.org/") ? "application/pgp-keys" : "application/json") != allowed) throw new AssertionError(url);
     }
 
     public static void main(String[] args) throws Exception {
         for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get(args[0]))) {
             String[] test = line.split("\t");
-            expect("allow".equals(test[0]), test[1]);
+            boolean allowed = Sources.accepts(test[1], test.length == 3 ? test[2] : "application/json");
+            if (allowed != "allow".equals(test[0])) throw new AssertionError(test[1]);
         }
         java.io.ByteArrayOutputStream compressed = new java.io.ByteArrayOutputStream();
         try (java.util.zip.GZIPOutputStream gzip = new java.util.zip.GZIPOutputStream(compressed)) {

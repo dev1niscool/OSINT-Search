@@ -111,7 +111,7 @@ internal sealed class MainWindow : Form
                 try
                 {
                     var value = await core.ExecuteScriptAsync(
-                        "document.readyState === 'complete' && document.querySelector('#kinds')?.childElementCount === 6 && typeof window.SourceTraceReply === 'function'");
+                        "document.readyState === 'complete' && document.querySelector('#kinds')?.childElementCount === 12 && typeof window.SourceTraceReply === 'function'");
                     ExitCode = e.IsSuccess && value == "true" ? 0 : 1;
                 }
                 catch { ExitCode = 1; }
@@ -168,14 +168,13 @@ internal sealed class MainWindow : Form
             if (id is null || id.Length is 0 or > 128) return;
             var url = message.GetProperty("url").GetString();
             var accept = message.GetProperty("accept").GetString();
-            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || !ProviderRoutes.Allowed(uri) ||
-                accept is not ("application/json" or "application/pgp-keys"))
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || accept is null || !ProviderRoutes.Allowed(uri, accept))
                 throw new InvalidDataException();
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);
             timeout.CancelAfter(TimeSpan.FromSeconds(15));
             using var req = new HttpRequestMessage(HttpMethod.Get, uri);
             req.Headers.Accept.ParseAdd(accept);
-            req.Headers.UserAgent.ParseAdd("SourceTrace/1.0");
+            req.Headers.UserAgent.ParseAdd("SourceTrace/1.3 (+https://github.com/dev1niscool/OSINT-Search)");
             using var response = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
             if (response.StatusCode != HttpStatusCode.OK)
             {

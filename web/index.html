@@ -11,11 +11,25 @@
   <script defer src="county.js"></script>
   <script defer src="public-records.js"></script>
   <script defer src="publishers.js"></script>
+  <script defer src="registries.js"></script>
+  <script defer src="reference-records.js"></script>
+  <script defer src="community-records.js"></script>
+  <script defer src="feeds.js"></script>
+  <script defer src="breach-notices.js"></script>
+  <script defer src="state-notices.js"></script>
+  <script defer src="archives.js"></script>
+  <script defer src="notice-data.js"></script>
+  <script defer src="local-notices.js"></script>
+  <script defer src="verified-domain-import.js"></script>
   <script defer src="core.js"></script>
   <script defer src="bridge.js"></script>
   <script defer src="tax-directory.js"></script>
   <script defer src="source-inventory.js"></script>
   <script defer src="source-library.js"></script>
+  <script defer src="connections.js"></script>
+  <script defer src="graph-model.js"></script>
+  <script defer src="graph-view.js"></script>
+  <script defer src="browser-sources.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -62,6 +76,27 @@
               <p id="suggest-status" role="status" hidden></p>
             </div>
             <div id="jurisdiction-wrap" hidden><label for="jurisdiction">Issuing jurisdiction <span class="optional">Optional</span></label><input class="text-input" id="jurisdiction" placeholder="Any state or jurisdiction" list="jurisdictions" maxlength="100" autocomplete="off" spellcheck="false" aria-describedby="jurisdiction-help"><datalist id="jurisdictions"></datalist><p class="status-copy" id="jurisdiction-help">Choose a state, enter another jurisdiction, or leave this blank to search all jurisdictions in your collection.</p></div>
+            <details class="web-handoffs independent-web" id="public-web">
+              <summary>Search the public web</summary>
+              <div id="public-web-options"></div>
+            </details>
+            <section id="account-privacy" class="account-privacy" aria-labelledby="account-title" hidden>
+              <h3 id="account-title">Account exposure</h3>
+              <p>For your own email or an account you’re authorized to check. Enter the email on the official site and complete its verification to see the exposures it can disclose.</p>
+              <div class="account-subject"><span id="account-email"></span><button type="button" class="inline-btn" id="copy-account" hidden>Copy email</button></div>
+              <a class="soft-button" id="account-provider" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Check account with Have I Been Pwned</a>
+              <p class="account-domain">Opens haveibeenpwned.com without sending your email.</p>
+              <p class="status-copy" id="copy-account-status" role="status"></p>
+              <details id="verified-import" class="verified-import">
+                <summary>Check a verified-domain export on this device</summary>
+                <p>Use a Have I Been Pwned JSON export for a domain you’re authorized to manage. This checks just the email above and keeps its result in this session.</p>
+                <label for="export-domain">Verified export domain</label>
+                <input class="text-input" id="export-domain" placeholder="example.org" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="253">
+                <div class="account-actions"><button type="button" class="soft-button" id="choose-export">Choose JSON export</button><button type="button" class="inline-btn" id="remove-export" hidden>Clear import</button></div>
+                <input type="file" id="export-json" accept=".json,application/json,text/json" hidden>
+                <p class="status-copy" id="export-status" role="status"></p>
+              </details>
+            </section>
             <div class="region-fields">
               <div><label for="record-state">Record state <span class="optional">Optional</span></label><select class="text-input" id="record-state" aria-describedby="region-help"></select></div>
               <div id="record-county-wrap" hidden><label for="record-county">Missouri county</label><select class="text-input" id="record-county"></select></div>
@@ -71,7 +106,19 @@
           </div>
           <div class="sources-area">
             <div class="section-heading"><div><h2>Search sources</h2><p id="source-help">Selected services receive your query when you search.</p></div></div>
+            <button type="button" id="select-sources" class="inline-btn" hidden>Select all listed sources</button>
             <div id="source-options" aria-describedby="source-help"></div>
+            <details class="follow-panel" id="follow-panel">
+              <summary>Related contact lookups <span id="follow-summary" class="follow-summary"></span></summary>
+              <label class="follow-main"><input type="checkbox" id="follow-enabled" checked>Follow linked contacts one hop</label>
+              <p class="status-copy">Check email addresses, phone numbers, or addresses listed in the initial matching records. Selected online providers receive the values they support.</p>
+              <div id="follow-settings">
+                <label class="follow-budget">Contacts to check<select class="text-input" id="follow-budget"><option value="first">First 8 contacts</option><option value="all">All direct contacts</option></select></label>
+                <div class="follow-select-row"><b>Follow-up sources</b><button type="button" class="inline-btn" id="follow-select-all">Select all listed providers</button></div>
+                <div class="follow-options" id="follow-options"></div>
+              </div>
+            </details>
+            <button type="button" id="cancel-search" class="inline-btn" hidden>Cancel remaining lookups</button>
             <p class="error" id="search-error" role="alert" hidden></p>
           </div>
         </form>
@@ -132,6 +179,7 @@
           <div class="library-filters">
             <label>Find a module or provider<input class="text-input" id="inventory-query" type="search" placeholder="Search the inventory" maxlength="160" autocomplete="off"></label>
             <label>Project<select class="text-input" id="inventory-project"><option value="">All projects</option></select></label>
+            <label>Available through<select class="text-input" id="inventory-delivery"><option value="">All entries</option></select></label>
           </div>
           <p id="inventory-status" class="library-status" role="status"></p>
           <div id="inventory-list"></div>

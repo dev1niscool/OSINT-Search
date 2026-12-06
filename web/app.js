@@ -28,6 +28,12 @@
     link: '<path d="M14 3h7v7m0-7L10 14m0-9H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4"/>',
     list: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h2m3 0h5m-10 5h2m3 0h5"/>',
     trash: '<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
+    ip: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7.5h.1M7 17h.1"/>',
+    asn: '<rect x="9" y="2" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/>',
+    lei: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M6 9h12M6 13h2m2 0h2m2 0h2M6 16h7"/>',
+    username: '<circle cx="12" cy="11" r="3.5"/><path d="M15.5 7v6a2.5 2.5 0 0 0 5 0V11a8.5 8.5 0 1 0-3 6.5"/>',
+    sha256: '<path d="m9 3-3 18m12-18-3 18M3 9h18M2 15h18"/>',
+    iban: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20m-16 5h4"/>',
     compare: '<path d="M4 7h15l-4-4m5 14H5l4 4"/>'
   };
   function icon(name) {
@@ -52,8 +58,24 @@
     phone: ["Phone", "Enter a phone number", "tel"],
     address: ["Address", "Enter a street address", "text"],
     plate: ["Plate", "Enter a license plate", "text"],
-    domain: ["Domain", "Enter a domain, e.g. example.org", "url"]
+    domain: ["Domain", "Enter a domain, e.g. example.org", "url"],
+    ip: ["IP address", "Enter a public IPv4 or IPv6 address", "text"],
+    asn: ["ASN", "Enter an autonomous-system number, e.g. AS3333", "text"],
+    lei: ["LEI", "Enter a 20-character legal entity identifier", "text"],
+    username: ["Username", "Enter a public account handle", "text"],
+    sha256: ["File hash", "Enter a 64-character SHA-256 digest", "text"],
+    iban: ["IBAN", "Enter an IBAN to validate on this device", "text"]
   };
+  const csvKinds = new Set(["name","email","phone","address","plate"]);
+  const availableKinds = new Set([...csvKinds, ...Object.values(engine?.sources || {}).flatMap(source => source.kinds)]);
+  if (window.ReferenceIdentifiers) availableKinds.add("iban");
+  const registryKind = () => ["ip","asn","lei"].includes(kind);
+  const contactKinds = ["email","phone","address"];
+  let followLocal = true, currentSearch = null, graphView = null, submittedReport = null;
+  let viewingSavedQuery = false;
+  let verifiedSession = null, exportVersion = 0;
+  const privateSource = "verified_domain_import";
+  const followSources = new Set();
   const pages = {search: "Search", property: "Property & tax", snapshots: "Snapshots", library: "Source library"};
   const storageKey = "sourceTrace.snapshots.v1";
   let kind = "name", page = "search", rows = null, fileName = "", report = null, currentId = null;
@@ -104,6 +126,7 @@
     $("nav-count").hidden = !snapshots.length;
   }
   function go(next) {
+    if (pending && page !== next) resetResults();
     stopSuggestions();
     page = next;
     for (const [id, label] of Object.entries(pages)) {
@@ -126,6 +149,7 @@
   document.querySelectorAll("[data-page]").forEach(btn => btn.addEventListener("click", () => go(btn.dataset.page)));
   function busy(value) {
     pending = value;
+    $("cancel-search").hidden = !value;
     $("search-button").disabled = value;
     $("search-button").replaceChildren(document.createTextNode(value ? "Searching…" : "Search"), icon("arrow"));
     $("results").setAttribute("aria-busy", String(value));
@@ -133,8 +157,10 @@
   }
   function resetResults() {
     serial++;
+    currentSearch?.abort(); currentSearch = null;
+    graphView?.dispose(); graphView = null;
     busy(false);
-    report = null;
+    report = null; submittedReport = null;
     currentId = null;
     $("save-report").hidden = true;
     $("result-count").hidden = true;
@@ -145,6 +171,7 @@
     const group = $("kinds");
     group.replaceChildren();
     for (const [id, [label]] of Object.entries(kinds)) {
+      if (!availableKinds.has(id)) continue;
       const wrapper = element("label", "kind");
       const radio = element("input");
       radio.type = "radio"; radio.name = "kind"; radio.value = id;
@@ -156,7 +183,9 @@
     }
   }
   function setKind(id) {
-    kind = id; selectedSources.clear();
+    clearExport();
+    viewingSavedQuery = false; $("public-web").open = false;
+    kind = id; selectedSources.clear(); followSources.clear();
     stopSuggestions();
     $("online-suggestions").checked = false;
     $("query").value = "";
@@ -174,10 +203,11 @@
     $("query-label").textContent = label;
     $("query").placeholder = placeholder;
     $("query").inputMode = mode;
-    $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24, domain: 253}[kind];
+    $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24, domain: 253, ip: 45, asn: 16, lei: 20, username: 100, sha256: 64, iban: 48}[kind];
     $("query").setAttribute("autocapitalize", kind === "name" || kind === "address" ? "words" : "none");
     $("jurisdiction-wrap").hidden = kind !== "plate";
     $("autocomplete-wrap").hidden = kind !== "address";
+    renderPublicWeb();
     const q = $("query");
     if (kind === "address") {
       q.setAttribute("role", "combobox"); q.setAttribute("aria-autocomplete", "list");
@@ -224,7 +254,7 @@
     const suggestion = hints[i];
     if (!suggestion) return;
     $("query").value = suggestion.label;
-    stopSuggestions(); resetResults(); $("query").focus();
+    viewingSavedQuery = false; renderPublicWeb(); stopSuggestions(); resetResults(); $("query").focus();
   }
   function showHints(items) {
     hideHints();
@@ -312,31 +342,104 @@
     } else if (e.key === "Tab") stopSuggestions();
   });
   $("query").addEventListener("blur", stopSuggestions);
+  function inScope(src) {
+    return (!src.state || src.state === $("record-state").value) &&
+      (!src.county || src.county === $("record-county").value);
+  }
+  function eligibleSeedSources() {
+    let authority = null;
+    if (registryKind() && window.RegistryIdentifiers) {
+      try {authority = window.RegistryIdentifiers.authority(kind, $("query").value);} catch {}
+    }
+    return Object.entries(engine?.sources || {}).filter(([id, src]) =>
+      src.kinds.includes(kind) && inScope(src) && (!id.startsWith("rdap_") || id === authority) &&
+      (id !== privateSource || (verifiedSession && verifiedSession.email === accountEmail())));
+  }
+  function eligibleFollowSources() {
+    return Object.entries(engine?.sources || {}).filter(([id,src]) => id !== privateSource && inScope(src) && src.kinds.some(k=>contactKinds.includes(k)));
+  }
+  function renderFollow() {
+    const enabled = $("follow-enabled").checked, opts = eligibleFollowSources();
+    $("follow-panel").hidden = !window.SourceConnections || kind === "iban";
+    for (const id of followSources) if (!opts.some(([key])=>id===key)) followSources.delete(id);
+    $("follow-settings").hidden = !enabled;
+    const count = followSources.size;
+    $("follow-summary").textContent = "· " + (!enabled ? "Off" : count ? count + " online selected" :
+      (rows !== null && followLocal ? "Local only" : "No source selected"));
+    const box = $("follow-options"); box.replaceChildren();
+    if (rows !== null) box.append(sourceOption("local","Local collection",fileName,followLocal,"file",on=>{followLocal=on;renderFollow();}));
+    for (const [id,src] of opts) {
+      const types = src.kinds.filter(k=>contactKinds.includes(k)).join(", ");
+      const host = src.host + " · " + types + (id==="gravatar" ? " hash" : "");
+      box.append(sourceOption(id,src.label,host,followSources.has(id),"globe",on=>{
+        if(on)followSources.add(id);else followSources.delete(id);
+        renderFollow();
+      }));
+    }
+    $("follow-select-all").textContent = opts.length && opts.every(([id])=>followSources.has(id)) ?
+      "Clear online providers" : "Select all listed providers";
+    $("follow-select-all").hidden = !opts.length;
+  }
+  $("follow-enabled").addEventListener("change",()=>{renderFollow();resetResults();});
+  $("follow-budget").addEventListener("change",resetResults);
+  $("follow-select-all").addEventListener("click",()=>{
+    const opts=eligibleFollowSources(), remove=opts.every(([id])=>followSources.has(id));
+    followSources.clear(); if(!remove)for(const [id] of opts)followSources.add(id);
+    renderFollow();resetResults();
+  });
+  $("select-sources").addEventListener("click",()=>{
+    const opts=eligibleSeedSources(), remove=opts.every(([id])=>selectedSources.has(id));
+    selectedSources.clear(); if(!remove)for(const [id] of opts)selectedSources.add(id);
+    renderSources();resetResults();
+  });
+  $("cancel-search").addEventListener("click",()=>{resetResults();notice("Search cancelled. Remaining lookups were stopped.");});
   function renderSources() {
     const box = $("source-options");
     box.replaceChildren();
-    const services = Object.entries(engine?.sources || {}).filter(([, src]) =>
-      src.kinds.includes(kind) && (!src.state || src.state === $("record-state").value) &&
-      (!src.county || src.county === $("record-county").value));
-    $("source-help").textContent = services.length ? "Selected services receive your query when you search." : "These searches run on this device.";
+    const services = eligibleSeedSources();
+    for(const id of selectedSources)if(!services.some(([key])=>key===id))selectedSources.delete(id);
+    const selectAll=$("select-sources");
+    function updateSelectAll(){selectAll.textContent=services.every(([id])=>selectedSources.has(id)) ? "Clear listed sources" : "Select all listed sources";}
+    selectAll.hidden=services.length<2;updateSelectAll();
+    $("source-help").textContent = services.some(([,src])=>!src.localOnly) ? "Each source shows where your query goes. Choose the sources to include." : "These searches run on this device.";
     for (const [id, src] of services) {
-      const opt = sourceOption(id, src.label, src.host, selectedSources.has(id), "globe", on => {
-        if (on) selectedSources.add(id); else selectedSources.delete(id);
+      const location = id === privateSource ? "On device · this email only" : src.localOnly ? "On device · offline index" : src.host;
+      const opt = sourceOption(id, src.label, location, selectedSources.has(id), src.localOnly ? "file" : "globe", on => {
+        if (on) selectedSources.add(id); else selectedSources.delete(id); updateSelectAll();
       });
       if (id === "gravatar") opt.querySelector("span").append(element("small", "", "Sends a stable SHA-256 hash derived from the email address."));
       if (id === "certspotter") opt.querySelector("span").append(element("small", "", "Free for personal or evaluation use. Looks up this exact domain."));
+      if (src.fixedPublication) opt.querySelector("span").append(element("small", "", "Downloads a fixed public list. Your IP query stays on this device."));
+      if (id === "openlibrary_authors") opt.querySelector("span").append(element("small", "", "Public author discovery for occasional, low-volume searches."));
       if (id === "stl_parcel") {
         const tip = kind === "name" ? "Use the exact assessor-listed owner or organization name." :
           "Use a street line, e.g. 41 S Central Ave. Add city and state after a comma.";
         opt.querySelector("span").append(element("small", "", tip));
       }
       box.append(opt);
+      if (id === "official_notice_index") {
+        const credits = element("p", "notice-attribution");
+        const provider = element("a", "", "Have I Been Pwned");
+        provider.href = "https://haveibeenpwned.com/";
+        const license = element("a", "", "CC BY 4.0");
+        license.href = "https://creativecommons.org/licenses/by/4.0/";
+        for (const link of [provider, license]) {
+          link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer";
+        }
+        credits.append("Includes notices from the Washington Attorney General and a filtered catalog from ", provider, " (", license, ").");
+        box.append(credits);
+      }
     }
-    if (rows !== null && kind !== "domain") {
+    if (rows !== null && csvKinds.has(kind)) {
       box.append(sourceOption("local", "Local collection", fileName, useFile, "file", on => {useFile = on; addressCache.clear(); stopSuggestions();}));
     }
+    if (kind === "iban") box.append(context("IBAN format and checksum", "Validated locally. Account ownership and balance are outside this check.", false));
+    if (registryKind() && kind !== "lei" && !services.some(([id])=>id.startsWith("rdap_"))) {
+      const p = element("p","status-copy","Enter a public identifier to see its assigned regional registry."); box.append(p);
+    }
+    renderFollow();
     if (kind === "phone") box.append(context("Number format", "Offline calling-code context", false));
-    if (kind === "plate" && rows === null) box.append(context("Local collection required", "Import public plate records to search this device.", true));
+    if (kind === "plate" && rows === null) box.append(context("Local plate records", "Import a CSV for record matches, or choose Search the public web above.", true));
   }
   function selectFile() {
     $("csv-input").value = "";
@@ -352,7 +455,7 @@
       const parsed = engine.parseCSV(await file.text());
       if (token !== importSerial) return;
       stopSuggestions(); addressCache.clear();
-      rows = parsed; fileName = file.name; useFile = true;
+      rows = parsed; fileName = file.name; useFile = true; followLocal = true;
       renderLibrary(); renderSources(); resetResults();
       notice("Imported " + fileName + " · " + parsed.length + (parsed.length === 1 ? " record" : " records") + " available for this session.");
     } catch (e) {if (token === importSerial) notice(e.message || "The file could not be imported.");}
@@ -370,8 +473,13 @@
     importSerial++; rows = null; useFile = false; fileName = "";
     renderLibrary(); renderSources(); resetResults(); notice("The collection was removed from this session.");
   });
-  $("query").addEventListener("input", () => {resetResults(); scheduleSuggestions();});
-  $("jurisdiction").addEventListener("input", resetResults);
+  $("query").addEventListener("input", () => {
+    const hadExport = Boolean(verifiedSession);
+    clearExport(); viewingSavedQuery = false; renderPublicWeb(); resetResults();
+    if(registryKind() || hadExport)renderSources(); scheduleSuggestions();
+  });
+  $("jurisdiction").addEventListener("input", () => {renderPublicWeb(); resetResults();});
+  $("public-web").addEventListener("toggle", renderPublicWeb);
   $("search-form").addEventListener("submit", async event => {
     event.preventDefault();
     stopSuggestions();
@@ -382,20 +490,33 @@
       fieldError("Enter a search term.");
       return;
     }
-    if (kind !== "phone" && !selectedSources.size && !(kind !== "domain" && useFile && rows !== null)) {
+    if (kind !== "phone" && kind !== "iban" && !selectedSources.size && !(csvKinds.has(kind) && useFile && rows !== null)) {
+      if (!viewingSavedQuery && window.BrowserSources?.supports(kind)) {
+        $("public-web").open = true; renderPublicWeb();
+        const target = $("public-web-options").querySelector("a") || (kind === "plate" && !jurisdiction ? $("jurisdiction") : $("query"));
+        target.focus();
+        $("live").textContent = "Choose a web search engine, or select a source for record matches.";
+        return;
+      }
       fieldError(kind === "domain" ? "Select a domain record source." : kind === "plate" ? "Import a CSV containing plates and jurisdictions to run this search." :
         "Select a search source or import a local collection.");
       return;
     }
     const token = ++serial;
+    currentSearch?.abort(); currentSearch = new AbortController();
+    submittedReport = null; $("web-handoffs")?.remove();
     busy(true);
     $("live").textContent = "Searching selected sources.";
     try {
-      const result = await engine.search({kind, query, jurisdiction: kind === "plate" ? jurisdiction : "",
+      const result = await window.SourceConnections.search({kind, query, jurisdiction: kind === "plate" ? jurisdiction : "",
         state: $("record-state").value, county: $("record-county").value,
-        sources: [...selectedSources], rows: useFile && kind !== "domain" ? rows : undefined, fetch: window.sourceTraceFetch});
+        sources: [...selectedSources], rows: useFile && csvKinds.has(kind) ? rows : undefined,
+        verifiedDomainImport: selectedSources.has(privateSource) ? verifiedSession : undefined,
+        follow: kind !== "iban" && $("follow-enabled").checked, followAll: $("follow-budget").value === "all",
+        followSources: [...followSources],
+        followRows: followLocal ? rows : null, signal:currentSearch.signal, fetch:window.sourceTraceFetch});
       if (serial !== token) return;
-      report = result; currentId = null;
+      report = result; submittedReport = result; currentId = null; viewingSavedQuery = false; renderPublicWeb();
       renderReport();
       $("live").textContent = "Search finished. " + result.results.length + " matching records.";
     } catch(e) {
@@ -403,7 +524,7 @@
         resetResults();
         fieldError(e.message || "The search could not be completed.");
       }
-    } finally { if (serial === token) busy(false); }
+    } finally { if (serial === token) {currentSearch=null;busy(false);} }
   });
   function safeLink(url) {
     try {
@@ -412,6 +533,111 @@
     } catch {}
     return null;
   }
+  function webDestinations(kind, query, jurisdiction) {
+    const options = window.BrowserSources?.forQuery(kind, query, jurisdiction) || [];
+    if (!options.length) return null;
+    const fragment = document.createDocumentFragment(), links = element("nav");
+    links.setAttribute("aria-label", "Web search destinations");
+    const term = kind === "plate" ? query + " " + jurisdiction : query;
+    fragment.append(element("p", "", "Choose a search engine to send “" + term + "” to its website in your browser."));
+    for (const option of options) {
+      const url = safeLink(option.url);
+      if (!url || url.hostname !== option.host) continue;
+      const link = element("a", "citation", option.label + " · " + option.host);
+      link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.referrerPolicy = "no-referrer";
+      link.append(icon("link")); links.append(link);
+    }
+    fragment.append(links);
+    return fragment;
+  }
+  function renderPublicWeb() {
+    renderAccountActions();
+    const panel = $("public-web"), content = $("public-web-options");
+    panel.hidden = !window.BrowserSources?.supports(kind) || viewingSavedQuery;
+    content.replaceChildren();
+    if ($("web-handoffs")) $("web-handoffs").hidden = panel.open && !panel.hidden;
+    if (panel.hidden || !panel.open) return;
+    let message = "Enter a " + kinds[kind][0].toLowerCase() + " in the search field.";
+    const raw = $("query").value, issuer = $("jurisdiction").value.trim();
+    if (raw.trim()) {
+      try {
+        const query = engine.normalizeQuery(kind, raw);
+        const links = webDestinations(kind, query, issuer);
+        if (links) {content.append(links); return;}
+        message = kind === "plate" ? "Enter the issuing state or jurisdiction to search for this plate on the web." : "Enter a valid query.";
+      } catch (error) {message = error.message;}
+    }
+    content.append(element("p", "", message));
+  }
+
+  function accountEmail() {
+    if (kind !== "email" || viewingSavedQuery) return "";
+    try {return engine.normalizeQuery("email", $("query").value);} catch {return "";}
+  }
+  function renderAccountActions() {
+    const email = accountEmail(), link = $("account-provider");
+    $("account-privacy").hidden = !email;
+    $("account-email").textContent = email;
+    $("copy-account").hidden = !email || typeof navigator.clipboard?.writeText !== "function";
+    if (email) link.href = "https://haveibeenpwned.com/";
+    else link.removeAttribute("href");
+    $("verified-import").hidden = !window.VerifiedDomainImport;
+    if (!email) $("verified-import").open = false;
+  }
+  $("copy-account").addEventListener("click", async () => {
+    const email = accountEmail();
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (email === accountEmail()) $("copy-account-status").textContent = "Email copied.";
+    } catch {
+      if (email === accountEmail()) $("copy-account-status").textContent = "Select the email above to copy it on this device.";
+    }
+  });
+  function clearExport(keepDomain = false) {
+    exportVersion++;
+    if (verifiedSession) window.VerifiedDomainImport.release(verifiedSession);
+    verifiedSession = null; selectedSources.delete(privateSource);
+    $("export-json").value = ""; $("remove-export").hidden = true;
+    $("export-status").textContent = ""; $("copy-account-status").textContent = "";
+    if (!keepDomain) $("export-domain").value = "";
+  }
+  function exportScope() {
+    const email = accountEmail(), domain = engine.normalizeQuery("domain", $("export-domain").value);
+    if (!email || email.slice(email.lastIndexOf("@")+1) !== domain) throw new Error("Enter the verified domain for the email above.");
+    return {domain,email};
+  }
+  $("export-domain").addEventListener("input", () => {
+    const hadExport = Boolean(verifiedSession);
+    clearExport(true);
+    if (hadExport) {renderSources(); resetResults();}
+  });
+  $("choose-export").addEventListener("click", () => {
+    try {
+      exportScope(); $("export-status").textContent = ""; $("export-json").value = ""; $("export-json").click();
+    } catch { $("export-status").textContent = "Enter the email’s verified domain before choosing its export."; }
+  });
+  $("export-json").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+    clearExport(true); const token = exportVersion;
+    renderSources(); resetResults();
+    try {
+      const scope = exportScope();
+      if (file.size > 4 * 1024 * 1024) throw new Error("Choose an export up to 4 MiB.");
+      const raw = await file.text();
+      if (token !== exportVersion) return;
+      verifiedSession = window.VerifiedDomainImport.parse(raw, scope);
+      selectedSources.add(privateSource); $("remove-export").hidden = false;
+      $("export-status").textContent = "Ready. Search to check this email in the imported export.";
+      renderSources();
+    } catch (error) {
+      if (token === exportVersion) $("export-status").textContent = error.message || "The export could not be read.";
+    }
+  });
+  $("remove-export").addEventListener("click", () => {
+    clearExport(); renderSources(); resetResults(); $("export-status").textContent = "The import was cleared.";
+  });
   function portalCard(portal) {
     const card = element("article", "portal"), url = safeLink(portal.url);
     card.append(element("h3", "", portal.label || portal.name));
@@ -508,10 +734,11 @@
   }
   function renderReport() {
     const box = $("results");
-    box.replaceChildren();
+    graphView?.dispose(); graphView=window.SourceGraphView.create(report,sourceLabel);
+    box.replaceChildren(graphView.element);
     $("result-count").hidden = false;
     $("result-count").textContent = String(report.results.length);
-    $("save-report").hidden = false; $("save-report").disabled = !!currentId;
+    $("save-report").hidden = report.kind === "iban" || report.private === true || Boolean(report.sources[privateSource]); $("save-report").disabled = !!currentId;
     $("save-report").replaceChildren(icon("bookmark"), document.createTextNode(currentId ? "Snapshot saved" : "Save snapshot"));
     const statuses = element("ul", "source-status-list");
     let errors = 0;
@@ -519,10 +746,20 @@
       const failed = state.status === "error";
       if (failed) errors++;
       statuses.append(element("li", failed ? "failed" : "", sourceLabel(id) + " · " +
-        (failed ? state.message || "Source unavailable" : state.matches + (state.matches === 1 ? " match" : " matches"))));
+        (failed ? state.message || "Source unavailable" : state.matches + (state.matches === 1 ? " match" : " matches") +
+          (state.message ? " · " + state.message : ""))));
     }
     if (statuses.childElementCount) box.append(statuses);
     if (report.context) box.append(element("p", "status-box", report.context));
+    const completed = Object.values(report.sources).some(source => source.status === "ok") || Boolean(report.context);
+    if (completed && report === submittedReport && !currentId) {
+      const links = webDestinations(report.kind, report.query, report.jurisdiction);
+      if (links) {
+        const panel = element("section", "web-handoffs");
+        panel.id = "web-handoffs"; panel.hidden = $("public-web").open;
+        panel.append(element("h3", "", "Search the web"), links); box.append(panel);
+      }
+    }
     if (!report.results.length) {
       if (errors && errors === Object.keys(report.sources).length) {
         box.append(empty("Sources unavailable", "The selected sources could not complete this lookup."));
@@ -566,23 +803,26 @@
     }
   }
   $("save-report").addEventListener("click", () => {
-    if (!report || currentId) return;
+    if (!report || report.kind === "iban" || report.private === true || report.sources[privateSource] || currentId) return;
     const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
     if (!store([{id, report}, ...snapshots])) return;
-    currentId = id; refreshCount(); renderReport();
+    currentId = id; viewingSavedQuery = true; $("public-web").open = false; renderPublicWeb(); refreshCount(); renderReport();
     $("live").textContent = "Snapshot saved on this device.";
   });
   function openSnapshot(snapshot) {
-    serial++; busy(false); go("search"); fieldError("");
+    clearExport();
+    viewingSavedQuery = true; $("public-web").open = false;
+    currentSearch?.abort(); currentSearch=null; serial++; busy(false); go("search"); fieldError("");
     kind = snapshot.report.kind;
-    selectedSources = new Set(); useFile = false;
+    selectedSources = new Set(); followSources.clear(); useFile = false;
     $("record-state").value = snapshot.report.state || "";
     $("record-county").value = snapshot.report.county || "";
     updateRegion(); updateInput(); renderSources();
     $("query").value = snapshot.report.query;
+    if (registryKind()) renderSources();
     $("jurisdiction").value = snapshot.report.jurisdiction || "";
     $("online-suggestions").checked = false;
-    report = snapshot.report; currentId = snapshot.id;
+    report = snapshot.report; submittedReport = null; currentId = snapshot.id;
     renderReport();
     $("results-title").setAttribute("tabindex", "-1");
     $("results-title").focus();

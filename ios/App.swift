@@ -87,7 +87,7 @@ final class SearchViewController: UIViewController, WKScriptMessageHandler, WKNa
         guard ProcessInfo.processInfo.arguments.contains("--interface-smoke-test") else { return }
         let script = """
             const controls = document.querySelectorAll("#kinds input[type=radio]").length;
-            if (controls !== 6 || !document.title || typeof window.SourceTraceReply !== "function" || !window.webkit.messageHandlers.sourceTrace)
+            if (controls !== 12 || !document.title || typeof window.SourceTraceReply !== "function" || !window.webkit.messageHandlers.sourceTrace)
                 throw Error("Search interface did not load");
             localStorage.setItem("source-trace-smoke", "ok");
             localStorage.removeItem("source-trace-smoke");

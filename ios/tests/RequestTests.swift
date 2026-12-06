@@ -5,8 +5,8 @@ struct RequestTests {
     static func main() throws {
         let fixture = try String(contentsOfFile: CommandLine.arguments[1], encoding: .utf8)
         for line in fixture.split(separator: "\n") {
-            let test = line.split(separator: "\t", maxSplits: 1)
-            let allowed = ProviderRequest.make(String(test[1]), accept: "application/json") != nil
+            let test = line.split(separator: "\t")
+            let allowed = ProviderRequest.make(String(test[1]), accept: test.count == 3 ? String(test[2]) : "application/json") != nil
             precondition(allowed == (test[0] == "allow"), "Unexpected route decision: " + String(test[1]))
         }
 

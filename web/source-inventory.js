@@ -192,7 +192,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AlienVault OTX",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -203,7 +205,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Anubis",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -214,7 +218,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BeVigil",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -225,7 +231,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BufferOver",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -236,7 +244,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BuiltWith",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -247,7 +257,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "C99",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -259,7 +271,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
       "access_url": "https://docs.censys.com/reference/get-started",
-      "delivery": "Browser · Censys certificate records only"
+      "delivery": "Browser · Censys certificate records only",
+      "service": "Censys",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -271,7 +285,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
       "access_url": "https://sslmate.com/ct_search_api/",
-      "delivery": "App lookup · Cert Spotter records for one exact domain"
+      "delivery": "App lookup · exact-domain issuance, personal or evaluation use",
+      "service": "SSLMate Cert Spotter",
+      "lookup_ids": "certspotter"
     },
     {
       "project": "Subfinder",
@@ -282,7 +298,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Chaos",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -293,7 +311,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ChinaZ",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -305,7 +325,9 @@ globalThis.SourceAudit = {
       "assessment": "Archived URL index scoped to domains. The index does not perform full-text people search.",
       "kind": "registered, opt-in selection",
       "access_url": "https://commoncrawl.org/overview",
-      "delivery": "Browser · Common Crawl index"
+      "delivery": "App lookup · one indexed capture of the exact HTTPS homepage",
+      "service": "Common Crawl",
+      "lookup_ids": "commoncrawl_homepage"
     },
     {
       "project": "Subfinder",
@@ -316,7 +338,9 @@ globalThis.SourceAudit = {
       "access": "API credential optional in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "crt.name",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -327,7 +351,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Certificate-domain context only. A shared certificate does not identify an individual.",
       "kind": "registered, default selection",
-      "delivery": "Browser · crt.sh"
+      "delivery": "App lookup · exact hostname certificate issuance",
+      "service": "crt.sh",
+      "lookup_ids": "crtsh_certificate"
     },
     {
       "project": "Subfinder",
@@ -338,7 +364,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DigitalYama",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -349,7 +377,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSDB",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -360,7 +390,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSDumpster",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -371,7 +403,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSRepo",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -382,7 +416,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DomainsProject",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -393,7 +429,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Driftnet",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -404,7 +442,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FOFA",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -415,7 +455,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FullHunt",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -426,7 +468,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "This adapter searches code for domain strings. A separate public profile lookup for a known handle can surface voluntarily published profile details.",
       "kind": "registered, opt-in selection",
-      "delivery": "Related app lookup · GitHub organization directory"
+      "delivery": "Related app lookup · GitHub organization search",
+      "service": "GitHub",
+      "lookup_ids": "github_names"
     },
     {
       "project": "Subfinder",
@@ -435,9 +479,11 @@ globalThis.SourceAudit = {
       "url": "https://github.com/projectdiscovery/subfinder/blob/8e6a903f2dcf26999d42aa8b3d63788b1849b588/pkg/subscraping/sources/gitlab/gitlab.go",
       "behavior": "HTTPS code search and raw source-file reads at gitlab.com. Searches content for domain matches.",
       "access": "API credential required by this adapter. Current free/paid access unverified.",
-      "assessment": "Searches code blobs for domains. A separate public profile lookup for a known handle would be a different route. This source is absent from the active registry.",
+      "assessment": "Searches code blobs for domains. A separate public profile lookup for a known handle would be a different route. This source is absent from the active registry. The delivery field specifies the narrower record available in Source Trace.",
       "kind": "source file present, unregistered",
-      "delivery": "Browser · GitLab public projects"
+      "delivery": "Related app lookup · published projects of one known public group",
+      "service": "GitLab",
+      "lookup_ids": "gitlab_group"
     },
     {
       "project": "Subfinder",
@@ -449,7 +495,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
       "access_url": "https://hackertarget.com/ip-tools/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "HackerTarget",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -460,7 +508,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Derived from infostealer intelligence. Avoid for a public-publication search.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hudson Rock",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -471,7 +521,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Phonebook-branded search is used here for domain indicators. No evidence this module performs a public person or telephone directory search.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Intelligence X",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -482,7 +534,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "LeakIX",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -493,7 +547,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "MerkleMap",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -505,7 +561,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
       "access_url": "https://docs.netlas.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Netlas",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -516,7 +574,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ONYPHE",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -527,7 +587,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Profundis",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -538,7 +600,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "PugRecon",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -549,7 +613,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Quake",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -560,7 +626,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "RapidDNS",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -571,7 +639,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter. This source is absent from the active registry.",
       "kind": "source file present, unregistered",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ReconCloud",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -582,7 +652,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Reconeer",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -593,7 +665,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "RedHunt Labs",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -604,7 +678,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Robtex",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -615,7 +691,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ScanMalware",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -626,7 +704,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SecurityTrails",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -637,7 +717,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Shodan",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -648,7 +730,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter. Initial request uses plaintext HTTP.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SiteDossier",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -659,7 +743,9 @@ globalThis.SourceAudit = {
       "access": "API credential optional in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Subdomain Center",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -670,7 +756,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "THC",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -681,7 +769,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ThreatBook",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -692,7 +782,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Searches the provider index for domain observations. This path does not submit a scanning job.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "urlscan.io",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -704,7 +796,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
       "access_url": "https://docs.virustotal.com/reference/public-vs-premium-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "VirusTotal",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -715,7 +809,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this adapter. Current free/paid access unverified.",
       "assessment": "Domain/URL historical context. Archive history is not proof of current contact details.",
       "kind": "registered, opt-in selection",
-      "delivery": "App lookup · existing Wayback homepage capture"
+      "delivery": "App lookup · exact Wayback homepage capture. Open Library also provides author discovery.",
+      "service": "Internet Archive",
+      "lookup_ids": "wayback openlibrary_authors"
     },
     {
       "project": "Subfinder",
@@ -726,7 +822,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "WhoisXML API",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -737,7 +835,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, default selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Windvane",
+      "lookup_ids": ""
     },
     {
       "project": "Subfinder",
@@ -748,7 +848,9 @@ globalThis.SourceAudit = {
       "access": "API credential required by this adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered, opt-in selection",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ZoomEye",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -759,7 +861,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BinaryEdge",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -770,7 +874,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Chaos",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -781,7 +887,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Certificate-domain context only. A shared certificate does not identify an individual.",
       "kind": "registered plugin",
-      "delivery": "Browser · crt.sh"
+      "delivery": "App lookup · exact hostname certificate issuance",
+      "service": "crt.sh",
+      "lookup_ids": "crtsh_certificate"
     },
     {
       "project": "Amass",
@@ -792,7 +900,9 @@ globalThis.SourceAudit = {
       "access": "Optional credentials. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSRepo",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -803,7 +913,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Source-code matches may lack identity context. Public code is not a people directory.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "grep.app",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -815,7 +927,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
       "access_url": "https://hackertarget.com/ip-tools/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "HackerTarget",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -827,7 +941,9 @@ globalThis.SourceAudit = {
       "assessment": "Keyed discovery/verification of business contacts. The source is commented out at this revision.",
       "kind": "disabled source code",
       "access_url": "https://hunter.io/pricing",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hunter",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -838,7 +954,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "LeakIX",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -849,7 +967,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "PassiveTotal",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -860,7 +980,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Account-based contact enrichment, not a public publication trail for a specific person.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Prospeo",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -871,7 +993,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SecurityTrails",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -883,7 +1007,9 @@ globalThis.SourceAudit = {
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
       "access_url": "https://docs.virustotal.com/reference/public-vs-premium-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "VirusTotal",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -894,7 +1020,9 @@ globalThis.SourceAudit = {
       "access": "Credentials required by adapter. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ZETAlytics",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -905,7 +1033,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Source label and destination differ. A Bing-specific consumer should never silently send a query to Ask.com.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only · module contacts Ask"
+      "delivery": "Reviewed only · module contacts Ask",
+      "service": "Bing (Ask.com destination)",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -916,7 +1046,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSHistory",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -927,7 +1059,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Search-engine frontend. A separate user-selected exact-phrase web search can cover publicly indexed names, emails, business phones and addresses. Matches are leads.",
       "kind": "registered plugin",
-      "delivery": "Browser · DuckDuckGo"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "DuckDuckGo",
+      "lookup_ids": "browser:duckduckgo"
     },
     {
       "project": "Amass",
@@ -938,7 +1072,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Routing data only.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "IPverse",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -949,7 +1085,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "RapidDNS",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -960,7 +1098,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Domain/subdomain evidence only. No personal-name, mailbox, telephone, or street-address search in this adapter.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SiteDossier",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -971,7 +1111,9 @@ globalThis.SourceAudit = {
       "access": "No API key in this plugin. Current free/paid access unverified.",
       "assessment": "Domain/URL historical context. Archive history is not proof of current contact details.",
       "kind": "registered plugin",
-      "delivery": "App lookup · existing Wayback homepage capture"
+      "delivery": "App lookup · exact Wayback homepage capture. Open Library also provides author discovery.",
+      "service": "Internet Archive",
+      "lookup_ids": "wayback openlibrary_authors"
     },
     {
       "project": "Amass",
@@ -983,7 +1125,9 @@ globalThis.SourceAudit = {
       "assessment": "Fit for organization legal names and published legal and HQ addresses. Does not index private people by phone or email.",
       "kind": "registered plugin",
       "access_url": "https://www.gleif.org/en/lei-data/access-and-use-lei-data",
-      "delivery": "App lookup · GLEIF legal entity records"
+      "delivery": "App lookup · legal entity by name or exact LEI",
+      "service": "GLEIF",
+      "lookup_ids": "gleif gleif_lei"
     },
     {
       "project": "Amass",
@@ -994,7 +1138,9 @@ globalThis.SourceAudit = {
       "access": "Configured API key required. Current free/paid access unverified.",
       "assessment": "Commercial contact or company intelligence. Source may include employees and other individuals. Distinguish provider claims from public self-publication.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Aviato",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1006,7 +1152,9 @@ globalThis.SourceAudit = {
       "assessment": "Registry/discretionary contact details for infrastructure. An RDAP organization contact is not identity proof for a named individual.",
       "kind": "registered plugin",
       "access_url": "https://www.iana.org/assignments/rdap-ipv4/rdap-ipv4.xhtml",
-      "delivery": "Browser · ICANN and registry lookups"
+      "delivery": "App lookup · IANA selects the responsible registry for one IP or ASN",
+      "service": "Regional internet registries",
+      "lookup_ids": "rdap_arin rdap_apnic rdap_afrinic rdap_lacnic rdap_ripe"
     },
     {
       "project": "Amass",
@@ -1017,7 +1165,9 @@ globalThis.SourceAudit = {
       "access": "No API key in the plugin. Current free/paid access unverified.",
       "assessment": "Network identifiers only.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BGP.Tools",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1028,7 +1178,9 @@ globalThis.SourceAudit = {
       "access": "No API key in plugin. Current free/paid access unverified.",
       "assessment": "Domain registration metadata may be redacted, proxied or stale. No independent personal telephone or address lookup.",
       "kind": "registered plugin",
-      "delivery": "Browser · ICANN and registry lookups"
+      "delivery": "Browser · ICANN and registry lookups",
+      "service": "WHOIS",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1039,7 +1191,9 @@ globalThis.SourceAudit = {
       "access": "No provider API key in plugin. Current free/paid access unverified.",
       "assessment": "Infrastructure queries can reach resolver and authoritative infrastructure. No role for personal-name, email, phone or address search.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1050,7 +1204,9 @@ globalThis.SourceAudit = {
       "access": "No provider API key. Current free/paid access unverified.",
       "assessment": "Active probing. Omit for a public-record search.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "HTTP probing",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1061,7 +1217,9 @@ globalThis.SourceAudit = {
       "access": "No provider API key. Current free/paid access unverified.",
       "assessment": "Active service inspection. Omit for a public-record search.",
       "kind": "registered plugin",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "JARM-Fingerprint",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1072,7 +1230,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Local observation provenance can inform deduplication.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Known-FQDN",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1083,7 +1243,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Infrastructure only.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "IP-Netblock",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1094,7 +1256,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Generated hypotheses, not public source records.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FQDN-Alterations",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1105,7 +1269,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Infrastructure-derived graph data.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS-SD",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1116,7 +1282,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Computed relations are not independent verification of personal identity.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Horizontals",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1127,7 +1295,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Not a public source of person records.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Service-Banner-URLs",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1138,7 +1308,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Transformation of an existing address. Does not verify mailbox ownership.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Email-Expansion",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1149,7 +1321,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Transformation of existing contact information. No new directory lookup.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Contract-Record-Expansion (upstream spelling)",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1160,7 +1334,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Certificate contact data cannot establish personal identity.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "TLSCert-Expansion",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1171,7 +1347,9 @@ globalThis.SourceAudit = {
       "access": "No separate provider fee for the transform.",
       "assessment": "Query-agnostic local parsing idea.",
       "kind": "registered transform",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "URL-Expansion",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1182,7 +1360,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "360PassiveDNS",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1193,7 +1373,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "ASNLookup",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1204,7 +1386,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Ahrefs",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1215,7 +1399,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "AlienVault",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1226,7 +1412,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "BeVigil",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1237,7 +1425,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "BigDataCloud",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1248,7 +1438,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "BinaryEdge",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1259,7 +1451,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "BufferOver",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1270,7 +1464,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "BuiltWith",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1281,7 +1477,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "C99",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1292,7 +1490,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Chaos",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1301,9 +1501,11 @@ globalThis.SourceAudit = {
       "url": "https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/resources/datasources.yaml#L60-L64",
       "behavior": "Commented example declaration. No network operation in this YAML entry.",
       "access": "Example credential fields: username, password. Current pricing, API entitlement and availability unverified.",
-      "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
+      "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types. The delivery field specifies the narrower record available in Source Trace.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Related app lookup · freely published known-file SHA-256 metadata",
+      "service": "CIRCL",
+      "lookup_ids": "circl_hash"
     },
     {
       "project": "Amass",
@@ -1314,7 +1516,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: username, apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "CertCentral",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1325,7 +1529,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "DNSDB",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1336,7 +1542,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "DNSRepo",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1347,7 +1555,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Detectify",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1358,7 +1568,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: username, apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "FOFA",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1369,7 +1581,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "FullHunt",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1380,7 +1594,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Related app lookup · GitHub organization directory"
+      "delivery": "Example configuration · Related app lookup · GitHub organization search",
+      "service": "GitHub",
+      "lookup_ids": "github_names"
     },
     {
       "project": "Amass",
@@ -1389,9 +1605,11 @@ globalThis.SourceAudit = {
       "url": "https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/resources/datasources.yaml#L98-L102",
       "behavior": "Commented example declaration. No network operation in this YAML entry.",
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
-      "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
+      "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types. The delivery field specifies the narrower record available in Source Trace.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Browser · GitLab public projects"
+      "delivery": "Example configuration · Related app lookup · published projects of one known public group",
+      "service": "GitLab",
+      "lookup_ids": "gitlab_group"
     },
     {
       "project": "Amass",
@@ -1403,7 +1621,9 @@ globalThis.SourceAudit = {
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
       "access_url": "https://hackertarget.com/ip-tools/",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "HackerTarget",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1415,7 +1635,9 @@ globalThis.SourceAudit = {
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
       "access_url": "https://hunter.io/pricing",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Hunter",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1426,7 +1648,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "IntelX",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1437,7 +1661,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "IPdata",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1448,7 +1674,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "IPinfo",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1459,7 +1687,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "LeakIX",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1471,7 +1701,9 @@ globalThis.SourceAudit = {
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
       "access_url": "https://docs.netlas.io/",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Netlas",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1482,7 +1714,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: username, apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "PassiveTotal",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1493,7 +1727,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "PentestTools",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1504,7 +1740,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "PublicWWW",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1515,7 +1753,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "SecurityTrails",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1526,7 +1766,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Shodan",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1537,7 +1779,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "URLScan",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1549,7 +1793,9 @@ globalThis.SourceAudit = {
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
       "access_url": "https://docs.virustotal.com/reference/public-vs-premium-api",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "VirusTotal",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1560,7 +1806,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "WhoisXMLAPI",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1571,7 +1819,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: username, apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "Yandex",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1582,7 +1832,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: apikey. Current pricing, API entitlement and availability unverified.",
       "assessment": "See the separately inventoried source implementation.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "ZETAlytics",
+      "lookup_ids": ""
     },
     {
       "project": "Amass",
@@ -1593,7 +1845,9 @@ globalThis.SourceAudit = {
       "access": "Example credential fields: username, password. Current pricing, API entitlement and availability unverified.",
       "assessment": "Configuration example only. No registered plugin of this name in the pinned loader. Name alone does not establish supported query types.",
       "kind": "configuration entry",
-      "delivery": "Example configuration · Reviewed only"
+      "delivery": "Example configuration · Reviewed only",
+      "service": "ZoomEye",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1603,7 +1857,9 @@ globalThis.SourceAudit = {
       "behavior": "Output or development module. Stores scan results into the back-end SpiderFoot database. You will need this.",
       "access": "No external provider account applies.",
       "assessment": "Internal database output. Source Trace retains a search only when the user saves it.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SpiderFoot database backend",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1613,7 +1869,9 @@ globalThis.SourceAudit = {
       "behavior": "Output or development module. Dumps output to standard out. Used for when a SpiderFoot scan is run via the command-line.",
       "access": "No external provider account applies.",
       "assessment": "Command-line rendering and output. No lookup provider is involved.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SpiderFoot terminal output",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1624,7 +1882,9 @@ globalThis.SourceAudit = {
       "access": "Separate product keys in the module. The phone API advertises limited free testing with a key. No other product tier verified here. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "Phone validation and formatting could use the phone product with a user-owned key or the provider’s own lookup page. The IP and business enrichment products need separate evaluation.",
       "access_url": "https://www.abstractapi.com/api/phone-validation-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AbstractAPI",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1633,8 +1893,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_abusech.py",
       "behavior": "Lookup or enrichment. Check if a host/domain, IP address or netblock is malicious according to Abuse.ch. Outputs include malicious ipaddr, malicious internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
-      "assessment": "Compares hosts and addresses with Feodo Tracker, SSLBL and URLhaus feeds. These are infrastructure reputation indicators.",
-      "delivery": "Reviewed only"
+      "assessment": "Compares hosts and addresses with Feodo Tracker, SSLBL and URLhaus feeds. These are infrastructure reputation indicators. The operator identifies its Feodo Tracker feed as currently empty. The app does not import URLhaus files or sample links.",
+      "delivery": "Reviewed only",
+      "service": "abuse.ch (Feodo Tracker, SSLBL, URLhaus)",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1644,7 +1906,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if an IP address is malicious according to AbuseIPDB.com blacklist. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "AbuseIPDB classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AbuseIPDB",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1654,7 +1918,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is in the Abusix Mail Intelligence blacklist. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Abusix Mail Intelligence classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Abusix Mail Intelligence",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1664,7 +1930,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Fetches the mutable WhatsMyName site manifest and uses its site-specific account checks on derived or supplied usernames.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Downloads a changing WhatsMyName manifest and probes many sites for inferred handles. Exclude batch account enumeration and alias matching across unrelated services.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "WhatsMyName site catalog",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1674,7 +1942,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if linked pages would be blocked by AdBlock Plus. Outputs include url adblocked internal, url adblocked external.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Adblock Plus EasyList",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1684,7 +1954,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by AdGuard DNS. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AdGuard DNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1694,7 +1966,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Tor 'Ahmia' search engine for mentions of the target. Outputs include darknet mention url, darknet mention content.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Searches leak publications or hidden-service indexes. Exclude from official-directory and cited-publication lookups.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Ahmia",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1704,7 +1978,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from AlienVault Open Threat Exchange (OTX). Outputs include ip address, ipv6 address.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "AlienVault OTX classifies infrastructure or its reputation. A ip address event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AlienVault OTX",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1714,7 +1990,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if an IP or netblock is malicious according to the AlienVault IP Reputation database. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "AlienVault IP Reputation classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AlienVault IP Reputation",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1724,7 +2002,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Apple iTunes for mobile apps. Outputs include appstore entry, internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Public software listings can establish a publisher or seller credit. A developer name is weak person evidence and store promotional-content terms need review.",
-      "delivery": "App lookup · Apple App Store publisher credit"
+      "delivery": "App lookup · Apple App Store publisher credit",
+      "service": "Apple App Store",
+      "lookup_ids": "apple_publishers"
     },
     {
       "project": "SpiderFoot",
@@ -1734,7 +2014,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identifies historic versions of interesting files/pages from the Wayback Machine. Outputs include interesting file historic, url password historic.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Checks the Wayback Machine for previously seen URLs, which can contextualize known public citations. Omit recursive target URL discovery.",
-      "delivery": "App lookup · existing Wayback homepage capture"
+      "delivery": "App lookup · exact Wayback homepage capture. Open Library also provides author discovery.",
+      "service": "Internet Archive",
+      "lookup_ids": "wayback openlibrary_authors"
     },
     {
       "project": "SpiderFoot",
@@ -1744,7 +2026,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries ARIN registry for contact information. Outputs include human name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Browser · ARIN registration search"
+      "delivery": "App lookup · ARIN registration for one known public IP or ASN",
+      "service": "Regional internet registries",
+      "lookup_ids": "rdap_arin"
     },
     {
       "project": "SpiderFoot",
@@ -1754,7 +2038,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search for potential Azure blobs associated with the target and attempt to list their contents. Outputs include cloud storage bucket.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Bucket discovery or object listing may surface inadvertently exposed material. Exclude storage discovery from public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Azure Blob Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1764,7 +2050,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify Base64-encoded strings in URLs, often revealing interesting hidden information.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "A content transformation or digest does not provide an independent public citation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Base64 Decoder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1774,7 +2062,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain network information from BGPView API. Outputs include bgp as member, netblock member.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "BGPView contributes bgp as member, netblock member, netblockv6 member to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BGPView",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1784,7 +2074,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from BinaryEdge.io Internet scanning systems, including breaches, vulnerabilities, torrents and passive DNS.",
       "access": "The pinned module requires configured API credentials: binaryedge_api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BinaryEdge",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1794,7 +2086,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from bing to identify sub-domains and links. Outputs include linked url internal.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Bing contributes linked url internal to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Browser · Bing"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "Bing",
+      "lookup_ids": "browser:bing"
     },
     {
       "project": "SpiderFoot",
@@ -1804,7 +2098,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Bing for hosts sharing the same IP. Outputs include co hosted site, ip address.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Bing (Shared IPs) contributes co hosted site, ip address to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Bing (Shared IPs)",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1814,7 +2110,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Attempt to identify strings in binary content.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Fetches binary content for string inspection. Exclude downloaded-binary inspection.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Binary String Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1824,7 +2122,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify bitcoin addresses in scraped webpages.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Bitcoin Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1834,7 +2134,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check Bitcoin addresses against the bitcoinabuse.com database of suspect/malicious addresses. Outputs include malicious bitcoin address.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BitcoinAbuse",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1844,7 +2146,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check for Bitcoin addresses against the Bitcoin Who's Who database of suspect/malicious addresses. Outputs include malicious bitcoin address.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Bitcoin Who's Who",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1853,8 +2157,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_blockchain.py",
       "behavior": "Lookup or enrichment. Queries blockchain.info to find the balance of identified bitcoin wallet addresses. Outputs include bitcoin balance.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
-      "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation.",
-      "delivery": "Reviewed only"
+      "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation. The public documentation now advertises API keys and pay-per-request access. A single unauthenticated HTTP 200 did not establish a free professional plan.",
+      "delivery": "Reviewed only",
+      "service": "Blockchain",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1864,7 +2170,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP is malicious according to blocklist.de. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "blocklist.de classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "App lookup · one IP checked locally against the published list",
+      "service": "blocklist.de",
+      "lookup_ids": "blocklist_de"
     },
     {
       "project": "SpiderFoot",
@@ -1874,7 +2182,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Searches BotScout.com's database of spam-bot IP addresses and e-mail addresses. Outputs include malicious ipaddr, blacklisted ipaddr.",
       "access": "Optional credential support in the pinned module: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "Email/IP reputation reflects a provider’s rating, not ownership or published identity. Exclude reputation enrichment.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BotScout",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1884,7 +2194,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a domain is malicious according to botvrij.eu. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "botvrij.eu classifies infrastructure or its reputation. A blacklisted internet name event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "botvrij.eu",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1894,7 +2206,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query BuiltWith.com's Domain API for information about your target's web technology stack, e-mail addresses and more. Outputs include internet name, emailaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BuiltWith",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1904,7 +2218,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries the C99 API which offers various data (geo location, proxy detection, phone lookup, etc). Outputs include geoinfo, internet name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "A credentialed bundle combines IP, proxy and phone lookups. No independently verified zero-cost phone endpoint was established.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "C99",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1914,7 +2230,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Lookup US phone number location and reputation information. Outputs include geoinfo, malicious phone number.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Crowd reports about callers can conflict and phone numbers can be reassigned. Omit reverse-caller identity and reputation inference.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CallerName",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1924,7 +2242,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain host information from Censys.io. Outputs include bgp as member, udp port open.",
       "access": "The pinned module requires configured API credentials: censys_api_key_uid, censys_api_key_secret. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Censys contributes bgp as member, udp port open, tcp port open to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Browser · Censys certificate records only"
+      "delivery": "Browser · Censys certificate records only",
+      "service": "Censys",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1934,7 +2254,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather information about SSL certificates from SSLMate CertSpotter API. Outputs include internet name, internet name unresolved.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Certificates or historical DNS records support hostname observations. Exclude domain and network pivoting in person or public record searches.",
-      "delivery": "App lookup · Cert Spotter records for one exact domain"
+      "delivery": "App lookup · exact-domain issuance, personal or evaluation use",
+      "service": "SSLMate Cert Spotter",
+      "lookup_ids": "certspotter"
     },
     {
       "project": "SpiderFoot",
@@ -1944,7 +2266,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is malicious according to Collective Intelligence Network Security (CINS) Army list. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "CINS Army List classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "App lookup · one IP checked locally against the published list",
+      "service": "CINS Army",
+      "lookup_ids": "cins_army"
     },
     {
       "project": "SpiderFoot",
@@ -1953,8 +2277,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_circllu.py",
       "behavior": "Lookup or enrichment. Obtain information from CIRCL.LU's Passive DNS and Passive SSL databases. Outputs include ip address, ssl certificate issued.",
       "access": "The pinned module requires configured API credentials: api_key_login, api_key_password. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
-      "assessment": "Certificates or historical DNS records support hostname observations. Exclude domain and network pivoting in person or public record searches.",
-      "delivery": "Reviewed only"
+      "assessment": "Certificates or historical DNS records support hostname observations. Exclude domain and network pivoting in person or public record searches. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "Related app lookup · freely published known-file SHA-256 metadata",
+      "service": "CIRCL",
+      "lookup_ids": "circl_hash"
     },
     {
       "project": "SpiderFoot",
@@ -1964,7 +2290,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Searches Leak-Lookup.com's database of breaches. Outputs include emailaddr compromised.",
       "access": "Optional credential support in the pinned module: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Breach database connector. It supports a shared fallback key. No breach identifiers or source credentials are needed in a public-record application.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Leak-Lookup",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1974,7 +2302,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by CleanBrowsing.org DNS content filters. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CleanBrowsing.org",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1984,7 +2314,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is on CleanTalk.org's spam IP list. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "CleanTalk Spam List classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CleanTalk Spam List",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -1994,7 +2326,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check for names, addresses, domains and more based on lookups of e-mail addresses on clearbit.com. Outputs include phone number, physical address.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Aggregated contact and profile enrichment discloses the query and can return unrelated personal identifiers. Use source-published records with an explicit match instead.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Clearbit",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2004,7 +2338,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by CloudFlare DNS. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CloudFlare DNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2014,7 +2350,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a domain appears on CoinBlocker lists. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "CoinBlocker Lists classifies infrastructure or its reputation. A blacklisted internet name event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CoinBlocker Lists",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2024,7 +2362,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Searches for URLs found through CommonCrawl.org. Outputs include linked url internal.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "A historical URL or archived page is contextual evidence for a known citation. Exclude recursive archive-based discovery of identifiers.",
-      "delivery": "Browser · Common Crawl index"
+      "delivery": "App lookup · one indexed capture of the exact HTTPS homepage",
+      "service": "Common Crawl",
+      "lookup_ids": "commoncrawl_homepage"
     },
     {
       "project": "SpiderFoot",
@@ -2034,7 +2374,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by Comodo Secure DNS. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Comodo Secure DNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2044,7 +2386,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify company names in any obtained data.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Local extraction from supplied text can suggest candidates. Require a source URL and a check against the actual field before retaining a record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Company Name Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2054,7 +2398,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Extract Cookies from HTTP headers.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Cookie Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2064,7 +2410,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify country names in any obtained data.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Local extraction from supplied text can suggest candidates. Require a source URL and a check against the actual field before retaining a record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Country Name Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2074,7 +2422,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify Credit Card Numbers in any data.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Detects financial account identifiers in content. Exclude collection and storage of these attributes.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Credit Card Number Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2084,7 +2434,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Crobat API for subdomains. Outputs include internet name, internet name unresolved.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Crobat API",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2094,7 +2446,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identify whether other domains are associated ('Affiliates') of the target by looking for links back to the target site(s).",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "This is a backlink and affiliate-site HTTP crawler. It has no connection to the Crossref publication metadata provider.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Cross-Referencer",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2104,7 +2458,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather hostnames from historical certificates in crt.sh. Outputs include ssl certificate raw, internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Certificates or historical DNS records support hostname observations. Exclude domain and network pivoting in person or public record searches.",
-      "delivery": "Browser · crt.sh"
+      "delivery": "App lookup · exact hostname certificate issuance",
+      "service": "crt.sh",
+      "lookup_ids": "crtsh_certificate"
     },
     {
       "project": "SpiderFoot",
@@ -2114,7 +2470,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search CRXcavator for Chrome extensions. Outputs include appstore entry, internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "CRXcavator contributes appstore entry, internet name, internet name unresolved to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CRXcavator",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2124,7 +2482,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host/domain, netblock, ASN or IP is malicious according to your custom feed. Outputs include malicious ipaddr, malicious internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Allows arbitrary feed locations configured by the operator. A fixed directory of identified public record publishers cannot assume arbitrary feeds are appropriate.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Custom Threat Feed",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2134,7 +2494,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host/domain or IP address is malicious according to CyberCrime-Tracker.net. Outputs include blacklisted ipaddr, blacklisted internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "CyberCrime-Tracker.net classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "CyberCrime-Tracker.net",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2144,7 +2506,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check whether an email is disposable. Outputs include emailaddr disposable.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "A disposable-address classification is insufficient evidence for an identity or record. Exclude outbound email-classification queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Debounce",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2154,7 +2518,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather breach data from Dehashed API. Outputs include emailaddr, emailaddr compromised.",
       "access": "The pinned module requires configured API credentials: api_key_username, api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Dehashed",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2164,7 +2530,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search for potential Digital Ocean Spaces associated with the target and attempt to list their contents. Outputs include cloud storage bucket, cloud storage bucket open.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Bucket discovery or object listing may surface inadvertently exposed material. Exclude storage discovery from public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Digital Ocean Space Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2174,7 +2542,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by DNS for Family. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS for Family",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2184,7 +2554,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Attempts to identify hostnames through brute-forcing common names and iterations. Outputs include internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS Brute-forcer",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2194,7 +2566,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Attempts to identify hostnames through brute-forcing common DNS SRV records. Outputs include internet name, affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS Common SRV",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2204,7 +2578,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query FarSight's DNSDB for historical and passive DNS data. Outputs include internet name, internet name unresolved.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSDB",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2214,7 +2590,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Passive subdomain enumeration using HackerTarget's DNSDumpster. Outputs include internet name, internet name unresolved.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSDumpster",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2224,7 +2602,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain Passive DNS information from Rapid7 Sonar Project using DNSGrep API. Outputs include internet name, internet name unresolved.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSGrep",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2234,7 +2614,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Attempt to reverse-resolve the IP addresses next to your target to see if they are related. Outputs include affiliate ipaddr, ip address.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS Look-aside",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2244,7 +2626,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Retrieves raw DNS records such as MX, TXT and others. Outputs include provider mail, provider dns.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS Raw Records",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2254,7 +2638,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Resolves hosts and IP addresses identified, also extracted from raw content. Outputs include ip address, internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS Resolver",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2264,7 +2650,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Attempts to perform a full DNS zone transfer. Outputs include internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS Zone Transfer",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2274,7 +2662,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query the DroneBL database for open relays, open proxies, vulnerable servers, etc. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "DroneBL classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DroneBL",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2284,7 +2674,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query DuckDuckGo's API for descriptive information about your target. Outputs include description category, description abstract.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Instant Answers can provide topic descriptions. An ambiguous name or snippet needs a primary citation before use as a personal record.",
-      "delivery": "Browser · DuckDuckGo"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "DuckDuckGo",
+      "lookup_ids": "browser:duckduckgo"
     },
     {
       "project": "SpiderFoot",
@@ -2294,7 +2686,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify e-mail addresses in any obtained data.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Local extraction from supplied text can suggest candidates. Require a source URL and a check against the actual field before retaining a record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "E-Mail Address Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2304,7 +2698,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search EmailCrawlr for email addresses and phone numbers associated with a domain. Outputs include emailaddr, emailaddr generic.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Email discovery by an organization domain can collect other people’s details and guessed addresses. Exclude harvesting; existing exact email queries cite intentional publications.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "EmailCrawlr",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2314,7 +2710,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Look up e-mail addresses on email-format.com. Outputs include emailaddr, emailaddr generic.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Email discovery by an organization domain can collect other people’s details and guessed addresses. Exclude harvesting; existing exact email queries cite intentional publications.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "EmailFormat",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2324,7 +2722,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search EmailRep.io for email address reputation. Outputs include emailaddr compromised, malicious emailaddr.",
       "access": "Optional credential support in the pinned module: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Email/IP reputation reflects a provider’s rating, not ownership or published identity. Exclude reputation enrichment.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "EmailRep",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2334,7 +2734,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is malicious according to EmergingThreats.net. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Emerging Threats classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "App lookup · one IP checked locally against the ET Open list",
+      "service": "Emerging Threats",
+      "lookup_ids": "et_open"
     },
     {
       "project": "SpiderFoot",
@@ -2344,7 +2746,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify common error messages in content like SQL errors, etc.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Error String Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2354,7 +2758,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify ethereum addresses in scraped webpages.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Ethereum Address Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2364,7 +2770,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries etherscan.io to find the balance of identified ethereum wallet addresses. Outputs include ethereum balance.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Cryptocurrency addresses, transactional balances or wallet reputation do not establish personal identity. Omit wallet correlation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Etherscan",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2374,7 +2782,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Extracts meta data from documents and images. Outputs include software used.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Downloads supplied URLs and extracts embedded document or image metadata, which can include incidental identifiers. Rely on intentional publication metadata.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "File Metadata Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2384,7 +2794,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Flickr for domains, URLs and emails related to the specified domain. Outputs include emailaddr, emailaddr generic.",
       "access": "Attempts to obtain an API site key from Flickr’s public page. No user key setting. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "The code obtains a site API key from a Flickr webpage and then looks for email/domain mentions. Exclude that authentication pattern and broad harvesting.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Flickr",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2394,7 +2806,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Look up IP address information from Focsec. Outputs include geoinfo, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "IP geolocation describes network infrastructure. It does not support a household address or current physical location claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Focsec",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2404,7 +2818,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if an IP address is malicious according to FortiGuard Antispam. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "FortiGuard Antispam classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FortiGuard Antispam",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2414,7 +2830,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain threat information from Fraudguard.io. Outputs include geoinfo, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: fraudguard_api_key_account, fraudguard_api_key_password. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Fraudguard classifies infrastructure or its reputation. A geoinfo event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Fraudguard",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2424,7 +2842,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain network information from F-Secure Riddler.io API. Outputs include internet name, affiliate internet name.",
       "access": "The pinned module requires configured API credentials: password. Current service availability and pricing unverified. Upstream metadata at this revision: PRIVATE_ONLY.",
       "assessment": "Resource and historical host relationships concern network infrastructure. Exclude this authenticated source from personal-record lookups.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "F-Secure Riddler.io",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2434,7 +2854,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather domain and e-mail information from FullContact.com API. Outputs include emailaddr, emailaddr generic.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Aggregated contact and profile enrichment discloses the query and can return unrelated personal identifiers. Use source-published records with an explicit match instead.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FullContact",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2444,7 +2866,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identify domain attack surface using FullHunt API. Outputs include internet name, internet name unresolved.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Exposure reports and infrastructure weaknesses do not identify published personal or property records. Exclude this attack-surface source.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FullHunt",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2455,7 +2879,9 @@ globalThis.SourceAudit = {
       "access": "Anonymous public REST requests are documented, subject to IP and search limits. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Public GitHub repositories provide attributable publisher pages under a chosen handle. An account name is insufficient proof of personal identity.",
       "access_url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
-      "delivery": "App lookup · GitHub organization directory (different API)"
+      "delivery": "Related app lookup · GitHub organization search",
+      "service": "GitHub",
+      "lookup_ids": "github_names"
     },
     {
       "project": "SpiderFoot",
@@ -2466,7 +2892,9 @@ globalThis.SourceAudit = {
       "access": "Public LEI API, free and registration-free. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "Suitable for organization research by legal name or LEI. Cite the legal entity record and distinguish registered office from personal residence.",
       "access_url": "https://www.gleif.org/lei-solutions/regulatory-use-of-the-lei/consultation-responses/2022-03-10_gleif-response-to-eba-remote-onboarding-web-publication_v1.0-web-pub.pdf",
-      "delivery": "App lookup · GLEIF legal entity records"
+      "delivery": "App lookup · legal entity by name or exact LEI",
+      "service": "GLEIF",
+      "lookup_ids": "gleif gleif_lei"
     },
     {
       "project": "SpiderFoot",
@@ -2476,7 +2904,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Google Tag Manager (GTM) for hosts sharing the same GTM code. Outputs include domain name, internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Google Tag Manager",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2486,7 +2916,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identifies potential physical addresses and latitude/longitude coordinates. Outputs include physical address, physical coordinates.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Geocoding can return a standardized address. A commercial key, product terms, billing and attribution need review before use. A geocode does not identify a resident.",
-      "delivery": "Browser · Google Maps"
+      "delivery": "Browser · Google Maps",
+      "service": "Google Maps",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2496,7 +2928,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search for potential Google Object Storage buckets associated with the target and attempt to list their contents. Outputs include cloud storage bucket, cloud storage bucket open.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Probes candidate object storage names and requests bucket information. Exclude discovery of potentially unintended public storage.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Google Object Storage Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2506,7 +2940,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if the URL is included on any of the Safe Browsing lists. Outputs include malicious ipaddr, malicious internet name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Google SafeBrowsing classifies infrastructure or its reputation. A malicious ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Google SafeBrowsing",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2516,7 +2952,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from the Google Custom Search API to identify sub-domains and links. Outputs include linked url internal.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Google contributes linked url internal to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Browser · Google Search"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "Google",
+      "lookup_ids": "browser:google"
     },
     {
       "project": "SpiderFoot",
@@ -2527,7 +2965,9 @@ globalThis.SourceAudit = {
       "access": "Current v3 public Profiles API is free, including limited unauthenticated access. The module targets a legacy endpoint. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Potential exact-email source: query the current profile API with a SHA-256 email hash and cite the voluntarily published profile. Disclose that the hash identifies the query. Exclude contact and account pivots.",
       "access_url": "https://docs.gravatar.com/rest-api/",
-      "delivery": "App lookup · Gravatar public profile"
+      "delivery": "App lookup · optional hashed-email public profile lookup",
+      "service": "Gravatar",
+      "lookup_ids": "gravatar"
     },
     {
       "project": "SpiderFoot",
@@ -2537,7 +2977,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Find bucket names matching the keyword extracted from a domain from Grayhat API. Outputs include cloud storage bucket, cloud storage bucket open.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Bucket discovery or object listing may surface inadvertently exposed material. Exclude storage discovery from public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Grayhat Warfare",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2547,7 +2989,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is malicious according to greensnow.co. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Greensnow classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "App lookup · one IP checked locally against the published list",
+      "service": "GreenSnow",
+      "lookup_ids": "greensnow"
     },
     {
       "project": "SpiderFoot",
@@ -2557,7 +3001,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search grep.app API for links and emails related to the specified domain. Outputs include emailaddr, emailaddr generic.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Published project pages can support a claim when their authorship is explicit. Automatic contact discovery or shared handle mentions do not establish identity.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "grep.app",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2567,7 +3013,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain IP enrichment data from GreyNoise. Outputs include malicious ipaddr, malicious asn.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "GreyNoise classifies infrastructure or its reputation. A malicious ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "GreyNoise",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2577,7 +3025,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain IP enrichment data from GreyNoise Community API. Outputs include malicious ipaddr, company name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Queries observed Internet-scanning activity for an IP address. This is infrastructure evidence and has no bearing on a named record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "GreyNoise Community",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2587,7 +3037,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check external vulnerability scanning/reporting service h1.nobbd.de to see if the target is listed. Outputs include vulnerability disclosure.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Exposure reports and infrastructure weaknesses do not identify published personal or property records. Exclude this attack-surface source.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "HackerOne (Unofficial)",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2597,7 +3049,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search HackerTarget.com for hosts sharing the same IP. Outputs include co hosted site, ip address.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "HackerTarget contributes co hosted site, ip address, webserver httpheaders to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "HackerTarget",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2606,8 +3060,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_hashes.py",
       "behavior": "Local parser. Identify MD5 and SHA hashes in web content, files and more.",
       "access": "No provider key or remote lookup in this parser.",
-      "assessment": "A content transformation or digest does not provide an independent public citation.",
-      "delivery": "Reviewed only"
+      "assessment": "A content transformation or digest does not provide an independent public citation. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "Related app lookup · exact supplied SHA-256 known-file reference",
+      "service": "Hash format",
+      "lookup_ids": "circl_hash"
     },
     {
       "project": "SpiderFoot",
@@ -2616,8 +3072,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_haveibeenpwned.py",
       "behavior": "Lookup or enrichment. Check HaveIBeenPwned.com for hacked e-mail addresses identified in breaches. Outputs include emailaddr compromised, phone number compromised.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
-      "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "App lookup · reported service incidents, a free browser account check, and exact-email matching against an authorized local export",
+      "service": "Have I Been Pwned",
+      "lookup_ids": "hibp_notices official_notice_index browser:hibp verified_domain_import"
     },
     {
       "project": "SpiderFoot",
@@ -2627,7 +3085,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query the Project Honey Pot database for IP addresses. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Project Honey Pot classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Project Honey Pot",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2637,7 +3097,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Find out if any IP addresses identified fall within known 3rd party hosting ranges, e.g. Amazon, Azure, etc. Outputs include provider hosting.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Loads a third-party data-center CSV to classify IP ranges. Hosting membership is infrastructure context.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hosting Provider Identifier",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2647,7 +3109,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information about domain names from host.io. Outputs include ip address, emailaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Host.io contributes ip address, emailaddr, web analytics id to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Host.io",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2657,7 +3121,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check for e-mail addresses and names on hunter.io. Outputs include emailaddr, emailaddr generic.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Email discovery by an organization domain can collect other people’s details and guessed addresses. Exclude harvesting; existing exact email queries cite intentional publications.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hunter.io",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2667,7 +3133,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Hybrid Analysis for domains and URLs related to the target. Outputs include internet name, domain name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Hybrid Analysis classifies infrastructure or its reputation. A internet name event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hybrid Analysis",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2676,8 +3144,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_iban.py",
       "behavior": "Local parser. Identify International Bank Account Numbers (IBANs) in any data.",
       "access": "No provider key or remote lookup in this parser.",
-      "assessment": "Detects financial account identifiers in content. Exclude collection and storage of these attributes.",
-      "delivery": "Reviewed only"
+      "assessment": "Detects financial account identifiers in content. Exclude collection and storage of these attributes. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "Local feature · country format and checksum for one user-entered IBAN",
+      "service": "IBAN format",
+      "lookup_ids": "local:iban"
     },
     {
       "project": "SpiderFoot",
@@ -2687,7 +3157,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check iknowwhatyoudownload.com for IP addresses that have been using torrents. Outputs include malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Shared addresses and changing IP assignments undermine attribution of torrent activity. Exclude this inference.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Iknowwhatyoudownload.com",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2697,7 +3169,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from IntelligenceX about identified IP addresses, domains, e-mail addresses and phone numbers. Outputs include leaksite url, darknet mention url.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "IntelligenceX",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2707,7 +3181,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identifies potential files of interest, e.g. office documents, zip files.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Classifies a previously seen URL by file extension. It does not download or independently verify the document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Interesting File Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2717,7 +3193,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries ipapi.co to identify geolocation of IP Addresses using ipapi.co API. Outputs include geoinfo.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "IP geolocation describes network infrastructure. It does not support a household address or current physical location claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ipapi.co",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2727,7 +3205,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries ipapi.com to identify geolocation of IP Addresses using ipapi.com API. Outputs include geoinfo.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "IP geolocation describes network infrastructure. It does not support a household address or current physical location claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ipapi.com",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2737,7 +3217,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identifies the physical location of IP addresses identified using ipinfo.io. Outputs include geoinfo.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "IP geolocation describes network infrastructure. It does not support a household address or current physical location claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "IPInfo.io",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2747,7 +3229,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Determine if target is malicious using IPQualityScore API. Outputs include emailaddr disposable, emailaddr compromised.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Fraud scores and device or contact enrichment can misattribute activity to a person. Exclude scoring.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "IPQualityScore",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2757,7 +3241,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query the ipregistry.co database for reputation and geo-location. Outputs include geoinfo, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "IP geolocation describes network infrastructure. It does not support a household address or current physical location claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ipregistry",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2767,7 +3253,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identifies the physical location of IP addresses identified using ipstack.com. Outputs include geoinfo.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "IP geolocation describes network infrastructure. It does not support a household address or current physical location claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ipstack",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2776,8 +3264,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_isc.py",
       "behavior": "Lookup or enrichment. Check if an IP address is malicious according to SANS ISC. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
-      "assessment": "Internet Storm Center classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "assessment": "Internet Storm Center classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence. The bulk list and API publish noncommercial license conditions. Applicability to professional investigations remains unverified.",
+      "delivery": "Reviewed only",
+      "service": "Internet Storm Center",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2787,7 +3277,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search JsonWHOIS.com for WHOIS records associated with a domain. Outputs include domain registrar, domain whois.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "JsonWHOIS.com",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2797,7 +3289,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Looks for old/temporary and other similar files. Outputs include junk file.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Direct visits or enumeration on a target are outside an allowlisted publication-query workflow. Use public indexes or explicit user-opened citations.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Junk File Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2807,7 +3301,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain additional information about domain names and identified usernames. Outputs include social media, username.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "A public profile can document claims explicitly published under a chosen Keybase handle. Discard automatic cross-network identity pivots.",
-      "delivery": "Browser · Keybase"
+      "delivery": "App lookup · exact public Keybase username",
+      "service": "Keybase",
+      "lookup_ids": "keybase_profile"
     },
     {
       "project": "SpiderFoot",
@@ -2817,7 +3313,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Koodous for mobile apps. Outputs include appstore entry.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Koodous contributes appstore entry to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Koodous",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2827,7 +3325,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search LeakIX for host data leaks, open ports, software and geoip. Outputs include geoinfo, tcp port open.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Exposure reports and infrastructure weaknesses do not identify published personal or property records. Exclude this attack-surface source.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "LeakIX",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2837,7 +3337,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information about any malicious activities involving IP addresses. Outputs include ip address, malicious ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Maltiverse classifies infrastructure or its reputation. A ip address event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Maltiverse",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2847,7 +3349,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Searches malwarepatrol.net's database of malicious URLs/IPs. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "MalwarePatrol classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "MalwarePatrol",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2857,7 +3361,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search MetaDefender API for IP address and domain IP reputation. Outputs include malicious ipaddr, malicious internet name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "MetaDefender classifies infrastructure or its reputation. A malicious ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "MetaDefender",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2867,7 +3373,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain Passive DNS information from PassiveDNS.mnemonic.no. Outputs include ip address, ipv6 address.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Mnemonic PassiveDNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2877,7 +3385,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if an IP address is an open proxy according to multiproxy.org open proxy list. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "multiproxy.org Open Proxies yields blacklisted ipaddr, blacklisted affiliate ipaddr, blacklisted subnet. These attributes do not substantiate an individual’s public name, email, property or phone record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "multiproxy.org Open Proxies",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2887,7 +3397,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather username and location from MySpace.com profiles. Outputs include social media, geoinfo.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Profile field scraping depends on site markup and can mix people with matching names or handles. Prefer an explicitly cited, intentionally published record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "MySpace",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2897,7 +3409,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check whether an email is disposable. Outputs include emailaddr disposable.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "A disposable-address classification is insufficient evidence for an identity or record. Exclude outbound email-classification queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "NameAPI",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2907,7 +3421,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Attempt to identify human names in fetched content.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Local extraction from supplied text can suggest candidates. Require a source URL and a check against the actual field before retaining a record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Human Name Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2917,7 +3433,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search NetworksDB.io API for IP address and domain information. Outputs include internet name, ip address.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "NetworksDB contributes internet name, ip address, ipv6 address to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "NetworksDB",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2927,7 +3445,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search NeutrinoAPI for phone location information, IP address information, and host reputation. Outputs include blacklisted ipaddr, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: user_id, api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Possible isolated phone-formatting source with explicit consent. The upstream bundle also sends IP or reputation queries and needs user credentials.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "NeutrinoAPI",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2938,7 +3458,9 @@ globalThis.SourceAudit = {
       "access": "Account key. The provider lists a limited free testing plan; pricing and transport support should be checked for production. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "The provider documents limited free testing with registration. The pinned module builds an HTTP lookup with the submitted number and key. A new integration would need independently verified HTTPS terms.",
       "access_url": "https://numverify.com/pricing",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "numverify",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2948,7 +3470,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Tor 'Onion City' search engine for mentions of the target domain using Google Custom Search. Outputs include darknet mention url, darknet mention content.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Searches leak publications or hidden-service indexes. Exclude from official-directory and cited-publication lookups.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Onion.link",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2958,7 +3482,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Tor onionsearchengine.com for mentions of the target domain. Outputs include darknet mention url, darknet mention content.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Searches leak publications or hidden-service indexes. Exclude from official-directory and cited-publication lookups.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Onionsearchengine.com",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2968,7 +3494,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check Onyphe data (threat list, geo-location, pastries, vulnerabilities)  about a given IP. Outputs include geoinfo, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Onyphe classifies infrastructure or its reputation. A geoinfo event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Onyphe",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2978,7 +3506,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check external vulnerability scanning/reporting service openbugbounty.org to see if the target is listed. Outputs include vulnerability disclosure.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Exposure reports and infrastructure weaknesses do not identify published personal or property records. Exclude this attack-surface source.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Open Bug Bounty",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2988,7 +3518,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Look up company information from OpenCorporates. Outputs include company name, physical address.",
       "access": "Optional credential support in the pinned module: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "A company record with jurisdiction and registration number can support organization research. Historical access notes need current licensing and credential checks before integration.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "OpenCorporates",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -2998,7 +3530,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by OpenDNS. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "OpenDNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3008,7 +3542,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Resolves host names in the OpenNIC alternative DNS system. Outputs include ip address, ipv6 address.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "OpenNIC DNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3018,7 +3554,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host/domain is malicious according to OpenPhish.com. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Phishing and blocklist indicators apply to infrastructure and URLs. They cannot establish who appears in a named public record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "OpenPhish",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3029,7 +3567,9 @@ globalThis.SourceAudit = {
       "access": "Public geocoder has usage, attribution, throttling and privacy conditions. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "The public Nominatim server asks clients to withhold personal and confidential data and requires application-specific rate limiting and caching. Exclude it as a general personal-address backend.",
       "access_url": "https://operations.osmfoundation.org/policies/nominatim/",
-      "delivery": "Related app lookup · OpenStreetMap via Photon"
+      "delivery": "Related app lookup · public geocoder via Photon",
+      "service": "OpenStreetMap",
+      "lookup_ids": "photon_address"
     },
     {
       "project": "SpiderFoot",
@@ -3039,7 +3579,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Obtain information about web pages (do they take passwords, do they contain forms, etc.).",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Page Information",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3049,7 +3591,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. PasteBin search (via Google Search API) to identify related content. Outputs include leaksite content, leaksite url.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "PasteBin",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3059,7 +3603,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Searches configured public keyservers for domain or email text and can collect additional email addresses from key listings.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "The pinned defaults are the Ubuntu keyserver and the.earth.li, including plaintext transport on the latter. Use an opt-in exact-address directory with HTTPS and limited evidence instead.",
-      "delivery": "Related app lookup · keys.openpgp.org; Ubuntu keyserver in browser"
+      "delivery": "Related app lookup · keys.openpgp.org with separate Ubuntu browser portal",
+      "service": "OpenPGP directories",
+      "lookup_ids": "openpgp"
     },
     {
       "project": "SpiderFoot",
@@ -3069,7 +3615,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is malicious according to PhishStats. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Phishing and blocklist indicators apply to infrastructure and URLs. They cannot establish who appears in a named public record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "PhishStats",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3079,7 +3627,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host/domain is malicious according to PhishTank. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Phishing and blocklist indicators apply to infrastructure and URLs. They cannot establish who appears in a named public record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "PhishTank",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3090,7 +3640,9 @@ globalThis.SourceAudit = {
       "access": "On-device phone-number parsing via a library. No remote account or lookup charge.",
       "assessment": "Use local parsing, normalization and numbering-plan context for an entered number. Range data can describe the original assignment and cannot confirm current carrier or subscriber.",
       "access_url": "https://github.com/google/libphonenumber/blob/master/FAQ.md",
-      "delivery": "Local feature · numbering-plan context"
+      "delivery": "Local feature · numbering-plan context",
+      "service": "Phone numbering plans",
+      "lookup_ids": "local:phone"
     },
     {
       "project": "SpiderFoot",
@@ -3100,7 +3652,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Scans for commonly open TCP ports on Internet-facing systems. Outputs include tcp port open, tcp port open banner.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Direct visits or enumeration on a target are outside an allowlisted publication-query workflow. Use public indexes or explicit user-opened citations.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Port Scanner - TCP",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3110,7 +3664,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search for hosts/subdomains using chaos.projectdiscovery.io. Outputs include internet name, internet name unresolved.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: PRIVATE_ONLY.",
       "assessment": "ProjectDiscovery Chaos contributes internet name, internet name unresolved to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ProjectDiscovery Chaos",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3120,7 +3676,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check psbdmp.cc (PasteBin Dump) for potentially hacked e-mails and domains. Outputs include leaksite url, leaksite content.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Psbdmp",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3130,7 +3688,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from Pulsedive's API. Outputs include malicious internet name, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Pulsedive classifies infrastructure or its reputation. A malicious internet name event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Pulsedive",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3140,7 +3700,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check the QOMPLX punkspider.io service to see if the target is listed as vulnerable. Outputs include vulnerability general.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Exposure reports and infrastructure weaknesses do not identify published personal or property records. Exclude this attack-surface source.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "PunkSpider",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3150,7 +3712,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by Quad9 DNS. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Quad9",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3160,7 +3724,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Reverse Whois lookups using reversewhois.io. Outputs include affiliate internet name, affiliate domain name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ReverseWhois",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3170,7 +3736,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries the RIPE registry (includes ARIN data) to identify netblocks and other info. Outputs include netblock member, netblock owner.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Browser · RIPE registration search"
+      "delivery": "App lookup · RIPE NCC registration for one known public IP or ASN",
+      "service": "Regional internet registries",
+      "lookup_ids": "rdap_ripe"
     },
     {
       "project": "SpiderFoot",
@@ -3180,7 +3748,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from RiskIQ's (formerly PassiveTotal) Passive DNS and Passive SSL databases. Outputs include ip address, internet name.",
       "access": "The pinned module requires configured API credentials: api_key_login, api_key_password. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "RiskIQ",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3190,7 +3760,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Robtex.com for hosts sharing the same IP. Outputs include co hosted site, ip address.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Robtex contributes co hosted site, ip address, ipv6 address to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Robtex",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3200,7 +3772,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search for potential Amazon S3 buckets associated with the target and attempt to list their contents. Outputs include cloud storage bucket, cloud storage bucket open.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Bucket discovery or object listing may surface inadvertently exposed material. Exclude storage discovery from public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Amazon S3 Bucket Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3210,7 +3784,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search searchcode for code repositories mentioning the target domain. Outputs include emailaddr, emailaddr generic.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Published project pages can support a claim when their authorship is explicit. Automatic contact discovery or shared handle mentions do not establish identity.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "searchcode",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3220,7 +3796,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain Passive DNS and other information from SecurityTrails. Outputs include co hosted site, domain name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SecurityTrails",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3230,7 +3808,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries seon.io to gather intelligence about IP Addresses, email addresses, and phone numbers. Outputs include geoinfo, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "Fraud scores and device or contact enrichment can misattribute activity to a person. Exclude scoring.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Seon",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3240,7 +3820,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from SHODAN about identified IP addresses. Outputs include operating system, device type.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "SHODAN contributes operating system, device type, tcp port open to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SHODAN",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3250,7 +3832,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search various sources to identify similar looking domain names, for instance squatted domains. Outputs include similardomain.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Similar Domain Finder",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3260,7 +3844,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Look up e-mail addresses on Skymem. Outputs include emailaddr, emailaddr generic.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Email discovery by an organization domain can collect other people’s details and guessed addresses. Exclude harvesting; existing exact email queries cite intentional publications.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Skymem",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3270,7 +3856,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather name and location from SlideShare profiles. Outputs include geoinfo.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Profile field scraping depends on site markup and can mix people with matching names or handles. Prefer an explicitly cited, intentionally published record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SlideShare",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3280,7 +3868,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather available email IDs from identified domains. Outputs include emailaddr, emailaddr generic.",
       "access": "The pinned module requires configured API credentials: api_key_client_id, api_key_client_secret. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Email discovery by an organization domain can collect other people’s details and guessed addresses. Exclude harvesting; existing exact email queries cite intentional publications.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Snov",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3290,7 +3880,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Classifies previously discovered links locally against 12 social URL patterns.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Matches URL patterns for LinkedIn (individual and company), GitHub, Google+, Bitbucket, GitLab, Facebook, MySpace, YouTube, Twitter, SlideShare and Instagram. It classifies incoming links locally.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SpiderFoot social-link parser",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3300,7 +3892,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries SocialLinks.io to gather intelligence from social media platforms and dark web. Outputs include geoinfo, social media.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "Aggregates social-media and darknet intelligence through a credentialed service. Exclude broad personal enrichment.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Social Links",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3310,7 +3904,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Tries to discover the social media profiles for human names identified. Outputs include social media.",
       "access": "The pinned module requires configured API credentials: bing_api_key, google_api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Uses Bing or Google to seek Facebook, Google+ and LinkedIn profiles by human name. Omit broad identity inference from ambiguous matches.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Google Custom Search and Bing Web Search",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3320,7 +3916,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query the SORBS database for open relays, open proxies, vulnerable servers, etc. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "SORBS classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SORBS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3330,7 +3928,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is in the SpamCop database. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "SpamCop classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SpamCop",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3339,8 +3939,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_spamhaus.py",
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is in the Spamhaus Zen database. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
-      "assessment": "Spamhaus Zen classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "assessment": "Spamhaus Zen classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "Related app lookup · official DROP list membership of one IP",
+      "service": "Spamhaus",
+      "lookup_ids": "spamhaus_drop"
     },
     {
       "project": "SpiderFoot",
@@ -3350,7 +3952,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Spidering of web-pages to extract content for searching. Outputs include webserver httpheaders, http code.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Direct visits or enumeration on a target are outside an allowlisted publication-query workflow. Use public indexes or explicit user-opened citations.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Web Spider",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3360,7 +3964,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information about any malicious activities involving IP addresses found. Outputs include ip address, malicious ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "spur.us classifies infrastructure or its reputation. A ip address event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "spur.us",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3370,7 +3976,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search SpyOnWeb for hosts sharing the same IP address, Google Analytics code, or Google Adsense code. Outputs include co hosted site, internet name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SpyOnWeb",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3380,7 +3988,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather information about SSL certificates used by the target's HTTPS sites. Outputs include tcp port open, internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Direct visits or enumeration on a target are outside an allowlisted publication-query workflow. Use public indexes or explicit user-opened citations.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SSL Certificate Analyzer",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3390,7 +4000,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search StackOverflow for any mentions of a target domain. Returns potentially related information. Outputs include emailaddr, affiliate emailaddr.",
       "access": "Optional credential support in the pinned module: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "Published project pages can support a claim when their authorship is explicit. Automatic contact discovery or shared handle mentions do not establish identity.",
-      "delivery": "App lookup · Stack Overflow display names"
+      "delivery": "App lookup · exact Stack Overflow display name",
+      "service": "Stack Exchange",
+      "lookup_ids": "stack_names"
     },
     {
       "project": "SpiderFoot",
@@ -3400,7 +4012,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a domain is malicious (malware or adware) according to Steven Black Hosts list. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Steven Black Hosts classifies infrastructure or its reputation. A blacklisted internet name event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Steven Black Hosts",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3410,7 +4024,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Obtain non-standard HTTP headers returned by web servers.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Strange Header Identifier",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3420,7 +4036,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Uses an external fingerprint manifest and tests detected subdomains for potential takeover conditions. Outputs include affiliate internet name hijackable.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Downloads a changing fingerprint list and checks target infrastructure. Exclude from person and public-record searches.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Subdomain Takeover Checker",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3430,7 +4048,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Passive subdomain enumeration using Sublist3r's API. Outputs include internet name, internet name unresolved.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Sublist3r PassiveDNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3440,7 +4060,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock, IP address or domain is in the SURBL blacklist. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "SURBL classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SURBL",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3450,7 +4072,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is malicious according to TalosIntelligence. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Talos Intelligence classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Talos Intelligence",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3460,7 +4084,9 @@ globalThis.SourceAudit = {
       "behavior": "Output or development module. Sample module supplied for extending SpiderFoot, with placeholder provider metadata.",
       "access": "No external provider account applies. Upstream metadata at this revision: FREE_NOAUTH_LIMITED.",
       "assessment": "Developer example with placeholder fields. Exclude from the provider catalog.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SpiderFoot development example",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3470,7 +4096,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain phone number type from TextMagic API. Outputs include phone number type.",
       "access": "The pinned module requires configured API credentials: api_key_username, api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Line type can provide numbering context. The provider sees the exact number and the published API needs credentials; zero-cost access to this endpoint was not established.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "TextMagic",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3480,7 +4108,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from ThreatCrowd about identified IP addresses, domains and e-mail addresses. Outputs include malicious ipaddr, malicious internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "ThreatCrowd classifies infrastructure or its reputation. A malicious ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ThreatCrowd",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3490,7 +4120,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if an IP address is malicious according to ThreatFox. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "ThreatFox classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ThreatFox",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3500,7 +4132,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if an IP address is malicious according to ThreatJammer.com. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Threat Jammer classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Threat Jammer",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3510,7 +4144,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from ThreatMiner's database for passive DNS and threat intelligence. Outputs include internet name, co hosted site.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "ThreatMiner contributes internet name, co hosted site to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ThreatMiner",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3520,7 +4156,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search all Internet TLDs for domains with the same name as the target (this can be very slow.). Outputs include similardomain.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Domain resolution and active infrastructure discovery answer questions about network names. Exclude automatic resolution or enumeration for person and public-record queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "TLD Searcher",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3530,7 +4168,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Identify what Content Management System (CMS) might be used.",
       "access": "Requires an external CMSeeK installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - CMSeeK",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3540,7 +4180,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Identify bit-squatting, typo and other similar domains to the target using a local DNSTwist installation.",
       "access": "Requires an external DNSTwist installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - DNSTwist",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3550,7 +4192,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Scans for open NETBIOS nameservers on your target's network.",
       "access": "Requires an external nbtscan installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - nbtscan",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3560,7 +4204,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Identify what Operating System might be used.",
       "access": "Requires an external Nmap installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - Nmap",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3570,7 +4216,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Fast and customisable vulnerability scanner.",
       "access": "Requires an external Nuclei installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - Nuclei",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3580,7 +4228,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Fast scanner to find publicly exposed SNMP services.",
       "access": "Requires an external onesixtyone installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - onesixtyone",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3590,7 +4240,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Scanner detecting the use of JavaScript libraries with known vulnerabilities.",
       "access": "Requires an external Retire.js installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - Retire.js",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3600,7 +4252,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Finds file leaks and other security problems on HTTP servers.",
       "access": "Requires an external snallygaster installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - snallygaster",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3610,7 +4264,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Identify various TLS/SSL weaknesses, including Heartbleed, CRIME and ROBOT.",
       "access": "Requires an external testssl.sh installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - testssl.sh",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3620,7 +4276,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Searches through git repositories for high entropy strings and secrets, digging deep into commit history.",
       "access": "Requires an external TruffleHog installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - TruffleHog",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3630,7 +4288,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Identify what web application firewall (WAF) is in use on the specified website.",
       "access": "Requires an external WAFW00F installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - WAFW00F",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3640,7 +4300,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Wappalyzer indentifies technologies on websites.",
       "access": "Requires an external Wappalyzer installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - Wappalyzer",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3650,7 +4312,9 @@ globalThis.SourceAudit = {
       "behavior": "Local tool wrapper. Identify what software is in use on the specified website.",
       "access": "Requires an external WhatWeb installation or executable.",
       "assessment": "This adapter invokes an external scanner or inspection tool. Exclude the executable and workflow from a public record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tool - WhatWeb",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3660,7 +4324,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Tor 'TORCH' search engine for mentions of the target domain. Outputs include darknet mention url, darknet mention content.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Searches leak publications or hidden-service indexes. Exclude from official-directory and cited-publication lookups.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "TORCH",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3669,8 +4335,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_torexits.py",
       "behavior": "Lookup or enrichment. Check if an IP adddress or netblock appears on the Tor Metrics exit node list. Outputs include ip address, ipv6 address.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
-      "assessment": "An observed exit relay identifies a routing role, not the person who generated traffic.",
-      "delivery": "Reviewed only"
+      "assessment": "An observed exit relay identifies a routing role, not the person who generated traffic. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "App lookup · Tor Project exit-list membership of one IP",
+      "service": "Tor Project",
+      "lookup_ids": "tor_exits"
     },
     {
       "project": "SpiderFoot",
@@ -3680,7 +4348,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Queries Trashpanda to gather intelligence about mentions of target in pastesites. Outputs include leaksite content, leaksite url.",
       "access": "The pinned module requires configured API credentials: api_key_username, api_key_password. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical breaches, pastes or privately aggregated intelligence may reveal unrelated personal data. Exclude this enrichment path.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Trashpanda",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3690,7 +4360,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check whether an email is disposable. Outputs include emailaddr disposable.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "A disposable-address classification is insufficient evidence for an identity or record. Exclude outbound email-classification queries.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Trumail",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3701,7 +4373,9 @@ globalThis.SourceAudit = {
       "access": "Account credentials required. Free Basic Lookup covers formatting and validation; other data packages are separately priced. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Basic formatting and validation are optional candidates with user credentials. The module requests caller-name and carrier data, which have separate pricing and disclosures.",
       "access_url": "https://www.twilio.com/en-us/user-authentication-identity/pricing/lookup",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Twilio",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3711,7 +4385,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather name and location from Twitter profiles. Outputs include geoinfo.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Profile field scraping depends on site markup and can mix people with matching names or handles. Prefer an explicitly cited, intentionally published record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Twitter",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3721,7 +4397,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a netblock or IP address is in the UCEPROTECT database. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "UCEPROTECT classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "UCEPROTECT",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3731,7 +4409,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search URLScan.io cache for domain information. Outputs include geoinfo, linked url internal.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "URLScan.io contributes geoinfo, linked url internal, domain name to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "URLScan.io",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3741,7 +4421,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Gather user information from Venmo API. Outputs include human name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Payment-profile details are unnecessary for cited public records. Exclude financial and social correlation.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Venmo",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3751,7 +4433,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Identify co-hosted websites and perform reverse Whois lookups using ViewDNS.info. Outputs include affiliate internet name, affiliate domain name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "ViewDNS.info contributes affiliate internet name, affiliate domain name, co hosted site to infrastructure investigation. These outputs are outside the personal- and property-record search.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ViewDNS.info",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3761,7 +4445,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain information from VirusTotal about identified IP addresses. Outputs include malicious ipaddr, malicious internet name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "VirusTotal classifies infrastructure or its reputation. A malicious ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "VirusTotal",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3770,8 +4456,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_voipbl.py",
       "behavior": "Lookup or enrichment. Check if an IP address or netblock is malicious according to VoIP Blacklist (VoIPBL). Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
-      "assessment": "VoIP Blacklist (VoIPBL) classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "assessment": "VoIP Blacklist (VoIPBL) classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence. The public HTTPS list exceeded the 1 MiB device response limit in the 1.3 review.",
+      "delivery": "Reviewed only",
+      "service": "VoIP Blacklist (VoIPBL)",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3781,7 +4469,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a domain or IP address is malicious according to VXVault.net. Outputs include malicious ipaddr, malicious internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "VXVault.net classifies infrastructure or its reputation. A malicious ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "VXVault.net",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3791,7 +4481,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify web analytics IDs in scraped webpages and DNS TXT records.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Web Analytics Extractor",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3801,7 +4493,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Identify the usage of popular web frameworks like jQuery, YUI and others.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Web Framework Identifier",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3811,7 +4505,9 @@ globalThis.SourceAudit = {
       "behavior": "Local parser. Obtain web server banners to identify versions of web servers being used.",
       "access": "No provider key or remote lookup in this parser.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Web Server Identifier",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3821,7 +4517,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check web technology using WhatCMS.org API. Outputs include webserver technology.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Web analytics IDs, page structure and software fingerprints are website attributes. Do not infer common ownership or personal identity from them.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "WhatCMS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3831,7 +4529,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Perform a WHOIS look-up on domain names and owned netblocks. Outputs include domain whois, netblock whois.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Browser · ICANN and registry lookups"
+      "delivery": "Browser · ICANN and registry lookups",
+      "service": "Whois",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3841,7 +4541,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Reverse Whois lookups using Whoisology.com. Outputs include affiliate internet name, affiliate domain name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Whoisology",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3851,7 +4553,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Reverse Whois lookups using Whoxy.com. Outputs include affiliate internet name, affiliate domain name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: COMMERCIAL_ONLY.",
       "assessment": "Resource registrations and technical contacts concern a domain or network allocation. Exclude reverse-contact enrichment and household ownership inference.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Whoxy",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3861,7 +4565,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query WiGLE to identify nearby WiFi access points. Outputs include wifi access point.",
       "access": "The pinned module requires configured API credentials: api_key_encoded. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_UNLIMITED.",
       "assessment": "Wireless access-point coordinates describe observed radios. Exclude discovery near an entered address.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "WiGLE",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3871,7 +4577,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search Wikileaks for mentions of domain names and e-mail addresses. Outputs include leaksite content, leaksite url.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Published leaks can expose unrelated or confidential information. Exclude broad email or domain searches against leak archives.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Wikileaks",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3880,8 +4588,10 @@ globalThis.SourceAudit = {
       "url": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_wikipediaedits.py",
       "behavior": "Lookup or enrichment. Identify edits to Wikipedia articles made from a given IP address or username. Outputs include wikipedia page edit.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
-      "assessment": "Public Wikimedia editing history can be attributed to a username or network address. Avoid treating contributions as proof of the person behind an account.",
-      "delivery": "Browser · Wikipedia articles (different lookup)"
+      "assessment": "Public Wikimedia editing history can be attributed to a username or network address. Avoid treating contributions as proof of the person behind an account. The delivery field specifies the narrower record available in Source Trace.",
+      "delivery": "Related app lookup · exact public English Wikipedia article title",
+      "service": "Wikimedia",
+      "lookup_ids": "wikipedia_title"
     },
     {
       "project": "SpiderFoot",
@@ -3891,7 +4601,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Obtain IP reputation and passive DNS information from IBM X-Force Exchange. Outputs include blacklisted ipaddr, blacklisted affiliate ipaddr.",
       "access": "The pinned module requires configured API credentials: xforce_api_key, xforce_api_key_password. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "XForce Exchange classifies infrastructure or its reputation. A blacklisted ipaddr event does not establish a person’s identity or residence.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "XForce Exchange",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3901,7 +4613,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a host would be blocked by Yandex DNS. Outputs include blacklisted internet name, blacklisted affiliate internet name.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Content filtering or resolver policy records a provider’s classification of a domain, not a named source document.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Yandex DNS",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3911,7 +4625,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Query the Zetalytics database for hosts on your target domain(s). Outputs include internet name, affiliate domain name.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Zetalytics",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3921,7 +4637,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Search ZoneFiles.io Domain query API for domain information. Outputs include ip address, phone number.",
       "access": "The pinned module requires configured API credentials: api_key. Current service availability and pricing unverified. Upstream metadata at this revision: FREE_AUTH_LIMITED.",
       "assessment": "Historical domain/IP relationships describe infrastructure. They cannot support a personal identity, phone ownership or residence claim.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ZoneFile.io",
+      "lookup_ids": ""
     },
     {
       "project": "SpiderFoot",
@@ -3931,7 +4649,9 @@ globalThis.SourceAudit = {
       "behavior": "Lookup or enrichment. Check if a hostname/domain appears on the zone-h.org 'special defacements' RSS feed. Outputs include defaced internet name, defaced ipaddr.",
       "access": "No user API-key setting in the pinned module. Current service availability and fees unverified. Upstream metadata at this revision: FREE_NOAUTH_UNLIMITED.",
       "assessment": "Zone-H Defacement Check yields defaced internet name, defaced ipaddr, defaced affiliate internet name. These attributes do not substantiate an individual’s public name, email, property or phone record.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Zone-H Defacement Check",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -3942,7 +4662,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Definition metadata can cite an organization’s published technical contact, but is indexed by service domain. Definitions have individual licenses.",
       "access_url": "https://apis.guru/",
-      "delivery": "Browser · APIs.guru"
+      "delivery": "Browser · APIs.guru",
+      "service": "APIs.guru",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -3953,7 +4675,9 @@ globalThis.SourceAudit = {
       "access": "The archive describes free access for educational, scientific or research work and forbids commercial use. Its separate full-text API returned an archived public citation without a key.",
       "assessment": "Possible manual source for research-purpose historical citations. The separate full-text endpoint and archive attribution requirements would need explicit handling.",
       "access_url": "https://sobre.arquivo.pt/en/legal-information/terms-and-conditions/",
-      "delivery": "Browser · Arquivo.pt search"
+      "delivery": "Browser · Arquivo.pt search",
+      "service": "Arquivo.pt",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -3964,7 +4688,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "HTML scraping has no verified API permission or service guarantee here. A manual public web search avoids running this scraper.",
       "access_url": "https://www.baidu.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Baidu Search",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -3975,7 +4701,9 @@ globalThis.SourceAudit = {
       "access": "The service advertises a free API key after login. Exact endpoint quotas and reuse permissions were not confirmed.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://bevigil.com/osint-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BeVigil",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -3986,7 +4714,9 @@ globalThis.SourceAudit = {
       "access": "A key and plan are required. Brave documents a recurring free credit allowance; metered charges can apply beyond it. Retention depends on plan terms.",
       "assessment": "A possible opt-in web citation source for a separately configured account. Embedded shared keys and unbounded metering are unsuitable for this distribution.",
       "access_url": "https://api-dashboard.search.brave.com/documentation/resources/help-feedback",
-      "delivery": "Browser · Brave Search (different interface)"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "Brave",
+      "lookup_ids": "browser:brave"
     },
     {
       "project": "theHarvester",
@@ -3997,7 +4727,9 @@ globalThis.SourceAudit = {
       "access": "The provider lists a keyed $0 tier with a monthly limit, older data and a noncommercial-use restriction. Paid options also exist.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://tls.bufferover.run/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BufferOver",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4008,7 +4740,9 @@ globalThis.SourceAudit = {
       "access": "The registered v23 API requires a key; its cost was not verified. BuiltWith offers a separate free endpoint with different, limited fields.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://api.builtwith.com/free-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "BuiltWith",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4019,7 +4753,9 @@ globalThis.SourceAudit = {
       "access": "A credential is required. Censys documents credits for free accounts and plan-dependent API features; inclusion of this exact query was not confirmed.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://docs.censys.com/docs/platform-credits-free-starter",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Censys Platform",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4030,7 +4766,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://sslmate.com/certspotter/",
-      "delivery": "App lookup · Cert Spotter records for one exact domain"
+      "delivery": "App lookup · exact-domain issuance, personal or evaluation use",
+      "service": "SSLMate Cert Spotter",
+      "lookup_ids": "certspotter"
     },
     {
       "project": "theHarvester",
@@ -4041,7 +4779,9 @@ globalThis.SourceAudit = {
       "access": "Common Crawl provides its corpus and indexes as free open data. Third-party rights still apply to crawled material.",
       "assessment": "Useful for corroborating a known domain or documented URL. This adapter does not search public records by name, street address, email or phone.",
       "access_url": "https://commoncrawl.org/overview",
-      "delivery": "Browser · Common Crawl index"
+      "delivery": "App lookup · one indexed capture of the exact HTTPS homepage",
+      "service": "Common Crawl",
+      "lookup_ids": "commoncrawl_homepage"
     },
     {
       "project": "theHarvester",
@@ -4052,7 +4792,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "DNS or direct discovery activity is excluded from this records app.",
       "access_url": "https://www.criminalip.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Criminal IP",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4063,7 +4805,9 @@ globalThis.SourceAudit = {
       "access": "The provider explicitly advertises free tokenless access to this search route with a per-IP daily limit.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://crt.name/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "crt.name",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4074,7 +4818,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://crt.sh/",
-      "delivery": "Browser · crt.sh"
+      "delivery": "App lookup · exact hostname certificate issuance",
+      "service": "crt.sh",
+      "lookup_ids": "crtsh_certificate"
     },
     {
       "project": "theHarvester",
@@ -4085,7 +4831,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
       "access_url": "https://darkeye.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DarkEye · Breach House / Have I Been Ransomed?",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4096,7 +4844,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
       "access_url": "https://dehashed.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DeHashed",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4107,7 +4857,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://docs.domaintools.com/api/dnsdb/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSDB",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4118,7 +4870,9 @@ globalThis.SourceAudit = {
       "access": "A free web research tool is advertised. The pinned API route requires a key; its specific free quota was not confirmed.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://dnsdumpster.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNSDumpster",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4129,7 +4883,9 @@ globalThis.SourceAudit = {
       "access": "Official Instant Answer documentation describes free topic answers for noncommercial use, with attribution to DuckDuckGo and the underlying source. Commercial use requires approval. A live public biography query returned complete JSON with HTTP 202.",
       "assessment": "Possible source for a public figure or topic when its attribution and noncommercial terms fit. An instant answer does not establish a private individual’s identity.",
       "access_url": "https://github.com/duckduckgo/duckduckgo-publisher/blob/master/share/site/duckduckgo/api.tx#L23-L65",
-      "delivery": "Browser · DuckDuckGo (different interface)"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "DuckDuckGo",
+      "lookup_ids": "browser:duckduckgo"
     },
     {
       "project": "theHarvester",
@@ -4140,7 +4896,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://docs.tpeoficial.com/docs/dymo-api/private/data-verifier",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Dymo Data Verifier",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4151,7 +4909,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://en.fofa.info/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FOFA",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4162,7 +4922,9 @@ globalThis.SourceAudit = {
       "access": "The service advertises free developer access with commercial tiers. This adapter requires a key; inclusion of this exact endpoint was not verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://fullhunt.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "FullHunt",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4173,7 +4935,9 @@ globalThis.SourceAudit = {
       "access": "The pinned code-search adapter requires its own token. A separate public user-search API accepted a keyless request. GitHub restricts collected personal data to the purpose authorized by the user and bars spam or sale.",
       "assessment": "Exclude repository-wide email extraction. Public-profile search uses a different endpoint and requires a purpose compatible with GitHub’s personal-information rules.",
       "access_url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies#8-privacy",
-      "delivery": "Related app lookup · GitHub organization directory"
+      "delivery": "Related app lookup · GitHub organization search",
+      "service": "GitHub",
+      "lookup_ids": "github_names"
     },
     {
       "project": "theHarvester",
@@ -4182,9 +4946,11 @@ globalThis.SourceAudit = {
       "url": "https://github.com/laramies/theHarvester/blob/68795778ae45529921457023e94c5cc3238abfdf/theHarvester/discovery/gitlabsearch.py",
       "behavior": "Requests project and user search results, then extracts domain-related contacts, URLs and hosts. CLI source: gitlab.",
       "access": "The adapter supplies no credential. GitLab.com public project search returned HTTP 200; anonymous user-name and email queries returned HTTP 403. GitLab documents keyless public project metadata.",
-      "assessment": "Public project citations can support developer or organizational research. Searches of public projects do not identify a person. The user-directory route cannot be claimed as a keyless provider.",
+      "assessment": "Public project citations can support developer or organizational research. Searches of public projects do not identify a person. The user-directory route cannot be claimed as a keyless provider. The delivery field specifies the narrower record available in Source Trace.",
       "access_url": "https://docs.gitlab.com/api/projects/#list-all-projects",
-      "delivery": "Browser · GitLab public projects"
+      "delivery": "Related app lookup · published projects of one known public group",
+      "service": "GitLab",
+      "lookup_ids": "gitlab_group"
     },
     {
       "project": "theHarvester",
@@ -4195,7 +4961,9 @@ globalThis.SourceAudit = {
       "access": "The adapter can operate with or without provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://hackertarget.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "HackerTarget",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4204,9 +4972,11 @@ globalThis.SourceAudit = {
       "url": "https://github.com/laramies/theHarvester/blob/68795778ae45529921457023e94c5cc3238abfdf/theHarvester/discovery/haveibeenpwned.py",
       "behavior": "Looks up metadata about breached services related to a domain. This source does not search a person’s email account. CLI source: haveibeenpwned.",
       "access": "The adapter requests public breach metadata without a key. HIBP separates public metadata access from authenticated account and domain searches.",
-      "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
+      "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people. The delivery field specifies the narrower record available in Source Trace.",
       "access_url": "https://haveibeenpwned.com/API/v3",
-      "delivery": "Reviewed only"
+      "delivery": "App lookup · published incidents by service domain or offline incident index",
+      "service": "Have I Been Pwned",
+      "lookup_ids": "hibp_notices official_notice_index"
     },
     {
       "project": "theHarvester",
@@ -4215,9 +4985,11 @@ globalThis.SourceAudit = {
       "url": "https://github.com/laramies/theHarvester/blob/68795778ae45529921457023e94c5cc3238abfdf/theHarvester/discovery/hibpverified.py",
       "behavior": "Uses the verified-domain breach endpoint to return addresses and associated breach names for an authorized domain. CLI source: hibpverified.",
       "access": "The adapter requires a key and a domain verified under that account. Domain size and subscription entitlements can limit coverage.",
-      "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
+      "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people. The delivery field specifies the narrower record available in Source Trace.",
       "access_url": "https://haveibeenpwned.com/API/v3#BreachedDomain",
-      "delivery": "Reviewed only"
+      "delivery": "App lookup · exact email in a user-supplied authorized verified-domain export, with cited public incident names",
+      "service": "Have I Been Pwned",
+      "lookup_ids": "verified_domain_import"
     },
     {
       "project": "theHarvester",
@@ -4228,7 +5000,9 @@ globalThis.SourceAudit = {
       "access": "Hudson Rock offers public no-charge cybercrime intelligence tools. Their results originate in compromised-device data.",
       "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
       "access_url": "https://www.hudsonrock.com/free-tools/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hudson Rock Cavalier",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4239,7 +5013,9 @@ globalThis.SourceAudit = {
       "access": "A key is required. Hunter advertises a limited free plan with credits and paid upgrades. Verify endpoint-specific entitlements.",
       "assessment": "A commercial contact finder can infer or aggregate business addresses. Exclude it from a citation-only search.",
       "access_url": "https://hunter.io/pricing",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hunter",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4250,7 +5026,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://hunter.how/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Hunter.how",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4261,7 +5039,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
       "access_url": "https://intelx.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Intelligence X",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4272,7 +5052,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires a key; the provider advertises a metered free tier and paid plans.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://subdomains.jsmon.sh/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Jsmon",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4283,7 +5065,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://leakix.net/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "LeakIX",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4294,7 +5078,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Breach, leak or incident intelligence falls outside ordinary public-record search for people.",
       "access_url": "https://leak-lookup.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Leak-Lookup",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4305,7 +5091,9 @@ globalThis.SourceAudit = {
       "access": "The search API is metered with sign-up credit; the adapter also has a keyless HTML route. No continuing free API allowance or permission to scrape for this app was established.",
       "assessment": "A licensed search-results API could supply citations for a separately configured account. Exclude the fallback scraper.",
       "access_url": "https://www.mojeek.com/services/search/web-search-api/",
-      "delivery": "Browser · Mojeek"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "Mojeek",
+      "lookup_ids": "browser:mojeek"
     },
     {
       "project": "theHarvester",
@@ -4316,7 +5104,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises a free account with a daily allowance. The registered adapter needs a credential; endpoint-specific download entitlements were not confirmed.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://netlas.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Netlas",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4327,7 +5117,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://www.onyphe.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ONYPHE",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4338,7 +5130,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises a free monthly request allowance. The upstream adapter requires a RapidAPI key; check the current RapidAPI plan before use.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://oti-labs.com/domain-intelligence-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "OTI Labs / RapidAPI",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4349,7 +5143,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://otx.alienvault.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "AlienVault OTX",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4360,7 +5156,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Consider only as a separately authorized web-search provider after checking retrieval and storage rights. The adapter extracts domain indicators and is not a person-search integration.",
       "access_url": "https://outcrawl.ai/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Outcrawl",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4371,7 +5169,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises a limited free trial. This source needs a key; continuing free use of its scanning operation was not established.",
       "assessment": "DNS or direct discovery activity is excluded from this records app.",
       "access_url": "https://pentest-tools.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Pentest-Tools.com",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4382,7 +5182,9 @@ globalThis.SourceAudit = {
       "access": "The official endpoint documentation requires paid subscription or purchased credits. A free web account’s monthly allocation does not authorize API use.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://docs.profundis.io/api/subdomain-enumeration/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Profundis",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4393,7 +5195,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://chaos.projectdiscovery.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ProjectDiscovery Chaos",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4404,7 +5208,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://rapiddns.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "RapidDNS",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4415,7 +5221,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises free access to DNS/network data; this adapter uses its keyless API. Quotas and redistribution rights were not confirmed.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://www.robtex.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Robtex",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4426,7 +5234,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Employer-based contact-broker enrichment falls outside published citation search.",
       "access_url": "https://rocketreach.co/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "RocketReach",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4437,7 +5247,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://scanmalware.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ScanMalware",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4448,7 +5260,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises 100 free requests as a starting allowance. The adapter requires an account key. Continuing free use was not established.",
       "assessment": "Consider only as a separately authorized web-search provider after checking retrieval and storage rights. The adapter extracts domain indicators and is not a person-search integration.",
       "access_url": "https://www.searchapi.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SearchApi",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4459,7 +5273,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://securitytrails.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SecurityTrails",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4470,7 +5286,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises a time-limited free trial. This adapter requires a key; continuing free API access was not established.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://securityscorecard.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "SecurityScorecard",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4481,7 +5299,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises a free API key with an initial credit allowance. The pinned adapter needs that key. Recurring free entitlement was not established.",
       "assessment": "Consider only as a separately authorized web-search provider after checking retrieval and storage rights. The adapter extracts domain indicators and is not a person-search integration.",
       "access_url": "https://serply.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Serply",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4492,7 +5312,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://sherlockeye.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Sherlockeye",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4503,7 +5325,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "DNS or direct discovery activity is excluded from this records app.",
       "access_url": "https://www.shodan.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Shodan",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4514,7 +5338,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "DNS or direct discovery activity is excluded from this records app.",
       "access_url": "https://internetdb.shodan.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Shodan InternetDB",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4525,7 +5351,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://ctl.shodan.io/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Shodan Certificate Transparency",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4536,7 +5364,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Useful for corroborating a known domain or documented URL. This adapter does not search public records by name, street address, email or phone.",
       "access_url": "https://sourcegraph.com/search",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Sourcegraph",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4547,7 +5377,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Consider only as a separately authorized web-search provider after checking retrieval and storage rights. The adapter extracts domain indicators and is not a person-search integration.",
       "access_url": "https://specstream.ai/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Specstream",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4558,7 +5390,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://api.subdomain.app/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Subdomain API",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4569,7 +5403,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises a free subdomain finder. The adapter supplies no key; permitted API volume and reuse remain unverified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://www.subdomain.center/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Subdomain Center",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4580,7 +5416,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "DNS or direct discovery activity is excluded from this records app.",
       "access_url": "https://subdomainfinder.c99.nl/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "C99 Subdomain Finder",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4591,7 +5429,9 @@ globalThis.SourceAudit = {
       "access": "The provider describes its indexed domain lookup as a free service. The adapter issues a keyless request; check limits before reuse.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://ip.thc.org/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "The Hacker’s Choice",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4602,7 +5442,9 @@ globalThis.SourceAudit = {
       "access": "Tomba advertises a limited free search allowance; this adapter requires account credentials. The API entitlement for new accounts was not tested.",
       "assessment": "Business contact discovery goes beyond exact, independently published records.",
       "access_url": "https://tomba.io/comparison/tomba-vs-voilanorbert",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Tomba",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4613,7 +5455,9 @@ globalThis.SourceAudit = {
       "access": "The adapter sends existing-scan searches without a key. urlscan documents API quotas by endpoint and account level; paid tiers also exist.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://docs.urlscan.io/pages/api-rate-limits",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "urlscan.io",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4624,7 +5468,9 @@ globalThis.SourceAudit = {
       "access": "A key is required. VirusTotal describes a no-cost quota-limited public API for noncommercial use; permitted endpoints and purposes differ by subscription.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://docs.virustotal.com/reference/public-vs-premium-api",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "VirusTotal",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4635,7 +5481,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Useful for corroborating a known domain or documented URL. This adapter does not search public records by name, street address, email or phone.",
       "access_url": "https://web.archive.org/",
-      "delivery": "App lookup · existing Wayback homepage capture"
+      "delivery": "App lookup · exact Wayback homepage capture. Open Library also provides author discovery.",
+      "service": "Internet Archive",
+      "lookup_ids": "wayback openlibrary_authors"
     },
     {
       "project": "theHarvester",
@@ -4646,7 +5494,9 @@ globalThis.SourceAudit = {
       "access": "The provider advertises 500 free API requests as a trial. The pinned code requires an API credential. Continuing free access was not established.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://subdomains.whoisxmlapi.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "WhoisXML API",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4657,7 +5507,9 @@ globalThis.SourceAudit = {
       "access": "The adapter can operate with or without provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://windvane.lichoin.com/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Windvane",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4668,7 +5520,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requests data without a configured provider key. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Legacy-style HTML scraping has no verified search API permission or reliability here. Use a user-opened search link if useful.",
       "access_url": "https://www.yahoo.com/",
-      "delivery": "Browser · Yahoo Search"
+      "delivery": "Browser query handoff · opens the provider with the query on a separate click",
+      "service": "Yahoo",
+      "lookup_ids": "browser:yahoo"
     },
     {
       "project": "theHarvester",
@@ -4679,7 +5533,9 @@ globalThis.SourceAudit = {
       "access": "The adapter requires provider credentials. Current zero-cost entitlement, quotas and reuse terms were not independently verified.",
       "assessment": "Network or domain intelligence only; this adapter supplies no record match for a person, street address, phone or plate.",
       "access_url": "https://www.zoomeye.ai/",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "ZoomEye",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4689,7 +5545,9 @@ globalThis.SourceAudit = {
       "behavior": "An empty package initializer.",
       "access": "Not a registered search provider. No external-provider pricing applies to this helper.",
       "assessment": "Import structure only.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Discovery package marker",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4699,7 +5557,9 @@ globalThis.SourceAudit = {
       "behavior": "Contains delay selection and the missing-key exception, including its compatibility alias.",
       "access": "Not a registered search provider. No external-provider pricing applies to this helper.",
       "assessment": "Local support code; no independent provider.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Discovery support constants",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4709,7 +5569,9 @@ globalThis.SourceAudit = {
       "behavior": "Maps provider failures and HTTP outcomes to execution status.",
       "access": "Not a registered search provider. No external-provider pricing applies to this helper.",
       "assessment": "The distinction between provider failure and an empty successful lookup is useful.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Provider response helpers",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4719,7 +5581,9 @@ globalThis.SourceAudit = {
       "behavior": "Performs DNS operations, including resolution and reverse lookup.",
       "access": "Not a registered search provider. No external-provider pricing applies to this helper.",
       "assessment": "DNS operations fall outside published-record lookup.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "DNS lookup helpers",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4729,7 +5593,9 @@ globalThis.SourceAudit = {
       "behavior": "Makes requests to a target to identify available API endpoints.",
       "access": "Not a registered search provider. No external-provider pricing applies to this helper.",
       "assessment": "Direct target contact is excluded.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "API endpoint discovery",
+      "lookup_ids": ""
     },
     {
       "project": "theHarvester",
@@ -4739,7 +5605,9 @@ globalThis.SourceAudit = {
       "behavior": "Contacts discovered services to check for takeover indications.",
       "access": "Not a registered search provider. No external-provider pricing applies to this helper.",
       "assessment": "Direct target testing is excluded.",
-      "delivery": "Reviewed only"
+      "delivery": "Reviewed only",
+      "service": "Takeover check",
+      "lookup_ids": ""
     }
   ]
 };

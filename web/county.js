@@ -68,7 +68,9 @@
       if (typeof a.TOTASSMT === "number" && Number.isFinite(a.TOTASSMT) && a.TOTASSMT >= 0) {
         evidence.push("total assessed value " + a.TOTASSMT.toLocaleString("en-US", {style:"currency",currency:"USD",maximumFractionDigits:0}));
       }
-      results.push({title:clean(a.PROP_ADD), url:queryURL("LOCATOR = " + literal(locator)), evidence:evidence.join(" · ")});
+      const zip = String(a.PROP_ZIP || "").trim();
+      const address = clean(a.PROP_ADD) + (/^\d{5}(?:-\d{4})?$/.test(zip) ? ", MO " + zip : "");
+      results.push({title:clean(a.PROP_ADD), facts:[{kind:"address",value:address,field:"Assessed parcel street address"}], url:queryURL("LOCATOR = " + literal(locator)), evidence:evidence.join(" · ")});
     }
     return results;
   }

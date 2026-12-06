@@ -37,3 +37,111 @@ deny	https://api.certspotter.com/v1/issuances?domain=localhost&expand=dns_names
 deny	https://api.certspotter.com/v1/issuances?domain=127.0.0.1&expand=dns_names
 deny	https://api.certspotter.com/v1/issuances?domain=example.org&include_subdomains=true&expand=dns_names
 deny	https://archive.org/wayback/available?url=https%3A%2F%2F
+allow	https://www.spamhaus.org/drop/drop_v4.json	text/plain
+deny	https://www.spamhaus.org/drop/drop_v4.json?ip=8.8.8.8	text/plain
+deny	https://www.spamhaus.org/drop/drop_v4.json	application/json
+allow	https://www.spamhaus.org/drop/drop_v6.json	text/plain
+deny	https://www.spamhaus.org/drop/drop_v6.json?ip=8.8.8.8	text/plain
+deny	https://www.spamhaus.org/drop/drop_v6.json	application/json
+allow	https://lists.blocklist.de/lists/all.txt	text/plain
+deny	https://lists.blocklist.de/lists/all.txt?ip=8.8.8.8	text/plain
+deny	https://lists.blocklist.de/lists/all.txt	application/json
+allow	https://blocklist.greensnow.co/greensnow.txt	text/plain
+deny	https://blocklist.greensnow.co/greensnow.txt?ip=8.8.8.8	text/plain
+deny	https://blocklist.greensnow.co/greensnow.txt	application/json
+allow	https://rules.emergingthreats.net/blockrules/compromised-ips.txt	text/plain
+deny	https://rules.emergingthreats.net/blockrules/compromised-ips.txt?ip=8.8.8.8	text/plain
+deny	https://rules.emergingthreats.net/blockrules/compromised-ips.txt	application/json
+allow	https://check.torproject.org/torbulkexitlist	text/plain
+deny	https://check.torproject.org/torbulkexitlist?ip=8.8.8.8	text/plain
+deny	https://check.torproject.org/torbulkexitlist	application/json
+allow	https://keybase.io/_/api/1.0/user/lookup.json?username=test_name&fields=basics%2Cpublic_keys	application/json
+deny	https://keybase.io/_/api/1.0/user/lookup.json?username=a__b&fields=basics%2Cpublic_keys	application/json
+deny	https://keybase.io/_/api/1.0/user/lookup.json?username=x&fields=basics%2Cpublic_keys	application/json
+deny	https://keybase.io/_/api/1.0/user/lookup.json?username=x&fields=basics%2Cpublic_keys&other=1	application/json
+deny	https://keybase.io/_/api/1.0/user/lookup.json?username=good&fields=all	application/json
+deny	https://keybase.io/_/api/1.0/user/all.json?username=test_name&fields=basics%2Cpublic_keys	application/json
+allow	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=Ada+Lovelace	application/json
+allow	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=Company+%26+Sons	application/json
+deny	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=Ada%7CCharles	application/json
+deny	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=a%00b	application/json
+deny	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=test&generator=search	application/json
+deny	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=a%23b	application/json
+deny	https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=revisions&ppprop=disambiguation&redirects=1&titles=test	application/json
+allow	https://gitlab.com/api/v4/groups/gitlab-org/projects?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1	application/json
+deny	https://gitlab.com/api/v4/groups/gitlab-org/projects?visibility=public&with_shared=false&include_subgroups=true&simple=true&per_page=5&page=1	application/json
+deny	https://gitlab.com/api/v4/groups/gitlab-org/projects?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=2	application/json
+deny	https://gitlab.com/api/v4/groups/a%2Fb/projects?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1	application/json
+deny	https://gitlab.com/api/v4/groups/bad.group/projects?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1	application/json
+allow	https://openlibrary.org/search/authors.json?q=Jane+Austen&limit=5	application/json
+deny	https://openlibrary.org/search/authors.json?q=foo*&limit=5	application/json
+deny	https://openlibrary.org/search/authors.json?q=Q&name=X&limit=5	application/json
+deny	https://openlibrary.org/search/authors.json?q=Jane&limit=10	application/json
+allow	https://hashlookup.circl.lu/lookup/sha256/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1	application/json
+deny	https://hashlookup.circl.lu/lookup/sha256/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1	application/json
+deny	https://hashlookup.circl.lu/lookup/sha256/ABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABABAB	application/json
+deny	https://hashlookup.circl.lu/lookup/sha256/a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1?x=1	application/json
+deny	https://hashlookup.circl.lu/lookup/sha1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	application/json
+allow	https://api.gleif.org/api/v1/lei-records/5493001KJTIIGC8Y1R12	application/json
+deny	https://api.gleif.org/api/v1/lei-records/ABC	application/json
+deny	https://api.gleif.org/api/v1/lei-records/5493001KJTIIGC8Y1R12/other	application/json
+deny	https://api.gleif.org/api/v1/lei-records/5493001KJTIIGC8Y1R12?include=all	application/json
+allow	https://rdap.arin.net/registry/ip/8.8.8.8	application/rdap+json
+allow	https://rdap.arin.net/registry/autnum/15169	application/rdap+json
+allow	https://rdap.arin.net/registry/ip/2606:4700:4700::1111	application/rdap+json
+allow	https://rdap.db.ripe.net/autnum/3333	application/rdap+json
+allow	https://rdap.apnic.net/ip/1.1.1.1	application/rdap+json
+allow	https://rdap.lacnic.net/rdap/ip/200.7.86.1	application/rdap+json
+allow	https://rdap.afrinic.net/rdap/ip/196.216.2.1	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/127.0.0.1	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/10.0.0.1	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/fe80::1%25remote	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/192.0.2.1	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/2001:db8::1	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/8.8.8.8/24	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/256.8.8.8	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/8.8.8.8?x=1	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/8.8.8.8:80	application/rdap+json
+deny	https://rdap.arin.net/registry/autnum/06442	application/rdap+json
+deny	https://rdap.arin.net/registry/autnum/4200000001	application/rdap+json
+deny	https://rdap.arin.net/registry/autnum/23456	application/rdap+json
+deny	https://rdap.arin.net/registry/autnum/65535	application/rdap+json
+deny	https://rdap.arin.net/registry/autnum/4294967295	application/rdap+json
+deny	https://rdap.arin.net/registry/autnums?name=all	application/rdap+json
+deny	https://rdap.arin.net/ip/8.8.8.8	application/rdap+json
+deny	https://rdap.apnic.net/registry/ip/1.1.1.1	application/rdap+json
+deny	https://8.8.8.8/registry/ip/8.8.8.8	application/rdap+json
+deny	https://rdap.arin.net/registry/ip/8.8.8.8	application/json
+allow	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27O%27%27REILLY+%26+CO.%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+allow	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27TEAM+%239%21+%E2%80%9CWASHINGTON%E2%80%9D+%22NORTH%22%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28name%29+%3D+%27O%27%27REILLY+%26+CO.%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27TEAM%0A%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27TEAM%3B%23%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27O%27REILLY%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27OR%27%3D%27%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27X%0AY%27&%24order=datesubmitted+DESC&%24limit=8	application/json
+deny	https://data.wa.gov/resource/sb4j-ca4h.json?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27X%27&%24order=datesubmitted+DESC&%24limit=80	application/json
+allow	https://haveibeenpwned.com/api/v3/breaches?domain=example.org	application/json
+deny	https://haveibeenpwned.com/api/v3/breaches?domain=example.org&truncateResponse=false	application/json
+deny	https://haveibeenpwned.com/api/v3/breaches?domain=%2A.example.org	application/json
+deny	https://haveibeenpwned.com/api/v3/breaches?domain=alice%40example.org	application/json
+deny	https://haveibeenpwned.com/api/v3/breachedaccount?domain=example.org	application/json
+deny	https://haveibeenpwned.com/api/v3/breaches	application/json
+allow	https://data.delaware.gov/resource/dir6-wx8v.json?company_name=700Credit+LLC&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=10
+deny	https://data.delaware.gov/resource/dir6-wx8v.json?company_name=700Credit+LLC&extra=A&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=10
+deny	https://data.delaware.gov/resource/dir6-wx8v.json?company_name=700Credit+LLC&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=99
+deny	https://data.delaware.gov/resource/dir6-wx8v.json?company_name=700Credit+%0aABC&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=10
+deny	https://data.delaware.gov/resource/other.json?company_name=700Credit+LLC&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=10
+allow	https://crt.sh/?q=example.org&match=%3D&output=json&exclude=expired
+deny	https://crt.sh/?q=*.example.org&match=%3D&output=json&exclude=expired
+deny	https://crt.sh/?q=example.org&match=%3D&output=json&exclude=expired&extra=1
+deny	https://crt.sh/?q=example.org&match=LIKE&output=json&exclude=expired
+deny	https://crt.sh/?q=example.org%2Fsecret&match=%3D&output=json&exclude=expired
+allow	https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=example.org%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1
+deny	https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=*.example.org%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1
+deny	https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=example.org%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1&extra=1
+deny	https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=example.org%2F&matchType=domain&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1
+deny	https://index.commoncrawl.org/CC-MAIN-2026-47-index?url=example.org%2Fsecret%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1
+allow	https://cinsscore.com/list/ci-badguys.txt	text/plain
+deny	https://cinsscore.com/list/ci-badguys.txt?ip=8.8.8.8	text/plain
+deny	https://cinsscore.com/list/ci-badguys.txt	application/json

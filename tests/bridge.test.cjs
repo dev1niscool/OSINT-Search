@@ -7,7 +7,9 @@ const script = fs.readFileSync(path.join(__dirname, "../web/bridge.js"), "utf8")
 
 function bridge(host) {
   const window = {...host};
-  vm.runInNewContext(script, {window, URL, setTimeout, clearTimeout});
+  const context = vm.createContext({window, URL, setTimeout, clearTimeout});
+  vm.runInContext(fs.readFileSync(path.join(__dirname, "../web/registries.js"), "utf8"), context);
+  vm.runInContext(script, context);
   return window;
 }
 
@@ -58,10 +60,10 @@ test("no native bridge and transport failures are reported", async () => {
 test("desktop and mobile provider fixture matches the shared JavaScript bridge", async () => {
   const fixture = fs.readFileSync(path.join(__dirname, "provider-routes.tsv"), "utf8").trimEnd();
   for (const line of fixture.split(/\r?\n/)) {
-    const [expectation, url] = line.split("\t");
+    const [expectation, url, accept = "application/json"] = line.split("\t");
     let id;
     const window = bridge({NativeHost: {request: value => { id = value; }}});
-    const request = window.sourceTraceFetch(url, "application/json");
+    const request = window.sourceTraceFetch(url, accept);
     if (expectation === "allow") {
       assert.ok(id, url);
       window.SourceTraceReply(id, 200, "{}");
@@ -71,4 +73,10 @@ test("desktop and mobile provider fixture matches the shared JavaScript bridge",
       assert.equal(id, undefined, url);
     }
   }
+});
+
+test("registry identifiers go only to their locally selected IANA authority", async () => {
+  const window = bridge({NativeHost: {request: () => assert.fail("request must not be dispatched")}});
+  await assert.rejects(window.sourceTraceFetch("https://rdap.apnic.net/ip/8.8.8.8", "application/rdap+json"));
+  await assert.rejects(window.sourceTraceFetch("https://rdap.arin.net/registry/autnum/3333", "application/rdap+json"));
 });

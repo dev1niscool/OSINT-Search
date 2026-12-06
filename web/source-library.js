@@ -47,9 +47,12 @@
     const keywords = [name, group, url.hostname, description].join(" ").toLocaleLowerCase();
     return [{name, group, url, description, keywords}];
   });
+  function deliveryType(row) {
+    return row.delivery.replace(/^Example configuration · /, "").split(" · ")[0];
+  }
   const rows = entries.map(row => ({
     entry:row,
-    keywords:[row.project, row.module, row.provider, row.behavior, row.access, row.assessment, row.delivery].join(" ").toLocaleLowerCase()
+    keywords:[row.project, row.module, row.provider, row.service, row.lookup_ids, row.behavior, row.access, row.assessment, row.delivery].join(" ").toLocaleLowerCase()
   }));
 
   function showPortals() {
@@ -89,8 +92,8 @@
       element("span", row.module, "review-module"));
     const body = element("div", "", "review-body");
     const fields = element("dl");
-    for (const [label, value] of [["Behavior", row.behavior], ["Access", row.access],
-      ["In this app", row.delivery], ["Assessment", row.assessment]]) {
+    for (const [label, value] of [["Service", row.service], ["Behavior", row.behavior], ["Access", row.access],
+      ["In this app", row.delivery], ["Lookup IDs", row.lookup_ids], ["Assessment", row.assessment]]) {
       if (value) fields.append(element("dt", label), element("dd", value));
     }
     body.append(fields);
@@ -106,9 +109,10 @@
 
   function showInventory() {
     const project = byId("inventory-project").value;
+    const delivery = byId("inventory-delivery").value;
     const query = words(byId("inventory-query").value);
     const result = rows.filter(({entry, keywords}) =>
-      (!project || entry.project === project) && query.every(word => keywords.includes(word)));
+      (!project || entry.project === project) && (!delivery || deliveryType(entry) === delivery) && query.every(word => keywords.includes(word)));
     const pages = Math.ceil(result.length / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
     const start = page * pageSize;
@@ -123,12 +127,14 @@
     byId("inventory-page").textContent = "Page " + (page + 1) + " of " + pages;
   }
 
+  options(byId("inventory-delivery"), entries.map(deliveryType));
   options(byId("inventory-project"), entries.map(entry => entry.project));
   options(byId("portals-group"), portals.map(portal => portal.group));
   byId("portals-group").addEventListener("change", showPortals);
   byId("portals-query").addEventListener("input", showPortals);
   function resetPage() { page = 0; showInventory(); }
   byId("inventory-project").addEventListener("change", resetPage);
+  byId("inventory-delivery").addEventListener("change", resetPage);
   byId("inventory-query").addEventListener("input", resetPage);
   function changePage(delta) {
     page += delta;
@@ -155,7 +161,7 @@
     tab.addEventListener("keydown", event => {
       const positions = {ArrowRight:(index + 1) % tabs.length, ArrowLeft:(index + tabs.length - 1) % tabs.length,
         Home:0, End:tabs.length - 1};
-      if (!Object.hasOwn(positions, event.key)) return;
+      if (!Object.prototype.hasOwnProperty.call(positions, event.key)) return;
       event.preventDefault();
       const next = tabs[positions[event.key]];
       activate(next);

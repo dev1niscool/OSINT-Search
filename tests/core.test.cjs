@@ -257,3 +257,15 @@ test("plate filtering, citation grouping and older snapshots share US issuer ali
     else globalThis.TaxDirectory = saved;
   }
 });
+
+test("reusable per-search CSV index preserves matches, row numbers and dataset identity",async () => {
+  const local = core.parseCSV("name,address,title,url\nOther,,First,https://example.org/one\nAvery,21 Test Road,Second,https://example.org/two");
+  const rowIndex=core.createRowIndex(local);
+  for (const [kind,query] of [["name","avery"],["address","21 TEST ROAD"],["address","21 Test Road"]]) {
+    const opts={kind,query,rows:local};
+    const plain=await core.search(opts), indexed=await core.search({...opts,rowIndex});
+    assert.deepEqual(indexed.results,plain.results);
+    assert.match(indexed.results[0].observations[0].evidence,/row 3/);
+  }
+  assert.equal((await core.search({kind:"name",query:"Avery",rows:[],rowIndex})).results.length,0);
+});

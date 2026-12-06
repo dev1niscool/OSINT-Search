@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 /// Each operation owns a session so redirects, cache state and authentication
 /// from one provider can never affect another. Delegate callbacks run on main.
@@ -15,6 +16,28 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
         "www.ebi.ac.uk": "/europepmc/webservices/rest/search",
         "geocoding.geo.census.gov": "/geocoder/locations/onelineaddress"
     ]
+    private static let publishedLists: Set<String> = [
+        "https://cinsscore.com/list/ci-badguys.txt",
+        "https://www.spamhaus.org/drop/drop_v4.json",
+        "https://www.spamhaus.org/drop/drop_v6.json",
+        "https://lists.blocklist.de/lists/all.txt",
+        "https://blocklist.greensnow.co/greensnow.txt",
+        "https://rules.emergingthreats.net/blockrules/compromised-ips.txt",
+        "https://check.torproject.org/torbulkexitlist",
+    ]
+    private static let rdapPrefixes = [
+        "rdap.arin.net": "/registry/",
+        "rdap.db.ripe.net": "/",
+        "rdap.apnic.net": "/",
+        "rdap.lacnic.net": "/rdap/",
+        "rdap.afrinic.net": "/rdap/",
+    ]
+    private static let recordPaths = [
+        "keybase.io": #"^/_/api/1\.0/user/lookup\.json\?username=(?![a-z0-9_]*__)[a-z0-9][a-z0-9_]{0,14}[a-z0-9]&fields=basics%2Cpublic_keys$"#,
+        "gitlab.com": #"^/api/v4/groups/[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?/projects\?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1$"#,
+        "hashlookup.circl.lu": #"^/lookup/sha256/[a-f0-9]{64}$"#,
+    ]
+
     static let limit = 1_048_576
     private var data = Data()
     private var httpStatus = 0
@@ -26,6 +49,49 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
         return host.utf8.count <= 253 && host.range(of: #"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"#, options: .regularExpression) != nil
     }
 
+    private static func validRegistryRecord(_ record: String) -> Bool {
+        if record.hasPrefix("autnum/") {
+            let text = String(record.dropFirst(7))
+            guard let asn = UInt32(text), asn > 0, asn != 23456, !(64496...65551).contains(asn), asn < 4200000000 else { return false }
+            return String(asn) == text
+        }
+        guard record.hasPrefix("ip/") else { return false }
+        let text = String(record.dropFirst(3))
+        if text.contains(":") {
+            var addr = in6_addr()
+            return text.range(of: #"^[23][a-f0-9]{3}[a-f0-9:]{2,35}$"#, options: .regularExpression) != nil &&
+                !text.hasPrefix("2001:db8:") && !text.hasPrefix("3fff:") && !text.hasPrefix("2002:") &&
+                inet_pton(AF_INET6, text, &addr) == 1
+        }
+        var addr = in_addr()
+        guard inet_pton(AF_INET, text, &addr) == 1 else { return false }
+        let bytes = text.components(separatedBy: ".").compactMap { Int($0) }
+        guard bytes.count == 4 else { return false }
+        let a = bytes[0], b = bytes[1], c = bytes[2]
+        return a > 0 && a < 224 && a != 10 && a != 127 &&
+            !(a == 100 && (64...127).contains(b)) && !(a == 169 && b == 254) &&
+            !(a == 172 && (16...31).contains(b)) && !(a == 192 && b == 168) &&
+            !(a == 192 && b == 0 && (c == 0 || c == 2)) &&
+            !(a == 198 && (b == 18 || b == 19 || b == 51 && c == 100)) &&
+            !(a == 203 && b == 0 && c == 113)
+    }
+
+    private static func validTitle(_ query: String?, _ prefix: String, _ suffix: String, _ kind: String) -> Bool {
+        guard let query = query, query.hasPrefix(prefix), query.hasSuffix(suffix),
+              query.count > prefix.count + suffix.count else { return false }
+        let encoded = query.dropFirst(prefix.count).dropLast(suffix.count)
+        guard !encoded.contains("&"),
+              let value = encoded.replacingOccurrences(of: "+", with: " ").removingPercentEncoding,
+              !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              value.utf16.count <= (kind == "notice" ? 200 : kind == "title" ? 180 : 160) else { return false }
+        if kind == "notice" {
+            return value.uppercased() == value && value.range(of: #"\A(?:''|[\p{L}\p{N}\p{M} .,’&()/#“”!\x22+-])+\z"#, options: .regularExpression) != nil
+        }
+        if kind == "company" { return value.range(of: #"[\p{Cc}\p{Cf}]"#, options: .regularExpression) == nil }
+        return kind == "author" ? value.range(of: #"^[\p{L}\p{M}\p{N} .,'’&()-]+$"#, options: .regularExpression) != nil :
+            value.range(of: #"[\p{Cc}\p{Cf}|#<>\[\]{}]"#, options: .regularExpression) == nil
+    }
+
     static func make(_ raw: String, accept: String) -> URLRequest? {
         guard raw.utf8.count <= 8_192,
               !raw.contains("\\"), !raw.contains("#"),
@@ -35,7 +101,39 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
               raw.hasPrefix("https://" + host + "/"), parts.port == nil,
               let url = parts.url else { return nil }
         let path = parts.percentEncodedPath
-        if host == "archive.org" {
+        let target = path + (parts.percentEncodedQuery.map { "?" + $0 } ?? "")
+        if publishedLists.contains(raw) {
+            guard accept == "text/plain" else { return nil }
+        } else if let prefix = rdapPrefixes[host] {
+            guard accept == "application/rdap+json", parts.percentEncodedQuery == nil, path.hasPrefix(prefix),
+                  validRegistryRecord(String(path.dropFirst(prefix.count))) else { return nil }
+        } else if let pattern = recordPaths[host] {
+            guard accept == "application/json", target.range(of: pattern, options: .regularExpression) != nil else { return nil }
+        } else if host == "api.gleif.org", accept == "application/json", parts.percentEncodedQuery == nil,
+                  path.range(of: #"^/api/v1/lei-records/[A-Z0-9]{18}[0-9]{2}$"#, options: .regularExpression) != nil {
+            // A single LEI record has no filter parameters.
+        } else if host == "en.wikipedia.org" {
+            guard accept == "application/json", path == "/w/api.php",
+                  validTitle(parts.percentEncodedQuery, "action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=", "", "title") else { return nil }
+        } else if host == "openlibrary.org" {
+            guard accept == "application/json", path == "/search/authors.json",
+                  validTitle(parts.percentEncodedQuery, "q=", "&limit=5", "author") else { return nil }
+        } else if host == "data.delaware.gov" {
+            guard accept == "application/json", path == "/resource/dir6-wx8v.json",
+                  validTitle(parts.percentEncodedQuery, "company_name=", "&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=10", "company") else { return nil }
+        } else if host == "data.wa.gov" {
+            guard accept == "application/json", path == "/resource/sb4j-ca4h.json",
+                  validTitle(parts.percentEncodedQuery, "%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27", "%27&%24order=datesubmitted+DESC&%24limit=8", "notice") else { return nil }
+        } else if host == "haveibeenpwned.com" {
+            guard accept == "application/json", path == "/api/v3/breaches",
+                  exactDomainQuery(parts.percentEncodedQuery, "domain=", "") else { return nil }
+        } else if host == "crt.sh" {
+            guard accept == "application/json", path == "/",
+                  exactDomainQuery(parts.percentEncodedQuery, "q=", "&match=%3D&output=json&exclude=expired") else { return nil }
+        } else if host == "index.commoncrawl.org" {
+            guard accept == "application/json", path == "/CC-MAIN-2026-47-index",
+                  exactDomainQuery(parts.percentEncodedQuery, "url=", "%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1") else { return nil }
+        } else if host == "archive.org" {
             guard path == "/wayback/available", accept == "application/json",
                   exactDomainQuery(parts.percentEncodedQuery, "url=https%3A%2F%2F", "%2F") else { return nil }
         } else if host == "api.certspotter.com" {
@@ -58,7 +156,7 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
         }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue(accept, forHTTPHeaderField: "Accept")
-        request.setValue("SourceTrace/1.0 (public-record lookup)", forHTTPHeaderField: "User-Agent")
+        request.setValue("SourceTrace/1.3 (+https://github.com/dev1niscool/OSINT-Search)", forHTTPHeaderField: "User-Agent")
         return request
     }
 

@@ -129,8 +129,7 @@ public final class MainActivity extends Activity {
     private final class Bridge {
         @JavascriptInterface public void request(String id, String url, String accept) {
             if (id == null || id.length() > 100) return;
-            if (!Sources.accepts(url) || (!"application/json".equals(accept)
-                    && !"application/pgp-keys".equals(accept))) {
+            if (!Sources.accepts(url, accept)) {
                 reply(id, 0, "Unapproved source request.");
                 return;
             }
@@ -167,7 +166,7 @@ public final class MainActivity extends Activity {
             conn.setUseCaches(false);
             conn.setConnectTimeout(8000);
             conn.setReadTimeout(10000);
-            conn.setRequestProperty("User-Agent", "SourceTrace/1.0 (public-record lookup)");
+            conn.setRequestProperty("User-Agent", "SourceTrace/1.3 (+https://github.com/dev1niscool/OSINT-Search)");
             conn.setRequestProperty("Accept", accept);
             conn.setRequestProperty("Accept-Encoding", "gzip");
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);

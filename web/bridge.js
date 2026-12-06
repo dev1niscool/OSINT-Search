@@ -18,17 +18,93 @@
 
   function exactDomainQuery(query, prefix, suffix) {
     if (!query.startsWith(prefix) || !query.endsWith(suffix)) return false;
-    const domain = query.slice(prefix.length, -suffix.length);
+    const domain = query.slice(prefix.length, suffix ? -suffix.length : undefined);
     return domain.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(domain);
+  }
+
+  const publishedLists = new Set([
+    "https://cinsscore.com/list/ci-badguys.txt",
+    "https://www.spamhaus.org/drop/drop_v4.json",
+    "https://www.spamhaus.org/drop/drop_v6.json",
+    "https://lists.blocklist.de/lists/all.txt",
+    "https://blocklist.greensnow.co/greensnow.txt",
+    "https://rules.emergingthreats.net/blockrules/compromised-ips.txt",
+    "https://check.torproject.org/torbulkexitlist",
+  ]);
+  const rdapPrefixes = new Map([
+    ["rdap.arin.net", "/registry/"],
+    ["rdap.db.ripe.net", "/"],
+    ["rdap.apnic.net", "/"],
+    ["rdap.lacnic.net", "/rdap/"],
+    ["rdap.afrinic.net", "/rdap/"],
+  ]);
+  const recordPaths = new Map([
+    ["keybase.io", /^\/_\/api\/1\.0\/user\/lookup\.json\?username=(?![a-z0-9_]*__)[a-z0-9][a-z0-9_]{0,14}[a-z0-9]&fields=basics%2Cpublic_keys$/],
+    ["gitlab.com", /^\/api\/v4\/groups\/[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?\/projects\?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1$/],
+    ["hashlookup.circl.lu", /^\/lookup\/sha256\/[a-f0-9]{64}$/],
+  ]);
+
+  function validTitle(query, prefix, suffix, kind) {
+    if (!query.startsWith(prefix) || !query.endsWith(suffix)) return false;
+    const encoded = query.slice(prefix.length, suffix ? -suffix.length : undefined);
+    if (!encoded || encoded.includes("&")) return false;
+    let value;
+    try { value = decodeURIComponent(encoded.replace(/\+/g, " ")); } catch { return false; }
+    if (!value.trim() || value.length > (kind === "notice" ? 200 : kind === "title" ? 180 : 160)) return false;
+    if (kind === "notice") return /^(?:''|[\p{L}\p{N}\p{M} .,’&()/#“”!\x22+\-])+$/u.test(value) && value.toUpperCase() === value;
+    if (kind === "company") return !/[\p{Cc}\p{Cf}]/u.test(value);
+    return kind === "author" ? /^[\p{L}\p{M}\p{N} .,'’&()-]+$/u.test(value) :
+      !/[\p{Cc}\p{Cf}|#<>\[\]{}]/u.test(value);
   }
 
   function checkRequest(raw, accept) {
     const u = new URL(raw);
+    if (publishedLists.has(raw) && accept === "text/plain") return raw;
     if (u.protocol !== "https:" || u.username || u.password || u.port || u.hash ||
-        !["application/json", "application/pgp-keys"].includes(accept)) {
+        !["application/json", "application/pgp-keys", "application/rdap+json"].includes(accept)) {
       throw new Error("Unapproved source request.");
     }
-    if (u.hostname === "archive.org") {
+    if (rdapPrefixes.has(u.hostname)) {
+      const prefix = rdapPrefixes.get(u.hostname);
+      const record = u.pathname.startsWith(prefix) ? u.pathname.slice(prefix.length) : "";
+      const match = /^(ip|autnum)\/([a-f0-9.:]+)$/.exec(record);
+      const kind = match?.[1] === "autnum" ? "asn" : "ip";
+      const ids = globalThis.RegistryIdentifiers;
+      if (accept !== "application/rdap+json" || u.search || !match || !ids ||
+          ids.normalize(kind, match[2]).replace(/^AS/, "") !== match[2] ||
+          globalThis.RegistryRecords?.[ids.authority(kind, match[2])]?.host !== u.hostname)
+        throw new Error("Invalid registry record request.");
+      return u.href;
+    }
+    if (accept !== (u.hostname === "keys.openpgp.org" ? "application/pgp-keys" : "application/json"))
+      throw new Error("Unapproved source response type.");
+    if (recordPaths.has(u.hostname)) {
+      if (!recordPaths.get(u.hostname).test(u.pathname + u.search)) throw new Error("Invalid public record route.");
+    } else if (u.hostname === "api.gleif.org" && !u.search && /^\/api\/v1\/lei-records\/[A-Z0-9]{18}[0-9]{2}$/.test(u.pathname)) {
+      return u.href;
+    } else if (u.hostname === "en.wikipedia.org") {
+      if (u.pathname !== "/w/api.php" || !validTitle(u.search, "?action=query&format=json&formatversion=2&prop=pageprops&ppprop=disambiguation&redirects=1&titles=", "", "title"))
+        throw new Error("Invalid encyclopedia title.");
+    } else if (u.hostname === "openlibrary.org") {
+      if (u.pathname !== "/search/authors.json" || !validTitle(u.search, "?q=", "&limit=5", "author"))
+        throw new Error("Invalid author search.");
+    } else if (u.hostname === "data.delaware.gov") {
+      if (u.pathname !== "/resource/dir6-wx8v.json" ||
+          !validTitle(u.search, "?company_name=", "&%24select=company_name%2Cdate_of_notice%2Cdate_of_breach%2Csample_of_notice&%24order=date_of_notice+DESC&%24limit=10", "company"))
+        throw new Error("Invalid public notice request.");
+    } else if (u.hostname === "data.wa.gov") {
+      if (u.pathname !== "/resource/sb4j-ca4h.json" || !validTitle(u.search, "?%24select=id%2Cname%2Cdatesubmitted%2Cwashingtoniansaffected&%24where=upper%28trim%28name%29%29+%3D+%27", "%27&%24order=datesubmitted+DESC&%24limit=8", "notice"))
+        throw new Error("Invalid public notice request.");
+    } else if (u.hostname === "haveibeenpwned.com") {
+      if (u.pathname !== "/api/v3/breaches" || !exactDomainQuery(u.search, "?domain=", ""))
+        throw new Error("Invalid public domain notice request.");
+    } else if (u.hostname === "crt.sh") {
+      if (u.pathname !== "/" || !exactDomainQuery(u.search, "?q=", "&match=%3D&output=json&exclude=expired"))
+        throw new Error("Invalid exact-domain lookup.");
+    } else if (u.hostname === "index.commoncrawl.org") {
+      if (u.pathname !== "/CC-MAIN-2026-47-index" || !exactDomainQuery(u.search, "?url=", "%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1"))
+        throw new Error("Invalid exact-domain lookup.");
+    } else if (u.hostname === "archive.org") {
       if (u.pathname !== "/wayback/available" || accept !== "application/json" ||
           !exactDomainQuery(u.search, "?url=https%3A%2F%2F", "%2F")) throw new Error("Invalid domain-record request.");
     } else if (u.hostname === "api.certspotter.com") {

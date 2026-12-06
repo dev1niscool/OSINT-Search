@@ -10,9 +10,24 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 : "${VERSION_NAME:=1.0.0}"
 : "${APK_OUT:=$root/android/build/Source-Trace-Android.apk}"
 export STORE_PASS
-for asset in index.html icon.png core.js public-records.js publishers.js source-library.js source-inventory.js county.js tax-directory.js app.js bridge.js style.css; do
-    test -s "$root/web/$asset" || { echo "Missing web/$asset" >&2; exit 1; }
-done
+# Verify every local asset referenced by the actual interface before packaging it.
+python3 - "$root/web" <<'PYTHON'
+from html.parser import HTMLParser
+from pathlib import Path
+import sys
+
+class LocalAssets(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        name = attrs.get("src") if tag in {"script", "img"} else attrs.get("href") if tag == "link" else None
+        if name and (Path(name).name != name or not (web / name).is_file()):
+            raise SystemExit("Invalid or missing web asset: " + name)
+
+web = Path(sys.argv[1])
+if not (web / "icon.png").is_file():
+    raise SystemExit("Missing web/icon.png")
+LocalAssets().feed((web / "index.html").read_text(encoding="utf-8"))
+PYTHON
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 mkdir -p "$build/classes" "$build/res/drawable-nodpi" "$build/dex" "$(dirname "$APK_OUT")"

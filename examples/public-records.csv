@@ -1,2 +1,5 @@
 name,email,phone,address,plate,jurisdiction,title,url
 Avery Example,avery@example.org,+1 202-555-0142,"100 Example St, Sample City",SAMPLE1,Example State,Fictional community archive entry,https://example.org/archive/sample
+Example Archive Desk,contact@example.org,+1 202-555-0142,"101 Example St, Sample City",,,Fictional archive phone listing,https://example.org/archive/desk
+Example Reading Room,reading-room@example.org,+1 202-555-0188,"100 Example St, Sample City",,,Fictional reading room address listing,https://example.org/archive/reading-room
+Example Registrar,avery@example.org,+1 202-555-0199,"102 Example St, Sample City",,,Fictional archive contact listing,https://example.org/archive/registrar

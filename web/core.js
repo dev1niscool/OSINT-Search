@@ -4,6 +4,7 @@
   "use strict";
   const sources = {
     wikidata: {label: "Wikidata", host: "www.wikidata.org", kinds: ["name"]},
+    wikidata_contacts: {label: "Wikidata organization contacts", host: "www.wikidata.org", kinds: ["name"]},
     wikidata_phone: {label: "Wikidata phone statements", host: "www.wikidata.org", kinds: ["phone"]},
     crossref: {label: "Crossref", host: "api.crossref.org", kinds: ["name"]},
     europepmc: {label: "Europe PMC", host: "www.ebi.ac.uk", kinds: ["email"]},
@@ -38,6 +39,16 @@
   }
 
   function normalized(kind, raw) {
+    if (kind === "iban") return globalThis.ReferenceIdentifiers.normalizeIban(raw);
+    if (["ip","asn","lei"].includes(kind)) return globalThis.RegistryIdentifiers.normalize(kind, raw);
+    if (kind === "sha256") {
+      check(typeof raw === "string" && /^[a-f0-9]{64}$/i.test(raw.trim()), "Enter a 64-character SHA-256 digest.");
+      return raw.trim().toLowerCase();
+    }
+    if (kind === "username") {
+      check(typeof raw === "string" && /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(raw.trim()), "Enter a public username without a URL.");
+      return raw.trim();
+    }
     if (kind === "domain") {
       const hostname = typeof raw === "string" ? raw.trim().toLowerCase() : "";
       const labels = hostname.split(".");
@@ -153,24 +164,43 @@
     return kind === "plate" ? JSON.stringify([url, issuerKey(jurisdiction)]) : url;
   }
 
-  function localHits(rows, kind, query, jurisdiction) {
+  const localKey = (kind, value) => kind === "name" || kind === "address" ? fold(value) : value;
+  function createRowIndex(rows) {
+    const columns = new Map();
+    return {rows, matches(kind, wanted) {
+      if (!columns.has(kind)) {
+        const values = new Map();
+        for (const entry of rows.entries()) {
+          const value = entry[1][kind];
+          if (!value) continue;
+          const key = localKey(kind, value);
+          if (!values.has(key)) values.set(key, []);
+          values.get(key).push(entry);
+        }
+        columns.set(kind, values);
+      }
+      return columns.get(kind).get(wanted) || [];
+    }};
+  }
+  function localHits(rows, kind, query, jurisdiction, index) {
     const hits = [], seen = new Set();
-    const key = v => kind === "name" || kind === "address" ? fold(v) : v;
-    const wanted = key(query), wantedIssuer = kind === "plate" ? issuerKey(jurisdiction) : "";
-    for (const [i, row] of rows.entries()) {
-      if (!row[kind] || key(row[kind]) !== wanted) continue;
+    const wanted = localKey(kind,query), wantedIssuer = kind === "plate" ? issuerKey(jurisdiction) : "";
+    const entries = index?.rows === rows ? index.matches(kind,wanted) : rows.entries();
+    for (const [i, row] of entries) {
+      if (!row[kind] || localKey(kind,row[kind]) !== wanted) continue;
       const issuer = row.jurisdiction || "";
       if (wantedIssuer && wantedIssuer !== issuerKey(issuer)) continue;
       const record = citationKey(row.url, kind, issuer);
-      if (seen.has(record)) continue;
+      if (!seen.has(record) && seen.size >= 25) continue;
       seen.add(record);
       const hit = {title: row.title, url: row.url, evidence: "Imported CSV row " + (i + 2) + " matches the " + kind + "."};
       if (kind === "plate") {
         hit.jurisdiction = issuer;
         hit.evidence += issuer ? " Issuing jurisdiction: " + issuer + "." : " Issuing jurisdiction unrecorded.";
       }
+      hit.facts = ["phone", "email", "address"].filter(k => row[k])
+        .map(k => ({kind:k, value:row[k], field:"CSV row " + (i + 2) + " · " + k}));
       hits.push(hit);
-      if (hits.length === 25) break;
     }
     return hits;
   }
@@ -199,7 +229,7 @@
     check(response?.status === 200, response?.status > 0 ? "Provider returned HTTP " + Number(response.status) + "." :
       "Could not reach the provider.");
     check(typeof response.text === "string" && response.text.length <= 1048576, schemaError);
-    if (accept !== "application/json") return response.text;
+    if (accept !== "application/json" && accept !== "application/rdap+json") return response.text;
     try { return JSON.parse(response.text); } catch { throw new Error(schemaError); }
   }
   function placeLabel(properties) {
@@ -253,6 +283,49 @@
       .map(r => ({title: display(r.label), url: "https://www.wikidata.org/wiki/" + r.id,
         evidence: ["Wikidata label or alias search", display(r.match?.text), display(r.description)].filter(Boolean).join(" · ")}));
   }
+  // Only explicitly classified institutions enter the public contact directory.
+  const institutionTypes = new Set(["Q166118", "Q43229", "Q783794", "Q4830453", "Q3918", "Q7075",
+    "Q33506", "Q16917", "Q327333", "Q2659904"]);
+  function institutionFacts(claims) {
+    if (!Array.isArray(claims?.P31)) return [];
+    const types = claims.P31.filter(c => c?.rank !== "deprecated").map(c => c?.mainsnak?.datavalue?.value?.id);
+    if (types.includes("Q5") || !types.some(t => institutionTypes.has(t))) return [];
+    const facts = [];
+    for (const [prop, kind, field] of [["P1329","phone","Published telephone (P1329)"],
+           ["P968","email","Published email (P968)"], ["P6375","address","Published street address (P6375)"]]) {
+      if (!Array.isArray(claims[prop])) continue;
+      for (const entry of claims[prop]) {
+        const snak = entry?.mainsnak;
+        if (entry?.rank === "deprecated" || snak?.property !== prop || snak.snaktype !== "value") continue;
+        const literal = snak.datavalue?.value;
+        let value = literal;
+        if (kind === "email") {
+          if (typeof literal !== "string" || !/^mailto:[^?#]+$/i.test(literal)) continue;
+          value = literal.slice(7);
+        } else if (kind === "address") value = literal?.text;
+        if (typeof value === "string") facts.push({kind,value,field});
+      }
+    }
+    return facts;
+  }
+  async function wikidataContacts(q, fetch) {
+    const api = "https://www.wikidata.org/w/api.php";
+    const listings = await request(fetch, urlFor(api, {action:"wbsearchentities",search:q,type:"item",
+      format:"json",language:"en",uselang:"en",limit:4}));
+    const ids = array(listings?.search, schemaError).filter(row => row && /^Q[1-9]\d{0,19}$/.test(row.id) &&
+      [display(row.label), display(row.match?.text)].some(s => fold(s) === fold(q))).slice(0,4).map(row => row.id);
+    if (!ids.length) return [];
+    const data = await request(fetch, urlFor(api, {action:"wbgetentities",ids:ids.join("|"),props:"labels|claims",languages:"en",format:"json"}));
+    check(data?.success === 1 && data.entities && typeof data.entities === "object", schemaError);
+    const hits = [];
+    for (const id of ids) {
+      const entity = data.entities[id], facts = institutionFacts(entity?.claims);
+      if (facts.length) hits.push({title:display(entity?.labels?.en?.value) || id,
+        url:"https://www.wikidata.org/wiki/" + id, facts,
+        evidence:"A matching Wikidata institution entry publishes these contact statements. Check the source for currency."});
+    }
+    return hits;
+  }
   async function wikidataPhone(q, fetch, input) {
     // CirrusSearch matches literal statement values. Try bounded formatting variants
     // instead of a broad text search; verify the actual P1329 value on each candidate.
@@ -291,7 +364,7 @@
       });
       if (verified) hits.push({title: display(entity.labels?.en?.value) || "Wikidata item " + id,
         url: "https://www.wikidata.org/wiki/" + id + "#P1329",
-        evidence: "The published telephone statement (P1329) matches the full number. The listing may be out of date."});
+        facts: institutionFacts(claims), evidence: "The published telephone statement (P1329) matches the full number. The listing may be out of date."});
     }
     return hits;
   }
@@ -341,7 +414,7 @@
           const fullName = display(author.fullName);
           const who = fullName && /^[\p{L}\p{M} .’'-]+$/u.test(fullName) ? " for “" + fullName + "”" : "";
           hits.push({title, url: "https://europepmc.org/article/" + work.source + "/" + work.id,
-            evidence: "Exact email in the published author affiliation" + who + "."});
+            facts:[{kind:"email",value:q,field:"Matched author affiliation"}], evidence: "Exact email in the published author affiliation" + who + "."});
           break;
         }
       }
@@ -362,7 +435,7 @@
     try { packet = atob(lines.slice(start + 1).join("")); } catch { throw new Error(schemaError); }
     const tag = packet.charCodeAt(0);
     check(packet.length >= 3 && (tag & 128) && ((tag & 64) ? tag & 63 : (tag >> 2) & 15) === 6, schemaError);
-    return [{title: "Public key directory listing", url,
+    return [{title: "Public key directory listing", url, facts:[{kind:"email",value:q,field:"Directory email lookup"}],
       evidence: "The directory returned a public key for this exact email address. Identity and ownership require separate verification."}];
   }
   async function census(q, fetch) {
@@ -372,6 +445,7 @@
     return array(data?.result?.addressMatches, schemaError).slice(0, 8)
       .filter(item => display(item?.matchedAddress))
       .map(item => ({title: display(item.matchedAddress), url: endpoint(display(item.matchedAddress)),
+        facts:[{kind:"address",value:display(item.matchedAddress),field:"Census matched address"}],
         evidence: "U.S. Census Geocoder returned this candidate from its current address-range benchmark. " +
           "A geocoder match does not establish occupancy or mail delivery."}));
   }
@@ -380,15 +454,17 @@
     check(typeof lookup === "function", "County parcel search is unavailable.");
     return lookup(query, fetch);
   }
-  const adapters = {wikidata, wikidata_phone: wikidataPhone, crossref, europepmc, openpgp, census, stl_parcel: countyParcels};
+  const adapters = {wikidata, wikidata_contacts: wikidataContacts, wikidata_phone: wikidataPhone, crossref, europepmc, openpgp, census, stl_parcel: countyParcels};
 
-  const publicSources = globalThis.PublicRecords || {};
-  for (const [id, {lookup, label, host, kinds}] of Object.entries(publicSources)) {
-    sources[id] = {label, host, kinds};
-    adapters[id] = (query, fetch) => lookup(query, {
-      json: (url, allowMissing = false) => request(fetch, url, "application/json", allowMissing),
-      display, placeLabel
-    });
+  const publicSources = {...globalThis.PublicRecords, ...globalThis.RegistryRecords, ...globalThis.CommunityRecords,
+    ...globalThis.ReferenceRecords, ...globalThis.FeedRecords, ...globalThis.BreachRecords, ...globalThis.StateNotices, ...globalThis.LocalNoticeRecords, ...globalThis.ArchiveRecords, ...globalThis.VerifiedImportRecords};
+  for (const [id, {lookup, ...descriptor}] of Object.entries(publicSources)) {
+    sources[id] = descriptor;
+    adapters[id] = descriptor.localOnly ? (query, fetch, entered, kind, session) => lookup(query, {display,kind,session}) :
+      (query, fetch) => lookup(query, {
+        json: (url, allowMissing = false, accept = "application/json") => request(fetch, url, accept, allowMissing),
+        display, placeLabel, fetch
+      });
   }
 
   if (globalThis.PublisherRecords) {
@@ -398,8 +474,30 @@
     adapters.apple_publishers = globalThis.PublisherRecords.apple_publishers;
   }
 
-  async function search({kind, query, jurisdiction = "", state = "", county = "", sources: selected = [], rows, fetch}) {
-    check(kind === "domain" || kinds.includes(kind), "Unknown search type.");
+  function assertActive(signal) {
+    if (signal?.aborted) {
+      const error = new Error("Search cancelled.");
+      error.name = "AbortError";
+      throw error;
+    }
+  }
+  function contactFacts(facts) {
+    if (!Array.isArray(facts)) return [];
+    const out = [];
+    for (const f of facts) {
+      if (!["phone","email","address"].includes(f?.kind) || !display(f.field)) continue;
+      try {
+        out.push({kind:f.kind,value:normalized(f.kind, f.value),field:display(f.field)});
+      } catch { /* Skip malformed published values; the underlying citation remains useful. */ }
+    }
+    return out;
+  }
+  async function search({kind, query, jurisdiction = "", state = "", county = "", sources: selected = [], rows, rowIndex, fetch, signal, verifiedDomainImport}) {
+    assertActive(signal);
+    const registryMode = ["ip","asn","lei"].includes(kind) && globalThis.RegistryIdentifiers;
+    const ibanMode = kind === "iban" && globalThis.ReferenceIdentifiers;
+    check(kind === "domain" || kinds.includes(kind) || registryMode || ibanMode ||
+      ["username","sha256"].includes(kind), "Unknown search type.");
     const entered = query;
     query = normalized(kind, query);
     jurisdiction = kind === "plate" ? checkedText(jurisdiction, "jurisdiction") : "";
@@ -411,36 +509,63 @@
       "Select sources that support this search type.");
     check(selected.every(id => !sources[id].county || (sources[id].county === county && sources[id].state === state)),
       "Choose the matching state and county for the regional source.");
+    if (registryMode) {
+      const authority = globalThis.RegistryIdentifiers.authority(kind, query);
+      check(selected.every(id => !Object.prototype.hasOwnProperty.call(globalThis.RegistryRecords || {}, id) || id === authority),
+        "Select the public registry responsible for this identifier.");
+    }
     check(!selected.includes("wikidata_phone") || query.startsWith("+"),
       "Include + and the country code for an online phone search.");
     check(rows == null || Array.isArray(rows), "Import a CSV collection first.");
     check(kind !== "domain" || selected.length, "Choose a public domain-record source.");
-    check(selected.length || rows != null || kind === "phone", "Choose a public source or import a CSV collection.");
-    const report = {version: 1, kind, query, jurisdiction, state, county, observed_at: new Date().toISOString(), sources: {}, results: [],
-      context: kind === "phone" ? phoneContext(query) : ""};
+    const useLocal = rows != null && kinds.includes(kind);
+    check(selected.length || useLocal || kind === "phone" || ibanMode, "Choose a public source or import a CSV collection.");
+    const report = {version: 1, kind, query: ibanMode ? query.slice(0,2) + " ••••" : query, jurisdiction, state, county, observed_at: new Date().toISOString(), sources: {}, results: [],
+      context: kind === "phone" ? phoneContext(query) : ibanMode ? globalThis.ReferenceIdentifiers.ibanContext(query) : ""};
+    if (selected.includes("verified_domain_import")) report.private = true;
     const ids = [...new Set(selected)];
-    if (rows != null && kind !== "domain") ids.push("local");
+    if (useLocal) ids.push("local");
+    const transport = signal && fetch ? async (...args) => {
+      assertActive(signal);
+      const response = await fetch(...args);
+      assertActive(signal);
+      return response;
+    } : fetch;
     const groups = new Map();
     for (const id of ids) {
       try {
-        const hits = id === "local" ? localHits(rows, kind, query, jurisdiction) : await adapters[id](query, fetch, entered, kind);
+        assertActive(signal);
+        const imported = id === "verified_domain_import";
+        const output = id === "local" ? localHits(rows, kind, query, jurisdiction, rowIndex) :
+          await adapters[id](query, transport, entered, kind, imported ? verifiedDomainImport : undefined);
+        const hits = imported ? output.hits : output;
+        assertActive(signal);
         // Validate a whole source before merging its observations into the report.
         const unique = new Map();
         for (const hit of hits) {
           const url = citation(hit.url);
           const key = citationKey(url, kind, hit.jurisdiction);
-          if (!unique.has(key)) unique.set(key, {...hit, url});
-        }
-        for (const [key, hit] of unique) {
-          if (!groups.has(key)) {
-            const record = {title: hit.title, url: hit.url, observations: []};
+          if (!unique.has(key)) {
+            const record = {title:hit.title, url, observations:[]};
             if (kind === "plate") record.jurisdiction = hit.jurisdiction || "";
-            groups.set(key, record);
+            unique.set(key, record);
           }
-          groups.get(key).observations.push({source: id, evidence: hit.evidence});
+          const observation = {source:id, evidence:hit.evidence, title:hit.title};
+          // Contact values must come from adapters with verified typed fields.
+          if (["local","wikidata_contacts","wikidata_phone","gleif","stl_parcel","europepmc","openpgp","census","photon_address"].includes(id)) {
+            const facts = contactFacts(hit.facts);
+            if (facts.length) observation.facts = facts;
+          }
+          unique.get(key).observations.push(observation);
+        }
+        for (const [key, record] of unique) {
+          if (!groups.has(key)) groups.set(key, record);
+          else groups.get(key).observations.push(...record.observations);
         }
         report.sources[id] = {status: "ok", matches: unique.size};
+        if (imported) report.sources[id].message = output.message;
       } catch (err) {
+        assertActive(signal);
         report.sources[id] = {status: "error", message: display(err.message) || "Source failed."};
       }
     }
@@ -449,6 +574,8 @@
   }
 
   function compare(before, after) {
+    if (before?.private || after?.private) throw new Error("Private import reports cannot be compared as snapshots.");
+    if (before?.kind === "iban" || after?.kind === "iban") throw new Error("Offline IBAN validations cannot be compared.");
     const ids = r => Object.keys(r.sources).sort();
     const same = before && after && before.version === 1 && after.version === 1 &&
       before.kind === after.kind && before.query === after.query &&
@@ -478,7 +605,7 @@
     }
     return sections.join("\n\n") || "These snapshots contain numbering context only.";
   }
-  const api = {sources, parseCSV, search, compare, suggestAddress};
+  const api = {sources, parseCSV, search, compare, suggestAddress, assertActive, createRowIndex, normalizeQuery:normalized};
   globalThis.SourceTrace = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })();
