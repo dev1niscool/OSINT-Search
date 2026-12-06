@@ -39,9 +39,9 @@
     if (followRows != null && !Array.isArray(followRows)) throw new Error("Import a CSV collection for local follow-ups.");
     const report = await core.search(options);
     core.assertActive(signal);
-    const facts = collectFacts(report), children = [];
+    const facts = report.kind === "username" ? [] : collectFacts(report), children = [];
     const allDirect = followAll === true;
-    const connections = {enabled:follow === true, facts, children, allDirect, limit:allDirect ? facts.length : limit, truncated:0};
+    const connections = {enabled:report.kind !== "username" && follow === true, facts, children, allDirect, limit:allDirect ? facts.length : limit, truncated:0};
     report.connections = connections;
     if (!connections.enabled) return report;
     const root = key(report.kind, report.query);

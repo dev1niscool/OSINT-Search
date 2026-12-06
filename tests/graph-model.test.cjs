@@ -64,3 +64,12 @@ test("all exported links are safe HTTPS citations and IBAN is masked",()=>{
   const m=build({...root,kind:"iban",query:"GB82WEST12345698765432",sources:{},results:[]});
   assert.equal(m.nodes.length,1);assert.doesNotMatch(JSON.stringify(m),/GB82/);
 });
+
+test("username source edges require a published record citation",()=>{
+  const report={...fixture(),kind:"username",query:"publicsample"};
+  assert.equal(build(report).edges.length,2);
+  report.results[0].url="javascript:alert(1)";
+  assert.equal(build(report).edges.length,0);
+  report.results=[];
+  assert.equal(build(report).nodes.length,1);
+});

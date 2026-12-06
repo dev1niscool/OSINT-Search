@@ -166,7 +166,7 @@ public final class MainActivity extends Activity {
             conn.setUseCaches(false);
             conn.setConnectTimeout(8000);
             conn.setReadTimeout(10000);
-            conn.setRequestProperty("User-Agent", "SourceTrace/1.3 (+https://github.com/dev1niscool/OSINT-Search)");
+            conn.setRequestProperty("User-Agent", "SourceTrace/1.4 (+https://github.com/dev1niscool/OSINT-Search)");
             conn.setRequestProperty("Accept", accept);
             conn.setRequestProperty("Accept-Encoding", "gzip");
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);

@@ -34,6 +34,9 @@
     username: '<circle cx="12" cy="11" r="3.5"/><path d="M15.5 7v6a2.5 2.5 0 0 0 5 0V11a8.5 8.5 0 1 0-3 6.5"/>',
     sha256: '<path d="m9 3-3 18m12-18-3 18M3 9h18M2 15h18"/>',
     iban: '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20m-16 5h4"/>',
+    package: '<path d="M3 7l9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5M12 12v10M7 5l9 5"/>',
+    doi: '<path d="M4 4h12a3 3 0 0 1 3 3v14H6a2 2 0 0 1-2-2Zm0 13h15M8 8h7m-7 4h5"/>',
+    archive_id: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9m-10 4h6"/>',
     compare: '<path d="M4 7h15l-4-4m5 14H5l4 4"/>'
   };
   function icon(name) {
@@ -62,9 +65,12 @@
     ip: ["IP address", "Enter a public IPv4 or IPv6 address", "text"],
     asn: ["ASN", "Enter an autonomous-system number, e.g. AS3333", "text"],
     lei: ["LEI", "Enter a 20-character legal entity identifier", "text"],
-    username: ["Username", "Enter a public account handle", "text"],
+    username: ["Username", "Enter a public account handle without @", "text"],
     sha256: ["File hash", "Enter a 64-character SHA-256 digest", "text"],
-    iban: ["IBAN", "Enter an IBAN to validate on this device", "text"]
+    iban: ["IBAN", "Enter an IBAN to validate on this device", "text"],
+    package: ["Package", "Enter a package name, e.g. requests or @babel/core", "text"],
+    doi: ["DOI", "Enter a DOI, e.g. 10.5281/zenodo.14364", "text"],
+    archive_id: ["Archive item", "Enter an Internet Archive identifier, e.g. prelinger", "text"]
   };
   const csvKinds = new Set(["name","email","phone","address","plate"]);
   const availableKinds = new Set([...csvKinds, ...Object.values(engine?.sources || {}).flatMap(source => source.kinds)]);
@@ -73,6 +79,7 @@
   const contactKinds = ["email","phone","address"];
   let followLocal = true, currentSearch = null, graphView = null, submittedReport = null;
   let viewingSavedQuery = false;
+  let profileChoice = "";
   let verifiedSession = null, exportVersion = 0;
   const privateSource = "verified_domain_import";
   const followSources = new Set();
@@ -183,6 +190,7 @@
     }
   }
   function setKind(id) {
+    clearProfileDirectory();
     clearExport();
     viewingSavedQuery = false; $("public-web").open = false;
     kind = id; selectedSources.clear(); followSources.clear();
@@ -203,7 +211,7 @@
     $("query-label").textContent = label;
     $("query").placeholder = placeholder;
     $("query").inputMode = mode;
-    $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24, domain: 253, ip: 45, asn: 16, lei: 20, username: 100, sha256: 64, iban: 48}[kind];
+    $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24, domain: 253, ip: 45, asn: 16, lei: 20, username: 64, sha256: 64, iban: 48, package:214, doi:255, archive_id:100}[kind];
     $("query").setAttribute("autocapitalize", kind === "name" || kind === "address" ? "words" : "none");
     $("jurisdiction-wrap").hidden = kind !== "plate";
     $("autocomplete-wrap").hidden = kind !== "address";
@@ -360,7 +368,7 @@
   }
   function renderFollow() {
     const enabled = $("follow-enabled").checked, opts = eligibleFollowSources();
-    $("follow-panel").hidden = !window.SourceConnections || kind === "iban";
+    $("follow-panel").hidden = !window.SourceConnections || !canFollow();
     for (const id of followSources) if (!opts.some(([key])=>id===key)) followSources.delete(id);
     $("follow-settings").hidden = !enabled;
     const count = followSources.size;
@@ -380,6 +388,7 @@
       "Clear online providers" : "Select all listed providers";
     $("follow-select-all").hidden = !opts.length;
   }
+  function canFollow() {return !["iban","username","package","doi","archive_id"].includes(kind);}
   $("follow-enabled").addEventListener("change",()=>{renderFollow();resetResults();});
   $("follow-budget").addEventListener("change",resetResults);
   $("follow-select-all").addEventListener("click",()=>{
@@ -388,6 +397,7 @@
     renderFollow();resetResults();
   });
   $("select-sources").addEventListener("click",()=>{
+    if (kind === "username") return;
     const opts=eligibleSeedSources(), remove=opts.every(([id])=>selectedSources.has(id));
     selectedSources.clear(); if(!remove)for(const [id] of opts)selectedSources.add(id);
     renderSources();resetResults();
@@ -400,13 +410,18 @@
     for(const id of selectedSources)if(!services.some(([key])=>key===id))selectedSources.delete(id);
     const selectAll=$("select-sources");
     function updateSelectAll(){selectAll.textContent=services.every(([id])=>selectedSources.has(id)) ? "Clear listed sources" : "Select all listed sources";}
-    selectAll.hidden=services.length<2;updateSelectAll();
-    $("source-help").textContent = services.some(([,src])=>!src.localOnly) ? "Each source shows where your query goes. Choose the sources to include." : "These searches run on this device.";
+    selectAll.hidden=services.length<2 || kind === "username";updateSelectAll();
+    $("source-help").textContent = kind === "username" ? "Choose one record source. Search sends the handle to that provider." :
+      services.some(([,src])=>!src.localOnly) ? "Each source shows where your query goes. Choose the sources to include." : "These searches run on this device.";
     for (const [id, src] of services) {
       const location = id === privateSource ? "On device · this email only" : src.localOnly ? "On device · offline index" : src.host;
       const opt = sourceOption(id, src.label, location, selectedSources.has(id), src.localOnly ? "file" : "globe", on => {
+        if (on && kind === "username") selectedSources.clear();
         if (on) selectedSources.add(id); else selectedSources.delete(id); updateSelectAll();
       });
+      if (kind === "username") {
+        const radio = opt.querySelector("input"); radio.type = "radio"; radio.name = "username-provider";
+      }
       if (id === "gravatar") opt.querySelector("span").append(element("small", "", "Sends a stable SHA-256 hash derived from the email address."));
       if (id === "certspotter") opt.querySelector("span").append(element("small", "", "Free for personal or evaluation use. Looks up this exact domain."));
       if (src.fixedPublication) opt.querySelector("span").append(element("small", "", "Downloads a fixed public list. Your IP query stays on this device."));
@@ -474,6 +489,7 @@
     renderLibrary(); renderSources(); resetResults(); notice("The collection was removed from this session.");
   });
   $("query").addEventListener("input", () => {
+    profileChoice = "";
     const hadExport = Boolean(verifiedSession);
     clearExport(); viewingSavedQuery = false; renderPublicWeb(); resetResults();
     if(registryKind() || hadExport)renderSources(); scheduleSuggestions();
@@ -491,6 +507,12 @@
       return;
     }
     if (kind !== "phone" && kind !== "iban" && !selectedSources.size && !(csvKinds.has(kind) && useFile && rows !== null)) {
+      if (kind === "username" && !viewingSavedQuery && window.ProfileDirectory) {
+        try {engine.normalizeQuery(kind,query);} catch (error) {fieldError(error.message); return;}
+        $("profile-directory").open = true; renderProfileDirectory(); $("profile-filter").focus();
+        $("live").textContent = "Choose a directory to open, or select a source to retrieve a cited record.";
+        return;
+      }
       if (!viewingSavedQuery && window.BrowserSources?.supports(kind)) {
         $("public-web").open = true; renderPublicWeb();
         const target = $("public-web-options").querySelector("a") || (kind === "plate" && !jurisdiction ? $("jurisdiction") : $("query"));
@@ -512,7 +534,7 @@
         state: $("record-state").value, county: $("record-county").value,
         sources: [...selectedSources], rows: useFile && csvKinds.has(kind) ? rows : undefined,
         verifiedDomainImport: selectedSources.has(privateSource) ? verifiedSession : undefined,
-        follow: kind !== "iban" && $("follow-enabled").checked, followAll: $("follow-budget").value === "all",
+        follow: canFollow() && $("follow-enabled").checked, followAll: $("follow-budget").value === "all",
         followSources: [...followSources],
         followRows: followLocal ? rows : null, signal:currentSearch.signal, fetch:window.sourceTraceFetch});
       if (serial !== token) return;
@@ -551,6 +573,7 @@
     return fragment;
   }
   function renderPublicWeb() {
+    renderProfileDirectory();
     renderAccountActions();
     const panel = $("public-web"), content = $("public-web-options");
     panel.hidden = !window.BrowserSources?.supports(kind) || viewingSavedQuery;
@@ -569,6 +592,58 @@
     }
     content.append(element("p", "", message));
   }
+
+  function clearProfileDirectory() {
+    profileChoice = ""; $("profile-directory").open = false;
+    $("profile-filter").value = ""; $("profile-category").value = "";
+  }
+  function renderProfileDirectory() {
+    const catalog = window.ProfileDirectory, panel = $("profile-directory"), box = $("profile-sites"), preview = $("profile-preview");
+    panel.hidden = kind !== "username" || viewingSavedQuery || !catalog;
+    box.replaceChildren(); preview.replaceChildren(); $("profile-count").textContent = "";
+    if (panel.hidden || !panel.open) return;
+    const matches = catalog.filter($("profile-filter").value, $("profile-category").value);
+    if (!matches.some(site => site.id === profileChoice)) profileChoice = "";
+    $("profile-count").textContent = matches.length ? matches.length + (matches.length === 1 ? " directory" : " directories") : "No matching directories.";
+    for (const group of catalog.groups) {
+      const sites = matches.filter(site => site.group === group);
+      if (!sites.length) continue;
+      const section = element("section", "profile-group"), buttons = element("div", "profile-sites");
+      section.append(element("h4", "", group), buttons);
+      for (const site of sites) {
+        const pick = element("button", "", site.name); pick.type = "button";
+        pick.setAttribute("aria-pressed", String(site.id === profileChoice));
+        pick.addEventListener("click", () => {
+          profileChoice = site.id;
+          box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed",String(b === pick)));
+          renderProfilePreview(site);
+          if (preview.querySelector("a")) preview.querySelector("a").focus();
+          else if (!$("query").value.trim()) $("query").focus();
+        });
+        buttons.append(pick);
+      }
+      box.append(section);
+    }
+    if (profileChoice) renderProfilePreview(matches.find(site => site.id === profileChoice));
+    function renderProfilePreview(site) {
+      const handle = $("query").value, target = catalog.destination(site.id,handle);
+      preview.replaceChildren();
+      if (!target) {
+        preview.append(element("p", "", handle.trim() ? "This handle is outside the supported format for " + site.name + "." :
+          "Enter a handle in the search field to open " + site.name + "."));
+        return;
+      }
+      const open = element("a", "citation", "Open on " + target.name);
+      open.href = target.url; open.target = "_blank"; open.rel = "noopener noreferrer"; open.referrerPolicy = "no-referrer";
+      open.append(icon("link")); preview.append(element("p", "", target.url), open);
+    }
+  }
+  for (const group of window.ProfileDirectory?.groups || []) {
+    const item = element("option","",group); item.value = group; $("profile-category").append(item);
+  }
+  $("profile-directory").addEventListener("toggle", renderProfileDirectory);
+  $("profile-filter").addEventListener("input", renderProfileDirectory);
+  $("profile-category").addEventListener("change", renderProfileDirectory);
 
   function accountEmail() {
     if (kind !== "email" || viewingSavedQuery) return "";
@@ -810,6 +885,7 @@
     $("live").textContent = "Snapshot saved on this device.";
   });
   function openSnapshot(snapshot) {
+    clearProfileDirectory();
     clearExport();
     viewingSavedQuery = true; $("public-web").open = false;
     currentSearch?.abort(); currentSearch=null; serial++; busy(false); go("search"); fieldError("");

@@ -21,6 +21,9 @@
   <script defer src="notice-data.js"></script>
   <script defer src="local-notices.js"></script>
   <script defer src="verified-domain-import.js"></script>
+  <script defer src="username-records.js"></script>
+  <script defer src="package-records.js"></script>
+  <script defer src="catalog-items.js"></script>
   <script defer src="core.js"></script>
   <script defer src="bridge.js"></script>
   <script defer src="tax-directory.js"></script>
@@ -30,6 +33,7 @@
   <script defer src="graph-model.js"></script>
   <script defer src="graph-view.js"></script>
   <script defer src="browser-sources.js"></script>
+  <script defer src="profile-directory.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -76,6 +80,17 @@
               <p id="suggest-status" role="status" hidden></p>
             </div>
             <div id="jurisdiction-wrap" hidden><label for="jurisdiction">Issuing jurisdiction <span class="optional">Optional</span></label><input class="text-input" id="jurisdiction" placeholder="Any state or jurisdiction" list="jurisdictions" maxlength="100" autocomplete="off" spellcheck="false" aria-describedby="jurisdiction-help"><datalist id="jurisdictions"></datalist><p class="status-copy" id="jurisdiction-help">Choose a state, enter another jurisdiction, or leave this blank to search all jurisdictions in your collection.</p></div>
+            <details class="profile-panel" id="profile-directory" hidden>
+              <summary>Open a public profile directory</summary>
+              <p>Choose a site to preview its profile URL. Opening it sends the handle to that site. The graph shows citations returned by a selected record source.</p>
+              <div class="profile-filters">
+                <label>Find a directory<input class="text-input" type="search" id="profile-filter" maxlength="100" placeholder="Site name or purpose" autocomplete="off"></label>
+                <label>Category<select class="text-input" id="profile-category"><option value="">All categories</option></select></label>
+              </div>
+              <p id="profile-count" role="status"></p>
+              <div id="profile-sites"></div>
+              <div class="profile-preview" id="profile-preview" aria-live="polite"></div>
+            </details>
             <details class="web-handoffs independent-web" id="public-web">
               <summary>Search the public web</summary>
               <div id="public-web-options"></div>
@@ -106,6 +121,7 @@
           </div>
           <div class="sources-area">
             <div class="section-heading"><div><h2>Search sources</h2><p id="source-help">Selected services receive your query when you search.</p></div></div>
+            <p id="hosted-disclosure" class="status-copy" hidden></p>
             <button type="button" id="select-sources" class="inline-btn" hidden>Select all listed sources</button>
             <div id="source-options" aria-describedby="source-help"></div>
             <details class="follow-panel" id="follow-panel">

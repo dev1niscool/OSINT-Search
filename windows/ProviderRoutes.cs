@@ -49,6 +49,9 @@ internal static class ProviderRoutes
         return kind == "author" ? Regex.IsMatch(text, @"\A[\p{L}\p{M}\p{N} .,'’&()-]+\z") : !Regex.IsMatch(text, @"[\p{Cc}\p{Cf}|#<>\[\]{}]");
     }
 
+    private static bool MatchesIdentifier(Uri uri, string pattern) =>
+        uri.OriginalString == "https://" + uri.IdnHost + uri.PathAndQuery && Regex.IsMatch(uri.PathAndQuery, pattern);
+
     internal static bool Allowed(Uri uri, string accept)
     {
         if (uri.Scheme != "https" || !uri.IsDefaultPort || uri.UserInfo.Length != 0 || uri.Fragment.Length != 0)
@@ -76,6 +79,14 @@ internal static class ProviderRoutes
         if (accept != (uri.IdnHost == "keys.openpgp.org" ? "application/pgp-keys" : "application/json"))
             return false;
         return uri.IdnHost switch {
+            "codeberg.org" => MatchesIdentifier(uri, @"\A/api/v1/users/(?![sS][eE][aA][rR][cC][hH]$)(?![A-Za-z0-9_.-]*\.\.)[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,37}[A-Za-z0-9_])?\z"),
+            "mastodon.social" => MatchesIdentifier(uri, @"\A/api/v1/accounts/lookup\?acct=[A-Za-z0-9][A-Za-z0-9_]{0,29}\z"),
+            "hacker-news.firebaseio.com" => MatchesIdentifier(uri, @"\A/v0/user/[A-Za-z0-9][A-Za-z0-9_-]{0,14}\.json\z"),
+            "dev.to" => MatchesIdentifier(uri, @"\A/api/users/by_username\?url=[A-Za-z0-9][A-Za-z0-9_]{0,29}\z"),
+            "api.datacite.org" => MatchesIdentifier(uri, @"\A/dois/10\.[0-9]{4,9}/(?![a-z0-9._-]*\.\.)[a-z0-9][a-z0-9._-]{0,120}\z"),
+            "registry.npmjs.org" => MatchesIdentifier(uri, @"\A/(?:[a-z0-9][a-z0-9._-]{0,213}|(?=.{1,216}/latest$)@[a-z0-9][a-z0-9._-]*%2F[a-z0-9][a-z0-9._-]*)/latest\z"),
+            "pypi.org" => MatchesIdentifier(uri, @"\A/pypi/(?=[a-z0-9-]{1,214}/json$)[a-z0-9]+(?:-[a-z0-9]+)*/json\z"),
+            "rubygems.org" => MatchesIdentifier(uri, @"\A/api/v1/(?:gems/[A-Za-z0-9][A-Za-z0-9._-]{0,99}|profiles/(?![0-9]{1,40}[.])[A-Za-z0-9][A-Za-z0-9_-]{0,39})\.json\z"),
             "keybase.io" => Regex.IsMatch(uri.PathAndQuery, @"\A/_/api/1\.0/user/lookup\.json\?username=(?![a-z0-9_]*__)[a-z0-9][a-z0-9_]{0,14}[a-z0-9]&fields=basics%2Cpublic_keys\z"),
             "gitlab.com" => Regex.IsMatch(uri.PathAndQuery, @"\A/api/v4/groups/[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?/projects\?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1\z"),
             "hashlookup.circl.lu" => Regex.IsMatch(uri.PathAndQuery, @"\A/lookup/sha256/[a-f0-9]{64}\z"),
@@ -91,14 +102,16 @@ internal static class ProviderRoutes
                 ExactDomainQuery(uri.Query, "?q=", "&match=%3D&output=json&exclude=expired"),
             "index.commoncrawl.org" => uri.AbsolutePath == "/CC-MAIN-2026-47-index" &&
                 ExactDomainQuery(uri.Query, "?url=", "%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1"),
-            "archive.org" => uri.AbsolutePath == "/wayback/available" &&
+            "archive.org" => MatchesIdentifier(uri, @"\A/metadata/(?![A-Za-z0-9_.-]*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/metadata\z") ||
+                uri.AbsolutePath == "/wayback/available" &&
                 ExactDomainQuery(uri.Query, "?url=https%3A%2F%2F", "%2F"),
             "api.certspotter.com" => uri.AbsolutePath == "/v1/issuances" &&
                 ExactDomainQuery(uri.Query, "?domain=", "&expand=dns_names"),
             "api.stackexchange.com" => uri.AbsolutePath == "/2.3/users",
             "itunes.apple.com" => uri.AbsolutePath == "/search",
             "api.gleif.org" => uri.AbsolutePath == "/api/v1/lei-records" || Regex.IsMatch(uri.PathAndQuery, @"\A/api/v1/lei-records/[A-Z0-9]{18}[0-9]{2}\z"),
-            "api.github.com" => uri.AbsolutePath == "/search/users",
+            "api.github.com" => uri.AbsolutePath == "/search/users" ||
+                MatchesIdentifier(uri, @"\A/users/(?![A-Za-z0-9-]*--)[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\z"),
             "api.gravatar.com" => uri.Query.Length == 0 && Regex.IsMatch(uri.AbsolutePath, @"\A/v3/profiles/[0-9a-f]{64}\z"),
             "www.wikidata.org" => uri.AbsolutePath == "/w/api.php",
             "api.crossref.org" => uri.AbsolutePath == "/works",

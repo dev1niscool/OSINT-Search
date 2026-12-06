@@ -39,6 +39,8 @@
   }
 
   function normalized(kind, raw) {
+    if (kind === "package") return globalThis.PackageIdentifiers.normalize(raw);
+    if (["doi","archive_id"].includes(kind)) return globalThis.CatalogItemIdentifiers.normalize(kind,raw);
     if (kind === "iban") return globalThis.ReferenceIdentifiers.normalizeIban(raw);
     if (["ip","asn","lei"].includes(kind)) return globalThis.RegistryIdentifiers.normalize(kind, raw);
     if (kind === "sha256") {
@@ -456,7 +458,7 @@
   }
   const adapters = {wikidata, wikidata_contacts: wikidataContacts, wikidata_phone: wikidataPhone, crossref, europepmc, openpgp, census, stl_parcel: countyParcels};
 
-  const publicSources = {...globalThis.PublicRecords, ...globalThis.RegistryRecords, ...globalThis.CommunityRecords,
+  const publicSources = {...globalThis.UsernameRecords, ...globalThis.PackageRecords, ...globalThis.CatalogItemRecords, ...globalThis.PublicRecords, ...globalThis.RegistryRecords, ...globalThis.CommunityRecords,
     ...globalThis.ReferenceRecords, ...globalThis.FeedRecords, ...globalThis.BreachRecords, ...globalThis.StateNotices, ...globalThis.LocalNoticeRecords, ...globalThis.ArchiveRecords, ...globalThis.VerifiedImportRecords};
   for (const [id, {lookup, ...descriptor}] of Object.entries(publicSources)) {
     sources[id] = descriptor;
@@ -496,7 +498,9 @@
     assertActive(signal);
     const registryMode = ["ip","asn","lei"].includes(kind) && globalThis.RegistryIdentifiers;
     const ibanMode = kind === "iban" && globalThis.ReferenceIdentifiers;
-    check(kind === "domain" || kinds.includes(kind) || registryMode || ibanMode ||
+    const catalogMode = ["doi","archive_id"].includes(kind) && globalThis.CatalogItemIdentifiers;
+    const packageMode = kind === "package" && globalThis.PackageIdentifiers;
+    check(kind === "domain" || kinds.includes(kind) || registryMode || ibanMode || catalogMode || packageMode ||
       ["username","sha256"].includes(kind), "Unknown search type.");
     const entered = query;
     query = normalized(kind, query);
@@ -507,6 +511,7 @@
       "Choose a state and a five-digit county code.");
     check(Array.isArray(selected) && selected.every(id => Object.prototype.hasOwnProperty.call(sources, id) && sources[id].kinds.includes(kind)),
       "Select sources that support this search type.");
+    check(kind !== "username" || new Set(selected).size <= 1, "Choose one service for this username lookup.");
     check(selected.every(id => !sources[id].county || (sources[id].county === county && sources[id].state === state)),
       "Choose the matching state and county for the regional source.");
     if (registryMode) {

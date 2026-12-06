@@ -32,6 +32,22 @@ final class Sources {
             if (!("keys.openpgp.org".equals(host) ? "application/pgp-keys" : "application/json").equals(accept)) return false;
             String target = path + (url.getRawQuery() == null ? "" : "?" + url.getRawQuery());
             switch (host) {
+                case "codeberg.org":
+                    return target.matches("/api/v1/users/(?![sS][eE][aA][rR][cC][hH]$)(?![A-Za-z0-9_.-]*\\.\\.)[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,37}[A-Za-z0-9_])?");
+                case "mastodon.social":
+                    return target.matches("/api/v1/accounts/lookup\\?acct=[A-Za-z0-9][A-Za-z0-9_]{0,29}");
+                case "hacker-news.firebaseio.com":
+                    return target.matches("/v0/user/[A-Za-z0-9][A-Za-z0-9_-]{0,14}\\.json");
+                case "dev.to":
+                    return target.matches("/api/users/by_username\\?url=[A-Za-z0-9][A-Za-z0-9_]{0,29}");
+                case "api.datacite.org":
+                    return target.matches("/dois/10\\.[0-9]{4,9}/(?![a-z0-9._-]*\\.\\.)[a-z0-9][a-z0-9._-]{0,120}");
+                case "registry.npmjs.org":
+                    return target.matches("/(?:[a-z0-9][a-z0-9._-]{0,213}|(?=.{1,216}/latest$)@[a-z0-9][a-z0-9._-]*%2F[a-z0-9][a-z0-9._-]*)/latest");
+                case "pypi.org":
+                    return target.matches("/pypi/(?=[a-z0-9-]{1,214}/json$)[a-z0-9]+(?:-[a-z0-9]+)*/json");
+                case "rubygems.org":
+                    return target.matches("/api/v1/(?:gems/[A-Za-z0-9][A-Za-z0-9._-]{0,99}|profiles/(?![0-9]{1,40}[.])[A-Za-z0-9][A-Za-z0-9_-]{0,39})\\.json");
                 case "keybase.io":
                     return target.matches("/_/api/1\\.0/user/lookup\\.json\\?username=(?![a-z0-9_]*__)[a-z0-9][a-z0-9_]{0,14}[a-z0-9]&fields=basics%2Cpublic_keys");
                 case "gitlab.com":
@@ -57,7 +73,8 @@ final class Sources {
                 case "index.commoncrawl.org":
                     return "/CC-MAIN-2026-47-index".equals(path) && exactDomainQuery(url.getRawQuery(), "url=", "%2F&matchType=exact&output=json&fl=url%2Ctimestamp%2Cstatus&limit=1");
                 case "archive.org":
-                    return "/wayback/available".equals(path) && exactDomainQuery(url.getRawQuery(), "url=https%3A%2F%2F", "%2F");
+                    return target.matches("/metadata/(?![A-Za-z0-9_.-]*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/metadata") ||
+                            "/wayback/available".equals(path) && exactDomainQuery(url.getRawQuery(), "url=https%3A%2F%2F", "%2F");
                 case "api.certspotter.com":
                     return "/v1/issuances".equals(path) && exactDomainQuery(url.getRawQuery(), "domain=", "&expand=dns_names");
                 case "api.stackexchange.com":
@@ -67,7 +84,8 @@ final class Sources {
                 case "api.gleif.org":
                     return "/api/v1/lei-records".equals(path) || target.matches("/api/v1/lei-records/[A-Z0-9]{18}[0-9]{2}");
                 case "api.github.com":
-                    return "/search/users".equals(path);
+                    return "/search/users".equals(path) ||
+                            target.matches("/users/(?![A-Za-z0-9-]*--)[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?");
                 case "api.gravatar.com":
                     return url.getRawQuery() == null && path.matches("/v3/profiles/[0-9a-f]{64}");
                 case "photon.komoot.io":

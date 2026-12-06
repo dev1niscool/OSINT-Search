@@ -80,3 +80,22 @@ test("registry identifiers go only to their locally selected IANA authority", as
   await assert.rejects(window.sourceTraceFetch("https://rdap.apnic.net/ip/8.8.8.8", "application/rdap+json"));
   await assert.rejects(window.sourceTraceFetch("https://rdap.arin.net/registry/autnum/3333", "application/rdap+json"));
 });
+
+test("a hosted browser sends approved requests to its explicit browser transport", async () => {
+  const calls = [];
+  const window = bridge({sourceTraceWebFetch(url, accept) {
+    calls.push([url, accept]);
+    return Promise.resolve({status:200, text:"{}"});
+  }});
+  const url = "https://api.github.com/users/GitHub";
+  assert.deepEqual(await window.sourceTraceFetch(url, "application/json"), {status:200, text:"{}"});
+  await assert.rejects(window.sourceTraceFetch("https://example.org/users/GitHub", "application/json"));
+  assert.deepEqual(calls, [[url, "application/json"]]);
+});
+
+test("a server can check routes without loading a browser or starting a request", () => {
+  const {checkRequest} = require("../web/bridge.js");
+  const url = "https://dev.to/api/users/by_username?url=dev_team";
+  assert.equal(checkRequest(url, "application/json"), url);
+  assert.throws(() => checkRequest("https://dev.to/api/organizations/devteam", "application/json"));
+});

@@ -38,6 +38,18 @@
     ["rdap.lacnic.net", "/rdap/"],
     ["rdap.afrinic.net", "/rdap/"],
   ]);
+  const identifierPaths = new Map([
+    ["archive.org", /^\/metadata\/(?![A-Za-z0-9_.-]*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\/metadata$/],
+    ["api.datacite.org", /^\/dois\/10\.[0-9]{4,9}\/(?![a-z0-9._-]*\.\.)[a-z0-9][a-z0-9._-]{0,120}$/],
+    ["registry.npmjs.org", /^\/(?:[a-z0-9][a-z0-9._-]{0,213}|(?=.{1,216}\/latest$)@[a-z0-9][a-z0-9._-]*%2F[a-z0-9][a-z0-9._-]*)\/latest$/],
+    ["pypi.org", /^\/pypi\/(?=[a-z0-9-]{1,214}\/json$)[a-z0-9]+(?:-[a-z0-9]+)*\/json$/],
+    ["rubygems.org", /^\/api\/v1\/(?:gems\/[A-Za-z0-9][A-Za-z0-9._-]{0,99}|profiles\/(?![0-9]{1,40}[.])[A-Za-z0-9][A-Za-z0-9_-]{0,39})\.json$/],
+    ["api.github.com", /^\/users\/(?![A-Za-z0-9-]*--)[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/],
+    ["codeberg.org", /^\/api\/v1\/users\/(?![sS][eE][aA][rR][cC][hH]$)(?![A-Za-z0-9_.-]*\.\.)[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,37}[A-Za-z0-9_])?$/],
+    ["mastodon.social", /^\/api\/v1\/accounts\/lookup\?acct=[A-Za-z0-9][A-Za-z0-9_]{0,29}$/],
+    ["hacker-news.firebaseio.com", /^\/v0\/user\/[A-Za-z0-9][A-Za-z0-9_-]{0,14}\.json$/],
+    ["dev.to", /^\/api\/users\/by_username\?url=[A-Za-z0-9][A-Za-z0-9_]{0,29}$/],
+  ]);
   const recordPaths = new Map([
     ["keybase.io", /^\/_\/api\/1\.0\/user\/lookup\.json\?username=(?![a-z0-9_]*__)[a-z0-9][a-z0-9_]{0,14}[a-z0-9]&fields=basics%2Cpublic_keys$/],
     ["gitlab.com", /^\/api\/v4\/groups\/[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?\/projects\?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1$/],
@@ -78,6 +90,8 @@
     }
     if (accept !== (u.hostname === "keys.openpgp.org" ? "application/pgp-keys" : "application/json"))
       throw new Error("Unapproved source response type.");
+    const route = u.pathname + u.search;
+    if (raw === "https://" + u.hostname + route && identifierPaths.get(u.hostname)?.test(route)) return u.href;
     if (recordPaths.has(u.hostname)) {
       if (!recordPaths.get(u.hostname).test(u.pathname + u.search)) throw new Error("Invalid public record route.");
     } else if (u.hostname === "api.gleif.org" && !u.search && /^\/api\/v1\/lei-records\/[A-Z0-9]{18}[0-9]{2}$/.test(u.pathname)) {
@@ -126,6 +140,9 @@
     return u.href;
   }
 
+  if (typeof module !== "undefined" && module.exports) module.exports = {checkRequest, publishedLists: [...publishedLists]};
+  if (typeof window === "undefined") return;
+
   Object.defineProperty(window, "SourceTraceReply", {
     value(id, status, text) {
       const handler = pending.get(String(id));
@@ -147,6 +164,7 @@
     const ios = window.webkit?.messageHandlers?.sourceTrace;
     const windows = window.chrome?.webview;
     if (!android && !ios && !windows) {
+      if (typeof window.sourceTraceWebFetch === "function") return window.sourceTraceWebFetch(url, accept);
       throw new Error("Install the app to use online sources.");
     }
     return new Promise((resolve, reject) => {

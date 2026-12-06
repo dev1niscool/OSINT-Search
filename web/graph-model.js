@@ -30,7 +30,14 @@
 
     function addResults(parent, result, direct) {
       const providers = new Map();
+      const cited = new Set();
+      if (result.kind === "username") {
+        for (const record of result.results || []) if (safeURL(record?.url) && Array.isArray(record.observations)) {
+          for (const observation of record.observations) if (observation?.source) cited.add(observation.source);
+        }
+      }
       for (const [source, state] of Object.entries(result.sources || {})) {
+        if (result.kind === "username" && !cited.has(source)) continue;
         const description = state.status === "error" ? (state.message || "Source unavailable.") :
           (state.matches ?? 0) + " matching record(s) returned.";
         const provider = node(tuple(parent.id, "source", source), "source", sourceLabel(source), description);
@@ -39,6 +46,7 @@
       }
       for (const record of result.results || []) {
         if (!record || !Array.isArray(record.observations)) continue;
+        if (result.kind === "username" && !safeURL(record.url)) continue;
         for (const observation of record.observations) {
           const provider = providers.get(observation?.source);
           if (!provider) continue;

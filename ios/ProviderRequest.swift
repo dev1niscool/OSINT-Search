@@ -32,6 +32,18 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
         "rdap.lacnic.net": "/rdap/",
         "rdap.afrinic.net": "/rdap/",
     ]
+    private static let identifierPaths = [
+        "archive.org": #"\A/metadata/(?![A-Za-z0-9_.-]*\.\.)[A-Za-z0-9][A-Za-z0-9_.-]{0,99}/metadata\z"#,
+        "api.datacite.org": #"\A/dois/10\.[0-9]{4,9}/(?![a-z0-9._-]*\.\.)[a-z0-9][a-z0-9._-]{0,120}\z"#,
+        "registry.npmjs.org": #"\A/(?:[a-z0-9][a-z0-9._-]{0,213}|(?=.{1,216}/latest$)@[a-z0-9][a-z0-9._-]*%2F[a-z0-9][a-z0-9._-]*)/latest\z"#,
+        "pypi.org": #"\A/pypi/(?=[a-z0-9-]{1,214}/json$)[a-z0-9]+(?:-[a-z0-9]+)*/json\z"#,
+        "rubygems.org": #"\A/api/v1/(?:gems/[A-Za-z0-9][A-Za-z0-9._-]{0,99}|profiles/(?![0-9]{1,40}[.])[A-Za-z0-9][A-Za-z0-9_-]{0,39})\.json\z"#,
+        "api.github.com": #"\A/users/(?![A-Za-z0-9-]*--)[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\z"#,
+        "codeberg.org": #"\A/api/v1/users/(?![sS][eE][aA][rR][cC][hH]$)(?![A-Za-z0-9_.-]*\.\.)[A-Za-z0-9](?:[A-Za-z0-9_.-]{0,37}[A-Za-z0-9_])?\z"#,
+        "mastodon.social": #"\A/api/v1/accounts/lookup\?acct=[A-Za-z0-9][A-Za-z0-9_]{0,29}\z"#,
+        "hacker-news.firebaseio.com": #"\A/v0/user/[A-Za-z0-9][A-Za-z0-9_-]{0,14}\.json\z"#,
+        "dev.to": #"\A/api/users/by_username\?url=[A-Za-z0-9][A-Za-z0-9_]{0,29}\z"#,
+    ]
     private static let recordPaths = [
         "keybase.io": #"^/_/api/1\.0/user/lookup\.json\?username=(?![a-z0-9_]*__)[a-z0-9][a-z0-9_]{0,14}[a-z0-9]&fields=basics%2Cpublic_keys$"#,
         "gitlab.com": #"^/api/v4/groups/[a-z0-9](?:[a-z0-9_-]{0,61}[a-z0-9])?/projects\?visibility=public&with_shared=false&include_subgroups=false&simple=true&per_page=5&page=1$"#,
@@ -107,6 +119,9 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
         } else if let prefix = rdapPrefixes[host] {
             guard accept == "application/rdap+json", parts.percentEncodedQuery == nil, path.hasPrefix(prefix),
                   validRegistryRecord(String(path.dropFirst(prefix.count))) else { return nil }
+        } else if let pattern = identifierPaths[host], raw == "https://" + host + target,
+                  target.range(of: pattern, options: .regularExpression) != nil {
+            guard accept == "application/json" else { return nil }
         } else if let pattern = recordPaths[host] {
             guard accept == "application/json", target.range(of: pattern, options: .regularExpression) != nil else { return nil }
         } else if host == "api.gleif.org", accept == "application/json", parts.percentEncodedQuery == nil,
@@ -156,7 +171,7 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
         }
         var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue(accept, forHTTPHeaderField: "Accept")
-        request.setValue("SourceTrace/1.3 (+https://github.com/dev1niscool/OSINT-Search)", forHTTPHeaderField: "User-Agent")
+        request.setValue("SourceTrace/1.4 (+https://github.com/dev1niscool/OSINT-Search)", forHTTPHeaderField: "User-Agent")
         return request
     }
 

@@ -74,6 +74,12 @@ jobs:
               grep -Fq "$digest" SECURITY-REVIEW.md
             done
             files+=(SECURITY-REVIEW.md provider-inventory.csv)
+            # Older tags contain only the original four-project review.
+            if gh api "repos/$GH_REPO/contents/docs/source-review?ref=$TAG" --jq '.[].name' | grep -Fx username-site-inventory.csv > /dev/null; then
+              gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/docs/source-review/username-site-inventory.csv?ref=$TAG" > username-site-inventory.csv
+              test -s username-site-inventory.csv
+              files+=(username-site-inventory.csv)
+            fi
           fi
           sha256sum "${files[@]}" > SHA256SUMS.txt
           cat SHA256SUMS.txt

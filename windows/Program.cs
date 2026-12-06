@@ -111,7 +111,7 @@ internal sealed class MainWindow : Form
                 try
                 {
                     var value = await core.ExecuteScriptAsync(
-                        "document.readyState === 'complete' && document.querySelector('#kinds')?.childElementCount === 12 && typeof window.SourceTraceReply === 'function'");
+                        "document.readyState === 'complete' && document.querySelector('#kinds')?.childElementCount === 15 && typeof window.SourceTraceReply === 'function'");
                     ExitCode = e.IsSuccess && value == "true" ? 0 : 1;
                 }
                 catch { ExitCode = 1; }
@@ -174,7 +174,7 @@ internal sealed class MainWindow : Form
             timeout.CancelAfter(TimeSpan.FromSeconds(15));
             using var req = new HttpRequestMessage(HttpMethod.Get, uri);
             req.Headers.Accept.ParseAdd(accept);
-            req.Headers.UserAgent.ParseAdd("SourceTrace/1.3 (+https://github.com/dev1niscool/OSINT-Search)");
+            req.Headers.UserAgent.ParseAdd("SourceTrace/1.4 (+https://github.com/dev1niscool/OSINT-Search)");
             using var response = await client.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
             if (response.StatusCode != HttpStatusCode.OK)
             {

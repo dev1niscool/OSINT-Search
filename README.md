@@ -30,7 +30,10 @@ Choose a lookup type, enter the query, select sources, and press **Search**. No 
 | Domain | Published HIBP service incidents, the offline notice index, Wayback and Common Crawl homepage records, and exact-domain crt.sh and Cert Spotter certificates. Anonymous Cert Spotter use is limited to personal or evaluation searches. |
 | Public IP or ASN | Registration from the responsible regional internet registry. For an IP, six additional publishers offer local list-membership checks. |
 | LEI | Legal entity reference data from GLEIF for one checksum-valid identifier. |
-| Username | An exact Keybase profile or the public projects of a known GitLab group. |
+| Username | Choose one service for an exact handle. Sources include GitHub, Codeberg, DEV, Hacker News, Mastodon.social, RubyGems, Keybase and public GitLab group projects. A separate directory lets you open one of 17 reviewed public profile routes yourself. |
+| Package | A known npm, PyPI or RubyGems package, with a citation to its registry. |
+| DOI | Metadata for a known DataCite DOI, including its title and publication year when supplied. |
+| Archive item | Catalog metadata for an exact Internet Archive identifier. |
 | SHA-256 | File metadata for one supplied digest in CIRCL’s known-file reference catalog. |
 | IBAN | On-device country format and checksum validation. The full account number is omitted from the output. |
 
@@ -70,11 +73,13 @@ The county shortcuts open its personal-property tax form, real-estate search, an
 
 ## Network and source review
 
-Search and autocomplete requests go through the native host to a fixed set of public API endpoints. Official portal links and citations open in your browser only when selected. The app does not crawl returned websites or contact the searched person or device. CSV matching and snapshot comparison run locally. Direct identifier-to-owner searches in private subscriber records, resident lists, or motor-vehicle databases are outside the app's data sources.
+The installed apps send online lookups through a native bridge with fixed public API destinations. The browser interface identifies lookups that go through its service. Local imports and saved snapshots stay on the device. Official portal links and citations open in your browser only when selected. The app does not crawl returned websites or contact the searched person or device. CSV matching and snapshot comparison run locally. Direct identifier-to-owner searches in private subscriber records, resident lists, or motor-vehicle databases are outside the app's data sources.
 
 Open **Source library → Public directories** for free public browser destinations and **Source review** for the searchable inventory. The inventory accounts for 434 entries from the four OSINT projects, with pricing evidence, scope, inclusion decisions and pinned source links. REA was a separate static-analysis tool used to inspect all four. [Coverage, access conditions, and security checks](docs/source-review/README.md)
 
 Four upstream OSINT codebases and the separate REA analysis tool were inspected at pinned revisions. The review traces provider requests and distinguishes published incident metadata, optional browser handoffs, and functionality excluded from this app. The original Python CLI remains available in this repository for name and email searches. [Upstream review](REVIEW.md) · [CLI guide](cli/README.md)
+
+Sherlock and Maigret were reviewed separately for public profile lookups. Their pinned catalogs contain 481 and 16,656 definitions. The app includes independently written adapters and a curated directory. A matching handle identifies a profile on that service. Shared handles alone do not establish common ownership. [Username-engine audit](docs/source-review/username-engines.md) · [Site inventory](docs/source-review/username-site-inventory.csv) · [Directory examples](docs/source-review/profile-directories.md) · [DOI and archive lookups](docs/source-review/catalog-identifiers.md)
 
 ## Build and test
 
