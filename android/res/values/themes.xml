@@ -1,0 +1,6 @@
+<resources>
+    <style name="SourceTraceTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#eef1f6</item>
+        <item name="android:colorAccent">#4368cf</item>
+    </style>
+</resources>

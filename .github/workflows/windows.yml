@@ -19,9 +19,24 @@ jobs:
       - name: Load the packaged interface in WebView2
         shell: pwsh
         run: |
-          $process = Start-Process -PassThru -FilePath (Resolve-Path 'dist/SourceTrace.exe') -ArgumentList '--smoke-test'
-          if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'GUI launch timed out' }
-          if ($process.ExitCode -ne 0) { throw 'GUI launch failed' }
+          function Test-App {
+            $process = Start-Process -PassThru -FilePath (Resolve-Path 'dist/SourceTrace.exe') -ArgumentList '--smoke-test'
+            if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'GUI launch timed out' }
+            return $process.ExitCode
+          }
+          $status = Test-App
+          if ($status -eq 2) {
+            $installer = Join-Path $env:RUNNER_TEMP 'MicrosoftEdgeWebview2Setup.exe'
+            Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $installer
+            $signature = Get-AuthenticodeSignature $installer
+            if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+              throw 'WebView2 installer signature check failed'
+            }
+            $install = Start-Process -FilePath $installer -ArgumentList '/silent','/install' -Wait -PassThru
+            if ($install.ExitCode -ne 0) { throw 'Could not install WebView2 for the Windows runner' }
+            $status = Test-App
+          }
+          if ($status -ne 0) { throw "GUI launch failed ($status)" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-build

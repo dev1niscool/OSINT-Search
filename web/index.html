@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Source Trace</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="bridge.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Source Trace</span></div>
+    <nav aria-label="Workspace">
+      <button class="nav-item current" data-page="search" aria-current="page"><i data-icon="search"></i><span>Search</span></button>
+      <button class="nav-item" data-page="snapshots"><i data-icon="layers"></i><span>Snapshots</span><span id="nav-count" class="count" hidden></span></button>
+      <button class="nav-item" data-page="library"><i data-icon="folder"></i><span>Source library</span></button>
+    </nav>
+    <div class="sidebar-foot"><i data-icon="lock"></i>Local workspace</div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <header class="toolbar">
+      <div class="crumb"><i data-icon="sidebar"></i><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-name">Search</strong></div>
+      <button type="button" class="soft-button" data-import><i data-icon="import"></i>Import CSV</button>
+      <input id="csv-input" type="file" accept=".csv,text/csv,text/plain" hidden>
+    </header>
+    <div class="content">
+      <div id="live" class="sr" role="status" aria-live="polite"></div>
+      <p class="banner" id="notice" role="status" hidden></p>
+
+      <section id="view-search" aria-labelledby="search-title">
+        <div class="hero">
+          <div class="hero-text"><h1 id="search-title">Record search</h1><p>Explore public records and trace each match to its source.</p></div>
+          <div class="lens-art" aria-hidden="true"><div class="lens-shadow"></div><div class="lens rim-back"></div><div class="lens rim-front"></div><div class="lens-glint"></div></div>
+        </div>
+        <form id="search-form" class="search-card">
+          <div class="card-top">
+            <fieldset class="type-field"><legend>Search by</legend>
+              <div class="kinds" id="kinds"></div>
+            </fieldset>
+            <label class="sr" id="query-label" for="query">Full name</label>
+            <div class="query-row">
+              <div class="input-wrap"><i data-icon="search"></i><input id="query" placeholder="Enter a full name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="254" required></div>
+              <button type="submit" class="primary" id="search-button">Search<i data-icon="arrow"></i></button>
+            </div>
+            <div id="jurisdiction-wrap" hidden><label for="jurisdiction">Issuing jurisdiction</label><input class="text-input" id="jurisdiction" placeholder="e.g. California" maxlength="80" autocomplete="off" spellcheck="false"></div>
+          </div>
+          <div class="sources-area">
+            <div class="section-heading"><div><h2>Search sources</h2><p id="source-help">Selected services receive your query when you search.</p></div></div>
+            <div id="source-options" aria-describedby="source-help"></div>
+            <p class="error" id="search-error" role="alert" hidden></p>
+          </div>
+        </form>
+        <section class="results-section" aria-labelledby="results-title">
+          <div class="results-heading"><div class="heading-with-count"><h2 id="results-title">Results</h2><span class="count" id="result-count" hidden></span></div><button type="button" class="soft-button" id="save-report" hidden><i data-icon="bookmark"></i>Save snapshot</button></div>
+          <div id="results"></div>
+        </section>
+      </section>
+
+      <section id="view-snapshots" aria-labelledby="snapshots-title" hidden>
+        <div class="page-title"><h1 id="snapshots-title">Snapshots</h1><p>Revisit saved searches or select two to compare their citations.</p></div>
+        <div id="snapshot-list"></div>
+        <div id="comparison" hidden></div>
+      </section>
+
+      <section id="view-library" aria-labelledby="library-title" hidden>
+        <div class="page-title"><h1 id="library-title">Source library</h1><p>Choose a public-record collection to search on this device.</p></div>
+        <div class="library-card">
+          <div class="library-icon"><i data-icon="folder"></i></div>
+          <h2 id="file-name">Local CSV collection</h2><p id="file-info">Import a UTF-8 CSV to search the records it contains. The file is available for this session only.</p>
+          <div class="actions"><button class="primary" data-import id="library-import"><i data-icon="import"></i>Import CSV</button><button class="soft-button" id="forget-file" hidden>Remove file</button></div>
+        </div>
+        <details class="details"><summary>CSV format</summary><p id="csv-info"></p></details>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

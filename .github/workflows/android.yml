@@ -1,0 +1,56 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install SDK components
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build and verify APK
+        shell: bash
+        env:
+          RELEASE_STORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          RELEASE_PASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export KEYSTORE="$RUNNER_TEMP/source-trace.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          export VERSION_CODE="$((100 + GITHUB_RUN_NUMBER))"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            export VERSION_NAME="${GITHUB_REF_NAME#v}"
+          fi
+          if [[ -n "$RELEASE_STORE" && -n "$RELEASE_PASS" ]]; then
+            printf '%s' "$RELEASE_STORE" | base64 --decode > "$KEYSTORE"
+            export STORE_PASS="$RELEASE_PASS"
+            export APK_OUT="$PWD/android/build/Source-Trace-Android.apk"
+          elif [[ -z "$RELEASE_STORE" && -z "$RELEASE_PASS" ]]; then
+            export STORE_PASS="$(openssl rand -hex 32)"
+            keytool -genkeypair -noprompt -alias source-trace -keyalg RSA -keysize 3072 \
+              -validity 3650 -keystore "$KEYSTORE" -storetype PKCS12 \
+              -storepass:env STORE_PASS -dname 'CN=Source Trace temporary CI test'
+            export APK_OUT="$PWD/android/build/Source-Trace-Android-test.apk"
+          else
+            echo 'Configure both Android signing secrets together.' >&2
+            exit 1
+          fi
+          bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-build
+          path: android/build/*.apk
+          if-no-files-found: error
