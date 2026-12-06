@@ -17,6 +17,9 @@ on:
       apk_sha256:
         description: SHA-256 verified by the Android signer
         required: true
+      scan_report_blob:
+        description: Optional Git blob ID of the completed offline security report
+        required: false
 permissions:
   contents: write
   actions: read
@@ -31,6 +34,7 @@ jobs:
       IOS_RUN: ${{ inputs.ios_run }}
       APK_BLOB: ${{ inputs.apk_blob }}
       APK_SHA256: ${{ inputs.apk_sha256 }}
+      SCAN_REPORT_BLOB: ${{ inputs.scan_report_blob }}
     steps:
       - name: Verify tag, draft release and successful platform builds
         run: |
@@ -57,6 +61,20 @@ jobs:
           gh run download "$IOS_RUN" -n ios-build -D assets
           cd assets
           unzip -tq SourceTrace-iOS.ipa
-          sha256sum Source-Trace-Android.apk SourceTrace-iOS.ipa SourceTrace.exe > SHA256SUMS.txt
+          files=(Source-Trace-Android.apk SourceTrace-iOS.ipa SourceTrace.exe)
+          if [[ -n "$SCAN_REPORT_BLOB" ]]; then
+            [[ "$SCAN_REPORT_BLOB" =~ ^[a-f0-9]{40}$ ]]
+            gh api "repos/$GH_REPO/git/blobs/$SCAN_REPORT_BLOB" --jq .content | base64 --decode > SECURITY-REVIEW.md
+            gh api "repos/$GH_REPO/contents/docs/source-review/provider-inventory.csv?ref=$TAG" --jq .content | base64 --decode > provider-inventory.csv
+            test -s SECURITY-REVIEW.md
+            test -s provider-inventory.csv
+            # Confirm the review names the exact binaries we are going to attach.
+            for file in "${files[@]}"; do
+              digest=$(sha256sum "$file" | cut -d' ' -f1)
+              grep -Fq "$digest" SECURITY-REVIEW.md
+            done
+            files+=(SECURITY-REVIEW.md provider-inventory.csv)
+          fi
+          sha256sum "${files[@]}" > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          gh release upload "$TAG" Source-Trace-Android.apk SourceTrace-iOS.ipa SourceTrace.exe SHA256SUMS.txt --clobber
+          gh release upload "$TAG" "${files[@]}" SHA256SUMS.txt --clobber
