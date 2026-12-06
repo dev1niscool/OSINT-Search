@@ -1,0 +1,166 @@
+{
+  "project": "SpiderFoot",
+  "revision": "0f815a203afebf05c98b605dba5cf0475a0ee5fd",
+  "review_date": "2026-12-06",
+  "scope": "Static inventory of 233 sfp_*.py files. One module can classify content, accept a configurable feed, query a broker, or load a changing catalog with many entries. Module counts are not counts of live providers. Remote catalog snapshots below describe what was retrieved as inert data on the review date, not the contents at the time the SpiderFoot revision was published.",
+  "method": "Inspected Python syntax, option defaults, event declarations, and selected call sites as text. No SpiderFoot module or third-party scanner was installed, imported or executed. No account-check templates or server fingerprints are distributed here.",
+  "roles": {
+    "lookup_or_enrichment": 197,
+    "local_parser": 20,
+    "external_tool_wrapper": 13,
+    "internal_output": 2,
+    "developer_template": 1
+  },
+  "catalogs": [
+    {
+      "module": "sfp_accounts",
+      "module_source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_accounts.py#L78-L99",
+      "upstream_source": "https://github.com/WebBreacher/WhatsMyName/blob/abcb19d6809f0e963e353819c571133b45b6a106/wmn-data.json",
+      "sha256": "a8b8385bee4b4c79f1fcdd458749ec89ba9d8dab94230353d09020b90b436324",
+      "download_behavior": "The module normally fetches mutable main and caches it. It selects entries for which valid is not explicitly false; that flag is a configuration value, not an availability test.",
+      "definition_count": 691,
+      "distinct_names": 691,
+      "enabled_by_module_filter": 690,
+      "category_counts": {
+        "archived": 9,
+        "art": 13,
+        "blog": 19,
+        "business": 24,
+        "coding": 46,
+        "dating": 12,
+        "finance": 26,
+        "gaming": 69,
+        "health": 9,
+        "hobby": 48,
+        "images": 22,
+        "misc": 30,
+        "music": 23,
+        "news": 10,
+        "political": 10,
+        "shopping": 23,
+        "social": 195,
+        "tech": 53,
+        "video": 11,
+        "xx NSFW xx": 39
+      },
+      "disposition": "Excluded from runtime. Batch profile checks disclose derived identifiers to many unrelated services and cannot establish who controls a same-name account. None of these services were contacted in this review.",
+      "attribution": "WhatsMyName data by Micah Hoffman and contributors. Only aggregate coverage and the revision citation are included here.",
+      "source_license": "https://github.com/WebBreacher/WhatsMyName/blob/abcb19d6809f0e963e353819c571133b45b6a106/LICENSE.md",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "module": "sfp_hosting",
+      "module_source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_hosting.py",
+      "upstream_source": "https://github.com/client9/ipcat/blob/a26c906069861bcfb9d63372ccdb92941eb80d78/datacenters.csv",
+      "rows": 3429,
+      "distinct_provider_labels": 738,
+      "disposition": "External range-to-provider reference data used for hosting classification. Data-center labels are not independent person search services."
+    },
+    {
+      "module": "sfp_subdomain_takeover",
+      "module_source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_subdomain_takeover.py",
+      "upstream_source": "https://github.com/haccer/subjack/tree/38710c8bf1742233b9b0cb59f4684866881b85ad",
+      "disposition": "The module references a mutable fingerprints.json. The file at the current repository revision returned 404 during this review. Target checks and signatures are excluded."
+    }
+  ],
+  "named_groupings": [
+    {
+      "module": "sfp_social",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_social.py",
+      "items": [
+        "LinkedIn (Individual)",
+        "LinkedIn (Company)",
+        "Github",
+        "Google+",
+        "Bitbucket",
+        "Gitlab",
+        "Facebook",
+        "MySpace",
+        "YouTube",
+        "Twitter",
+        "SlideShare",
+        "Instagram"
+      ],
+      "note": "Platform labels in local URL patterns. LinkedIn has separate organization and individual patterns."
+    },
+    {
+      "module": "sfp_socialprofiles",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_socialprofiles.py",
+      "items": [
+        "Facebook",
+        "Google+",
+        "LinkedIn"
+      ],
+      "note": "Search scopes used with Bing or Google. The module does not guarantee that a same-name profile belongs to that person."
+    },
+    {
+      "module": "sfp_sociallinks",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_sociallinks.py",
+      "items": [
+        "Telegram",
+        "Flickr",
+        "Skype",
+        "LinkedIn"
+      ],
+      "note": "All four are query types offered through the same broker. No direct provider access or free tier is implied."
+    },
+    {
+      "module": "sfp_haveibeenpwned",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_haveibeenpwned.py",
+      "items": [
+        "Pastebin",
+        "Pastie",
+        "Slexy",
+        "Ghostbin",
+        "JustPaste"
+      ],
+      "note": "Paste link formatting labels for upstream search responses. These are not five separately queried sources."
+    },
+    {
+      "module": "sfp_abstractapi",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_abstractapi.py",
+      "items": [
+        "Company Enrichment",
+        "Phone Validation",
+        "IP Geolocation"
+      ],
+      "note": "Separate product keys. Only phone validation has a verified cost note in the provider inventory."
+    },
+    {
+      "module": "sfp_neutrinoapi",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_neutrinoapi.py",
+      "items": [
+        "Phone Validate",
+        "IP Info",
+        "IP Blocklist",
+        "Host Reputation"
+      ],
+      "note": "Four products from one API provider."
+    },
+    {
+      "module": "sfp_abusech",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_abusech.py",
+      "items": [
+        "Feodo Tracker",
+        "SSLBL",
+        "URLhaus"
+      ],
+      "note": "Separately sourced reputation feeds operated under abuse.ch."
+    },
+    {
+      "module": "sfp_pgp",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_pgp.py",
+      "items": [
+        "keyserver.ubuntu.com",
+        "the.earth.li"
+      ],
+      "note": "Two configurable keyserver defaults. One default is plaintext HTTP."
+    },
+    {
+      "module": "sfp_customfeed",
+      "source": "https://github.com/smicallef/spiderfoot/blob/0f815a203afebf05c98b605dba5cf0475a0ee5fd/modules/sfp_customfeed.py",
+      "items": [],
+      "note": "The upstream URL option is empty until the operator sets it. Runtime destinations depend on configuration and cannot be enumerated from the pinned source."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# Source and access evidence
+
+These are opt-in manual destinations for administrative lookups. None of the destination URLs includes a subject, search term, or prefilled query.
+
+| Portal | Upstream connection | Access evidence |
+| --- | --- | --- |
+| ICANN | Amass domain WHOIS and network RDAP use corresponding registration protocols. The upstream adapter does not specifically call the web portal. | ICANN explicitly describes its service as free for public registration data. [FAQ](https://lookup.icann.org/en/faq) |
+| Nominet | Alternate authoritative web interface for a registration record of the kind read by Amass WHOIS. | Nominet states that it offers the information free of charge. [Provider terms](https://www.nominet.uk/wp-content/uploads/2025/03/WHOIS-Contract-terms.pdf) · [Lookup form](https://nominet.uk/lookup/) |
+| IANA | Context for the same registration workflow. The table documents delegation of top-level domains and registry operators. | The authoritative table and its records are publicly readable without an account. [Registry](https://www.iana.org/domains/root/db) |
+| APNIC | Authoritative regional endpoint for allocation records like those read by Amass RDAP. | The provider explicitly calls this a publicly searchable database and supplies a public form. Use is governed by its operational-purpose terms. [Access](https://www.apnic.net/about-apnic/whois_search/) · [Use restrictions](https://conference.apnic.net/news-archives/2009/a-reminder-on-the-proper-use-of-apnic-data/) |
+| LACNIC | Authoritative regional endpoint for allocation records like those read by Amass RDAP. | Public WHOIS/RDAP portal with an interactive query form and no account requirement displayed. [Query](https://query.milacnic.lacnic.net/) |
+| AFRINIC | Authoritative regional endpoint for allocation records like those read by Amass RDAP. | Public portal for operational registration data. The root of the query service returned HTTP 200. The www site redirected repeatedly in the execution environment. [Query service](https://whois-web.afrinic.net/) · [Terms](https://www.afrinic.net/whois-terms.html) |
+| SSLMate / Cert Spotter | Same certificate provider as the Subfinder Cert Spotter adapter, which declares a key requirement. | The provider separately offers a limited anonymous exact-domain search for personal/evaluation use and a free keyed tier. The public web page has a domain input. [Terms and try-it form](https://sslmate.com/ct_search_api/) · [Official key signup](https://sslmate.com/signup?for=ct_search_api) |
+| Censys | Subfinder’s Censys adapter searches certificate names. Permission for programmatic search differs from the user-facing service. | First-party docs confirm the free tier includes basic certificate web search and direct certificate lookup API access. Free does not include general API search. The manual destination is certificate-specific documentation because the provider’s broad platform also includes unrelated capabilities. The registration and console links are extracted from the provider’s quickstart. The machine received HTTP 403 at the console and registration page. No account was created or queried. [Features](https://docs.censys.com/docs/data-access-tiers-entitlements) · [API access](https://docs.censys.com/reference/get-started) · [Quickstart](https://docs.censys.com/docs/platform-quickstart-guide) · [Free signup](https://accounts.censys.io/register) |
+
+The module witnesses below establish the corresponding upstream provider or record type. The regional registry and delegation portals are additional official manual resources.
+
+- [Amass WHOIS domain lookup](https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/engine/plugins/whois/fqdn_lookup.go#L103-L117)
+- [Amass RDAP IP allocation lookup](https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/engine/plugins/api/rdap/netblock.go#L85-L103)
+- [Amass RDAP autonomous-system registration](https://github.com/owasp-amass/amass/blob/a284d25a890cbb561a53410080a3fd96bbaa7312/engine/plugins/api/rdap/autsys.go#L83-L97)
+- [Subfinder Cert Spotter](https://github.com/projectdiscovery/subfinder/blob/8e6a903f2dcf26999d42aa8b3d63788b1849b588/pkg/subscraping/sources/certspotter/certspotter.go#L50-L63)
+- [Subfinder Censys certificate search](https://github.com/projectdiscovery/subfinder/blob/8e6a903f2dcf26999d42aa8b3d63788b1849b588/pkg/subscraping/sources/censys/censys.go#L24-L31)

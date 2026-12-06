@@ -38,6 +38,15 @@
   }
 
   function normalized(kind, raw) {
+    if (kind === "domain") {
+      const hostname = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+      const labels = hostname.split(".");
+      const dnsLabel = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+      check(typeof raw === "string" && /^[\x20-\x7e]+$/.test(raw) && hostname.length <= 253 &&
+        labels.length >= 2 && labels.every(label => dnsLabel.test(label)) &&
+        /^[a-z]/.test(labels[labels.length - 1]), "Enter a dotted ASCII hostname such as example.org, without a URL, port or IP address.");
+      return hostname;
+    }
     const value = checkedText(raw, kind);
     check(value, "Enter a " + kind + " to search.");
     if (kind === "phone") {
@@ -181,11 +190,11 @@
   function urlFor(base, params) { return base + "?" + new URLSearchParams(params); }
   function array(value, msg) { check(Array.isArray(value), msg); return value; }
   const schemaError = "The provider returned an unexpected response.";
-  async function request(fetch, url, accept = "application/json") {
+  async function request(fetch, url, accept = "application/json", allowMissing = false) {
     check(typeof fetch === "function", "Online transport is unavailable.");
     let response;
     try { response = await fetch(url, accept); } catch { throw new Error("Could not reach the provider."); }
-    if (response?.status === 404 && accept === "application/pgp-keys") return null;
+    if (response?.status === 404 && (accept === "application/pgp-keys" || allowMissing)) return null;
     if (response?.status === 429) throw new Error("Provider rate limit reached. Try again later.");
     check(response?.status === 200, response?.status > 0 ? "Provider returned HTTP " + Number(response.status) + "." :
       "Could not reach the provider.");
@@ -373,8 +382,24 @@
   }
   const adapters = {wikidata, wikidata_phone: wikidataPhone, crossref, europepmc, openpgp, census, stl_parcel: countyParcels};
 
+  const publicSources = globalThis.PublicRecords || {};
+  for (const [id, {lookup, label, host, kinds}] of Object.entries(publicSources)) {
+    sources[id] = {label, host, kinds};
+    adapters[id] = (query, fetch) => lookup(query, {
+      json: (url, allowMissing = false) => request(fetch, url, "application/json", allowMissing),
+      display, placeLabel
+    });
+  }
+
+  if (globalThis.PublisherRecords) {
+    sources.stack_names = {label: "Stack Overflow display names", host: "api.stackexchange.com", kinds: ["name"]};
+    sources.apple_publishers = {label: "Apple App Store publishers", host: "itunes.apple.com", kinds: ["name"]};
+    adapters.stack_names = globalThis.PublisherRecords.stack_names;
+    adapters.apple_publishers = globalThis.PublisherRecords.apple_publishers;
+  }
+
   async function search({kind, query, jurisdiction = "", state = "", county = "", sources: selected = [], rows, fetch}) {
-    check(kinds.includes(kind), "Unknown search type.");
+    check(kind === "domain" || kinds.includes(kind), "Unknown search type.");
     const entered = query;
     query = normalized(kind, query);
     jurisdiction = kind === "plate" ? checkedText(jurisdiction, "jurisdiction") : "";
@@ -389,11 +414,12 @@
     check(!selected.includes("wikidata_phone") || query.startsWith("+"),
       "Include + and the country code for an online phone search.");
     check(rows == null || Array.isArray(rows), "Import a CSV collection first.");
+    check(kind !== "domain" || selected.length, "Choose a public domain-record source.");
     check(selected.length || rows != null || kind === "phone", "Choose a public source or import a CSV collection.");
     const report = {version: 1, kind, query, jurisdiction, state, county, observed_at: new Date().toISOString(), sources: {}, results: [],
       context: kind === "phone" ? phoneContext(query) : ""};
     const ids = [...new Set(selected)];
-    if (rows != null) ids.push("local");
+    if (rows != null && kind !== "domain") ids.push("local");
     const groups = new Map();
     for (const id of ids) {
       try {

@@ -20,7 +20,6 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -170,7 +169,7 @@ public final class MainActivity extends Activity {
             conn.setReadTimeout(10000);
             conn.setRequestProperty("User-Agent", "SourceTrace/1.0 (public-record lookup)");
             conn.setRequestProperty("Accept", accept);
-            conn.setRequestProperty("Accept-Encoding", "identity");
+            conn.setRequestProperty("Accept-Encoding", "gzip");
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
             int status = conn.getResponseCode();
             if (status != 200) {
@@ -179,14 +178,7 @@ public final class MainActivity extends Activity {
             }
             if (conn.getContentLengthLong() > MAX_RESPONSE) throw new IOException();
             try (InputStream input = conn.getInputStream()) {
-                ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-                byte[] block = new byte[16384];
-                int n;
-                while ((n = input.read(block)) != -1) {
-                    if (buffer.size() + n > MAX_RESPONSE || System.nanoTime() > deadline) throw new IOException();
-                    buffer.write(block, 0, n);
-                }
-                reply(id, status, buffer.toString("UTF-8"));
+                reply(id, status, ResponseBody.read(input, conn.getContentEncoding(), MAX_RESPONSE, deadline));
             }
         } catch (Exception error) {
             reply(id, 0, "The source request could not be completed.");

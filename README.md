@@ -2,7 +2,7 @@
 
 Source Trace is a public-record lookup app for Android tablets, iPhones, and Windows PCs. It shows where each query goes and the evidence behind each result. The interface uses translucent navigation, readable result cards, and layouts sized for touch and keyboard interaction.
 
-![Source Trace desktop search interface with the five lookup types and two optional name sources](docs/search.png)
+![Source Trace desktop search interface with its lookup types and optional sources](docs/search.png)
 
 ## Install
 
@@ -22,13 +22,14 @@ Choose a lookup type, enter the query, select any online sources you want to use
 
 | Lookup | Available evidence |
 | --- | --- |
-| Name | Wikidata entity candidates, Crossref publication authors, and local records. Same-name results may refer to different people or things. |
-| Email | An exact address published in a Europe PMC author affiliation, a voluntary public key directory listing, and local records. |
+| Name | Wikidata entity candidates, Crossref authors, Stack Overflow display names, Apple publisher credits, GLEIF legal entities, GitHub organizations, and local records. Same-name results may refer to different people or things. |
+| Email | An exact address published in a Europe PMC author affiliation, a voluntary public key directory listing, an optional Gravatar public profile check using an identifying SHA-256 hash, and local records. |
 | Phone | Offline numbering-plan context, optional Wikidata lookup of published telephone statements, and matching records in an imported CSV. The Wikidata lookup checks exact formatting variants and verifies the digits against the underlying statement. Coverage depends on how the publisher formatted the number. A calling code does not establish current location or subscriber identity. |
-| Address | Optional U.S. Census Bureau address matches and geocoding, plus local address records in any country. A geocoder match describes an address. |
+| Address | Optional U.S. Census address matches, worldwide mapped places via Photon/OpenStreetMap, and local records. A geocoder match describes an address. |
 | License plate | Matching records in an imported CSV. Set the issuing state or jurisdiction when known, or leave it blank to see each recorded jurisdiction. Coverage comes from your file. |
+| Domain | A Wayback capture of the exact domain’s homepage or public Cert Spotter issuance evidence for that domain. The app contacts the selected record service. Free anonymous Cert Spotter use is limited to personal or evaluation lookups. |
 
-**Try all five lookups offline.** Open **Source library** and import the [fictional example CSV](examples/public-records.csv). Search for `+1 202-555-0142`, or choose **Plate**, enter `SAMPLE1`, and use `Example State` as the jurisdiction. Open the matching citation row to see its source. CSV data is available during the current session. Supply UTF-8 with a header, a title and HTTPS citation URL, and at least one searchable field per record. Include the plate jurisdiction when known.
+**Try the local record lookups offline.** Open **Source library** and import the [fictional example CSV](examples/public-records.csv). Search for `+1 202-555-0142`, or choose **Plate**, enter `SAMPLE1`, and use `Example State` as the jurisdiction. Open the matching citation row to see its source. CSV data is available during the current session. Supply UTF-8 with a header, a title and HTTPS citation URL, and at least one searchable field per record. Include the plate jurisdiction when known.
 
 Choose **Save snapshot** on a completed search to keep the query and evidence on this device. In **Snapshots**, reopen reports, compare two searches with the same query and source selection, or delete saved reports. A citation disappearing from a later result set can reflect provider ranking or coverage. Stored reports can contain personal information.
 
@@ -49,6 +50,8 @@ The county shortcuts open its personal-property tax form, real-estate search, an
 ## Network and source review
 
 Search and autocomplete requests go through the native host to a fixed set of public API endpoints. Official portal links and citations open in your browser only when selected. The app does not crawl returned websites or contact the searched person or device. CSV matching and snapshot comparison run locally. Direct identifier-to-owner searches in private subscriber records, resident lists, or motor-vehicle databases are outside the app's data sources.
+
+Open **Source library → Public directories** for free public browser destinations and **Source review** for the searchable inventory. The inventory accounts for 434 entries from the four OSINT projects, with pricing evidence, scope, inclusion decisions and pinned source links. REA was a separate static-analysis tool used to inspect all four. [Coverage, access conditions, and security checks](docs/source-review/README.md)
 
 The five upstream repositories were examined as design references. The source review links the selected revisions and explains why features such as direct host probes and breach-database queries were excluded. The original Python CLI remains available in this repository for name and email searches. [Upstream review](REVIEW.md) · [CLI guide](cli/README.md)
 

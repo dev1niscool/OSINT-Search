@@ -2,7 +2,14 @@ import Foundation
 
 @main
 struct RequestTests {
-    static func main() {
+    static func main() throws {
+        let fixture = try String(contentsOfFile: CommandLine.arguments[1], encoding: .utf8)
+        for line in fixture.split(separator: "\n") {
+            let test = line.split(separator: "\t", maxSplits: 1)
+            let allowed = ProviderRequest.make(String(test[1]), accept: "application/json") != nil
+            precondition(allowed == (test[0] == "allow"), "Unexpected route decision: " + String(test[1]))
+        }
+
         for (host, path) in ProviderRequest.endpoints {
             let raw = "https://" + host + path + "?q=A%26B"
             precondition(ProviderRequest.make(raw, accept: "application/json")?.httpMethod == "GET")

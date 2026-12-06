@@ -51,7 +51,8 @@
     email: ["Email", "Enter an email address", "email"],
     phone: ["Phone", "Enter a phone number", "tel"],
     address: ["Address", "Enter a street address", "text"],
-    plate: ["Plate", "Enter a license plate", "text"]
+    plate: ["Plate", "Enter a license plate", "text"],
+    domain: ["Domain", "Enter a domain, e.g. example.org", "url"]
   };
   const pages = {search: "Search", property: "Property & tax", snapshots: "Snapshots", library: "Source library"};
   const storageKey = "sourceTrace.snapshots.v1";
@@ -149,7 +150,7 @@
       radio.type = "radio"; radio.name = "kind"; radio.value = id;
       radio.checked = id === kind;
       wrapper.classList.toggle("selected", radio.checked);
-      wrapper.append(radio, icon(id), element("span", "", label));
+      wrapper.append(radio, icon(id === "domain" ? "globe" : id), element("span", "", label));
       radio.addEventListener("change", () => setKind(id));
       group.append(wrapper);
     }
@@ -173,7 +174,7 @@
     $("query-label").textContent = label;
     $("query").placeholder = placeholder;
     $("query").inputMode = mode;
-    $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24}[kind];
+    $("query").maxLength = {name: 300, email: 254, phone: 64, address: 500, plate: 24, domain: 253}[kind];
     $("query").setAttribute("autocapitalize", kind === "name" || kind === "address" ? "words" : "none");
     $("jurisdiction-wrap").hidden = kind !== "plate";
     $("autocomplete-wrap").hidden = kind !== "address";
@@ -322,6 +323,8 @@
       const opt = sourceOption(id, src.label, src.host, selectedSources.has(id), "globe", on => {
         if (on) selectedSources.add(id); else selectedSources.delete(id);
       });
+      if (id === "gravatar") opt.querySelector("span").append(element("small", "", "Sends a stable SHA-256 hash derived from the email address."));
+      if (id === "certspotter") opt.querySelector("span").append(element("small", "", "Free for personal or evaluation use. Looks up this exact domain."));
       if (id === "stl_parcel") {
         const tip = kind === "name" ? "Use the exact assessor-listed owner or organization name." :
           "Use a street line, e.g. 41 S Central Ave. Add city and state after a comma.";
@@ -329,7 +332,7 @@
       }
       box.append(opt);
     }
-    if (rows !== null) {
+    if (rows !== null && kind !== "domain") {
       box.append(sourceOption("local", "Local collection", fileName, useFile, "file", on => {useFile = on; addressCache.clear(); stopSuggestions();}));
     }
     if (kind === "phone") box.append(context("Number format", "Offline calling-code context", false));
@@ -379,8 +382,8 @@
       fieldError("Enter a search term.");
       return;
     }
-    if (kind !== "phone" && !selectedSources.size && !(useFile && rows !== null)) {
-      fieldError(kind === "plate" ? "Import a CSV containing plates and jurisdictions to run this search." :
+    if (kind !== "phone" && !selectedSources.size && !(kind !== "domain" && useFile && rows !== null)) {
+      fieldError(kind === "domain" ? "Select a domain record source." : kind === "plate" ? "Import a CSV containing plates and jurisdictions to run this search." :
         "Select a search source or import a local collection.");
       return;
     }
@@ -390,7 +393,7 @@
     try {
       const result = await engine.search({kind, query, jurisdiction: kind === "plate" ? jurisdiction : "",
         state: $("record-state").value, county: $("record-county").value,
-        sources: [...selectedSources], rows: useFile ? rows : undefined, fetch: window.sourceTraceFetch});
+        sources: [...selectedSources], rows: useFile && kind !== "domain" ? rows : undefined, fetch: window.sourceTraceFetch});
       if (serial !== token) return;
       report = result; currentId = null;
       renderReport();

@@ -54,3 +54,21 @@ test("no native bridge and transport failures are reported", async () => {
   window.SourceTraceReply(id, 0, "remote error");
   await assert.rejects(call, /could not/);
 });
+
+test("desktop and mobile provider fixture matches the shared JavaScript bridge", async () => {
+  const fixture = fs.readFileSync(path.join(__dirname, "provider-routes.tsv"), "utf8").trimEnd();
+  for (const line of fixture.split(/\r?\n/)) {
+    const [expectation, url] = line.split("\t");
+    let id;
+    const window = bridge({NativeHost: {request: value => { id = value; }}});
+    const request = window.sourceTraceFetch(url, "application/json");
+    if (expectation === "allow") {
+      assert.ok(id, url);
+      window.SourceTraceReply(id, 200, "{}");
+      await request;
+    } else {
+      await assert.rejects(request, undefined, url);
+      assert.equal(id, undefined, url);
+    }
+  }
+});

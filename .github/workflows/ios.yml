@@ -25,7 +25,7 @@ jobs:
       - name: Test provider boundary
         run: |
           xcrun swiftc -swift-version 5 -parse-as-library ios/ProviderRequest.swift ios/tests/RequestTests.swift -o "$RUNNER_TEMP/request-tests"
-          "$RUNNER_TEMP/request-tests"
+          "$RUNNER_TEMP/request-tests" tests/provider-routes.tsv
       - name: Compile and package iPhone device build
         env:
           INPUT_VERSION: ${{ inputs.version }}

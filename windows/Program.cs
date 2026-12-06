@@ -3,7 +3,6 @@ using System.Net;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
@@ -29,6 +28,7 @@ internal sealed class MainWindow : Form
     const int MaxBody = 1024 * 1024;
     readonly WebView2 browser = new() { Dock = DockStyle.Fill };
     readonly HttpClient client = new(new HttpClientHandler {
+        AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate | DecompressionMethods.Brotli,
         AllowAutoRedirect = false, UseCookies = false, UseDefaultCredentials = false
     });
     readonly Dictionary<string, string> resources;
@@ -111,7 +111,7 @@ internal sealed class MainWindow : Form
                 try
                 {
                     var value = await core.ExecuteScriptAsync(
-                        "document.readyState === 'complete' && document.querySelector('#kinds')?.childElementCount === 5 && typeof window.SourceTraceReply === 'function'");
+                        "document.readyState === 'complete' && document.querySelector('#kinds')?.childElementCount === 6 && typeof window.SourceTraceReply === 'function'");
                     ExitCode = e.IsSuccess && value == "true" ? 0 : 1;
                 }
                 catch { ExitCode = 1; }
@@ -156,24 +156,6 @@ internal sealed class MainWindow : Form
         catch (System.ComponentModel.Win32Exception) { /* There may be no default browser. */ }
     }
 
-    static bool Allowed(Uri uri)
-    {
-        if (uri.Scheme != "https" || !uri.IsDefaultPort || uri.UserInfo.Length != 0 || uri.Fragment.Length != 0)
-            return false;
-        return uri.IdnHost switch {
-            "www.wikidata.org" => uri.AbsolutePath == "/w/api.php",
-            "api.crossref.org" => uri.AbsolutePath == "/works",
-            "www.ebi.ac.uk" => uri.AbsolutePath == "/europepmc/webservices/rest/search",
-            "geocoding.geo.census.gov" => uri.AbsolutePath == "/geocoder/locations/onelineaddress",
-            "photon.komoot.io" => uri.AbsolutePath == "/api/",
-            "services2.arcgis.com" => uri.AbsolutePath == "/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/1/query",
-            "keys.openpgp.org" => uri.Query.Length == 0 &&
-                Regex.IsMatch(Uri.UnescapeDataString(uri.AbsolutePath),
-                    @"\A/vks/v1/by-email/[^/@\\\s\p{C}]+@[^/@\\\s\p{C}]+\z"),
-            _ => false
-        };
-    }
-
     async Task Lookup(string raw)
     {
         string? id = null;
@@ -186,7 +168,7 @@ internal sealed class MainWindow : Form
             if (id is null || id.Length is 0 or > 128) return;
             var url = message.GetProperty("url").GetString();
             var accept = message.GetProperty("accept").GetString();
-            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || !Allowed(uri) ||
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || !ProviderRoutes.Allowed(uri) ||
                 accept is not ("application/json" or "application/pgp-keys"))
                 throw new InvalidDataException();
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(lifetime.Token);

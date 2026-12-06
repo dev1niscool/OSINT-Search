@@ -4,6 +4,10 @@ import Foundation
 /// from one provider can never affect another. Delegate callbacks run on main.
 final class ProviderRequest: NSObject, URLSessionDataDelegate {
     static let endpoints = [
+        "api.stackexchange.com": "/2.3/users",
+        "itunes.apple.com": "/search",
+        "api.gleif.org": "/api/v1/lei-records",
+        "api.github.com": "/search/users",
         "www.wikidata.org": "/w/api.php",
         "api.crossref.org": "/works",
         "photon.komoot.io": "/api/",
@@ -16,6 +20,12 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
     private var httpStatus = 0
     private var done: ((Int, String) -> Void)?
 
+    private static func exactDomainQuery(_ query: String?, _ prefix: String, _ suffix: String) -> Bool {
+        guard let query = query, query.hasPrefix(prefix), query.hasSuffix(suffix) else { return false }
+        let host = String(query.dropFirst(prefix.count).dropLast(suffix.count))
+        return host.utf8.count <= 253 && host.range(of: #"^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$"#, options: .regularExpression) != nil
+    }
+
     static func make(_ raw: String, accept: String) -> URLRequest? {
         guard raw.utf8.count <= 8_192,
               !raw.contains("\\"), !raw.contains("#"),
@@ -25,7 +35,16 @@ final class ProviderRequest: NSObject, URLSessionDataDelegate {
               raw.hasPrefix("https://" + host + "/"), parts.port == nil,
               let url = parts.url else { return nil }
         let path = parts.percentEncodedPath
-        if host == "keys.openpgp.org" {
+        if host == "archive.org" {
+            guard path == "/wayback/available", accept == "application/json",
+                  exactDomainQuery(parts.percentEncodedQuery, "url=https%3A%2F%2F", "%2F") else { return nil }
+        } else if host == "api.certspotter.com" {
+            guard path == "/v1/issuances", accept == "application/json",
+                  exactDomainQuery(parts.percentEncodedQuery, "domain=", "&expand=dns_names") else { return nil }
+        } else if host == "api.gravatar.com" {
+            guard parts.percentEncodedQuery == nil, accept == "application/json",
+                  path.range(of: #"^/v3/profiles/[0-9a-f]{64}$"#, options: .regularExpression) != nil else { return nil }
+        } else if host == "keys.openpgp.org" {
             let prefix = "/vks/v1/by-email/"
             guard path.hasPrefix(prefix), parts.percentEncodedQuery == nil else { return nil }
             let encoded = String(path.dropFirst(prefix.count))

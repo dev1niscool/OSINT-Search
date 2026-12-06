@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Source Trace</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="county.js"></script>
+  <script defer src="public-records.js"></script>
+  <script defer src="publishers.js"></script>
   <script defer src="core.js"></script>
   <script defer src="bridge.js"></script>
   <script defer src="tax-directory.js"></script>
+  <script defer src="source-inventory.js"></script>
+  <script defer src="source-library.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -97,13 +102,45 @@
       </section>
 
       <section id="view-library" aria-labelledby="library-title" hidden>
-        <div class="page-title"><h1 id="library-title">Source library</h1><p>Choose a public-record collection to search on this device.</p></div>
-        <div class="library-card">
-          <div class="library-icon"><i data-icon="folder"></i></div>
-          <h2 id="file-name">Local CSV collection</h2><p id="file-info">Import a UTF-8 CSV to search the records it contains. The file is available for this session only.</p>
-          <div class="actions"><button class="primary" data-import id="library-import"><i data-icon="import"></i>Import CSV</button><button class="soft-button" id="forget-file" hidden>Remove file</button></div>
+        <div class="page-title"><h1 id="library-title">Source library</h1><p>Manage your local collection, find public directories, and inspect the sources reviewed.</p></div>
+        <div class="library-tabs" role="tablist" aria-label="Source library">
+          <button role="tab" id="tab-collection" aria-controls="lib-collection" aria-selected="true" type="button">Local collection</button>
+          <button role="tab" id="tab-portals" aria-controls="lib-portals" aria-selected="false" tabindex="-1" type="button">Public directories</button>
+          <button role="tab" id="tab-inventory" aria-controls="lib-inventory" aria-selected="false" tabindex="-1" type="button">Source review</button>
         </div>
-        <details class="details"><summary>CSV format</summary><p id="csv-info"></p></details>
+        <div id="lib-collection" role="tabpanel" aria-labelledby="tab-collection">
+          <div class="library-card">
+            <div class="library-icon"><i data-icon="folder"></i></div>
+            <h2 id="file-name">Local CSV collection</h2><p id="file-info">Import a UTF-8 CSV to search the records it contains. The file is available for this session only.</p>
+            <div class="actions"><button class="primary" data-import id="library-import"><i data-icon="import"></i>Import CSV</button><button class="soft-button" id="forget-file" hidden>Remove file</button></div>
+          </div>
+          <details class="details"><summary>CSV format</summary><p id="csv-info"></p></details>
+        </div>
+        <div id="lib-portals" role="tabpanel" aria-labelledby="tab-portals" hidden>
+          <h2>Public directories</h2>
+          <p class="library-lede">Open a provider’s website and enter your query there. These links open without your search text.</p>
+          <div class="library-filters">
+            <label>Find a directory<input class="text-input" id="portals-query" type="search" placeholder="Name, purpose, or website" maxlength="160" autocomplete="off"></label>
+            <label>Category<select class="text-input" id="portals-group"><option value="">All categories</option></select></label>
+          </div>
+          <p id="portals-status" class="library-status" role="status"></p>
+          <div id="portals-list"></div>
+        </div>
+        <div id="lib-inventory" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+          <h2>Source review</h2>
+          <p class="library-lede">Inspect each upstream module, its access requirements, and how it fits this app. Select an entry for its review.</p>
+          <div class="library-filters">
+            <label>Find a module or provider<input class="text-input" id="inventory-query" type="search" placeholder="Search the inventory" maxlength="160" autocomplete="off"></label>
+            <label>Project<select class="text-input" id="inventory-project"><option value="">All projects</option></select></label>
+          </div>
+          <p id="inventory-status" class="library-status" role="status"></p>
+          <div id="inventory-list"></div>
+          <div id="inventory-pager" class="library-pager" hidden>
+            <button class="soft-button" id="inventory-prev" type="button">Previous</button>
+            <span id="inventory-page"></span>
+            <button class="soft-button" id="inventory-next" type="button">Next</button>
+          </div>
+        </div>
       </section>
     </div>
   </main>

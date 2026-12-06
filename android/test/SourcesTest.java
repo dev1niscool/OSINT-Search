@@ -5,7 +5,23 @@ public final class SourcesTest {
         if (Sources.accepts(url) != allowed) throw new AssertionError(url);
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get(args[0]))) {
+            String[] test = line.split("\t");
+            expect("allow".equals(test[0]), test[1]);
+        }
+        java.io.ByteArrayOutputStream compressed = new java.io.ByteArrayOutputStream();
+        try (java.util.zip.GZIPOutputStream gzip = new java.util.zip.GZIPOutputStream(compressed)) {
+            gzip.write(new byte[1025]);
+        }
+        byte[] data = compressed.toByteArray();
+        String decoded = ResponseBody.read(new java.io.ByteArrayInputStream(data), "gzip", 1025, Long.MAX_VALUE);
+        if (decoded.length() != 1025) throw new AssertionError("gzip response was not decoded");
+        try {
+            ResponseBody.read(new java.io.ByteArrayInputStream(data), "gzip", 1024, Long.MAX_VALUE);
+            throw new AssertionError("Allowed an oversized decompressed response");
+        } catch (java.io.IOException expected) { /* size limit was enforced */ }
+
         String parcelPath = "/w657bnjzrjguNyOy/arcgis/rest/services/Pardata_Juris/FeatureServer/1/query";
         expect(true, "https://services2.arcgis.com" + parcelPath + "?f=json");
         expect(true, "https://photon.komoot.io/api/?q=24+Main+Street");
