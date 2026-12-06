@@ -43,7 +43,7 @@ codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict "$app"
 plutil -lint "$app/Info.plist"
 if [[ "$platform" == iphoneos ]]; then
-    lipo -verify_arch arm64 "$app/SourceTrace"
+    lipo "$app/SourceTrace" -verify_arch arm64
     xcrun vtool -show-build "$app/SourceTrace" | grep -E 'platform IOS$'
     output="$PWD/build/ios/SourceTrace-iOS.ipa"
     (cd "$work" && /usr/bin/zip -qry "$work/output.ipa" Payload)
