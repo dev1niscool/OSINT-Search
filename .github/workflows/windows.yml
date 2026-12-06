@@ -15,7 +15,11 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Build standalone x64 executable
-        run: dotnet publish windows/SourceTrace.csproj -c Release -o dist
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '1.0.0' }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid release version' }
+          dotnet publish windows/SourceTrace.csproj -c Release -o dist "-p:Version=$version"
       - name: Load the packaged interface in WebView2
         shell: pwsh
         run: |
