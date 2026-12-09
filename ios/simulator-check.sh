@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+app=${1:-"$(dirname "$0")/../build/ios/Simulator.app"}
+identifier=$(plutil -extract CFBundleIdentifier raw -o - "$app/Info.plist")
 # Select an installed iPhone from the latest available iOS runtime.
 device=$(xcrun simctl list devices available --json | python3 -c '
 import json, re, sys
@@ -13,8 +14,7 @@ runtimes = sorted(
 print(next(d["udid"] for r in runtimes for d in devices[r] if d["name"].startswith("iPhone")))
 ')
 xcrun simctl bootstatus "$device" -b
-xcrun simctl install "$device" build/ios/Simulator.app
-identifier=com.dev1niscool.sourcetrace
+xcrun simctl install "$device" "$app"
 folder=$(xcrun simctl get_app_container "$device" "$identifier" data)
 rm -f "$folder/Documents/smoke-result"
 xcrun simctl launch "$device" "$identifier" --interface-smoke-test

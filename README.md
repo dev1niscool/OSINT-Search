@@ -11,10 +11,11 @@ Download the file for your device from [GitHub Releases](https://github.com/dev1
 | Device | File | Installation |
 | --- | --- | --- |
 | Android tablet or phone | `Source-Trace-Android.apk` | Android 8 or newer with a current Android System WebView or Chrome WebView provider. Open the signed APK in Files and allow that app to install it when prompted. |
+| iPhone or iPad, using Xcode on a Mac | [SourceTrace-Xcode.zip](https://github.com/dev1niscool/OSINT-Search/releases/download/xcode-1.4.1/SourceTrace-Xcode.zip) | Requires iOS or iPadOS 16 or newer. Unzip the download, open `ios/SourceTrace.xcodeproj`, select your signing team and device, then click **Run**. [Step-by-step Xcode guide](ios/INSTALL-XCODE.md) |
 | iPhone or iPad | `SourceTrace-iOS.ipa` | iOS or iPadOS 16 or newer. Import the IPA into a personal signing tool such as AltStore Classic or Sideloadly. Use your own Apple account to sign and install it on your device. Developer Mode and periodic signature renewal may be required. |
 | Windows PC | `SourceTrace.exe` | Run the portable x64 executable on Windows 10 or 11. It includes .NET and uses the Microsoft Edge WebView2 Evergreen Runtime. |
 
-The iOS release contains an ARM64 device app with an ad hoc build signature. Personal signing supplies the provisioning profile that authorizes installation on your iPhone. The Windows executable is distributed without an Authenticode publisher signature. Release checksums cover the files as downloaded, before any personal re-signing. [AltStore Classic installation](https://faq.altstore.io/altstore-classic/how-to-install-altstore-classic) · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+The IPA contains an ARM64 device app with an ad hoc build signature. Personal signing supplies the provisioning profile that authorizes installation on your iPhone. The Windows executable is distributed without an Authenticode publisher signature. Release checksums cover the files as downloaded, before any personal re-signing. [AltStore Classic installation](https://faq.altstore.io/altstore-classic/how-to-install-altstore-classic) · [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
 
 ## Search
 
@@ -86,7 +87,7 @@ Sherlock and Maigret were reviewed separately for public profile lookups. Their 
 Shared application logic and views live in `web/`. Each native project embeds those files in its package. Per-platform GitHub Actions workflows include the build commands and artifact checks. A version tag starting with `v` triggers the builds.
 
 - [Android build](.github/workflows/android.yml) produces a signed APK. Configure `ANDROID_KEYSTORE_BASE64` and `ANDROID_STORE_PASSWORD` to build release updates using the original Android signing identity. With neither configured, CI produces a temporary test-signed APK.
-- [iOS build](.github/workflows/ios.yml) uses Apple's SDK and performs a simulator smoke test.
+- On a Mac, open `ios/SourceTrace.xcodeproj` and run the **SourceTrace** scheme on your iPhone or an iOS simulator. The iOS workflow also builds the device IPA and performs a simulator smoke test. [Xcode guide](ios/INSTALL-XCODE.md) · [iOS build workflow](.github/workflows/ios.yml)
 - [Windows build](.github/workflows/windows.yml) publishes a self-contained .NET x64 executable and launches its packaged WebView2 interface on Windows.
 
 Run the shared logic and bridge tests with `node --test tests/*.test.cjs`. Run the original CLI suite from `cli/` with `python3 -m unittest discover`.
